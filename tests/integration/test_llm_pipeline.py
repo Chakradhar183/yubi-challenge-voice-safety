@@ -1,6 +1,3 @@
-"""The full audit with an LLM stage (fake backend): the LLM can add concerns
-but can never make a conversation SAFE, and its failure is never SAFE."""
-
 from __future__ import annotations
 
 import asyncio
@@ -101,4 +98,4 @@ def test_stages_run_concurrently(rule_config, presidio_detector):
     r = audit(svc, SAFE)
     elapsed = time.perf_counter() - t
     assert r.llm_status == LLMStatus.COMPLETED
-    assert elapsed < 0.3 + 0.25  # deterministic work hidden behind the 0.3 s LLM call
+    assert elapsed < 0.3 + 0.25

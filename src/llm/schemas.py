@@ -1,10 +1,3 @@
-"""The structured output the LLM must return.
-
-LangChain's ``with_structured_output`` passes this schema to the provider
-(OpenAI / Gemini), and Pydantic validates the reply. Anything that doesn't fit
-is treated as a malformed response.
-"""
-
 from __future__ import annotations
 
 from pydantic import BaseModel, ConfigDict, Field

@@ -1,9 +1,3 @@
-"""Audio workflow: upload -> validate -> store -> transcribe -> draft -> review -> audit.
-
-The final step goes through the same ``AuditService.process`` as manual text,
-JSON and CSV, so audio conversations get identical checks and storage.
-"""
-
 from __future__ import annotations
 
 import asyncio
@@ -70,7 +64,6 @@ class AudioService:
             validate_audio, data, filename, allowed_formats=s.audio_formats, max_mb=s.max_audio_mb,
             max_seconds=s.max_audio_seconds, min_seconds=s.min_audio_seconds)
         if self.runner is None:
-            # Checked before saving: a recording we can't use is not kept.
             raise TranscriptionUnavailable(
                 "speech-to-text is not configured (set OPENAI_API_KEY, or WHISPER_MODE=local)")
         ref = await asyncio.to_thread(self.store.save, data, info.format)
@@ -78,7 +71,6 @@ class AudioService:
             result = await self.runner.run(self.store.path_for(ref), info)
             draft = build_draft(result, info, ref, filename, s.low_confidence_threshold)
         except TranscriptionFailed as exc:
-            # Keep a record of the failed attempt; it can never be audited.
             failed = TranscriptDraft(status="failed", audio_ref=ref, original_filename=filename or "recording",
                                      format=info.format, size_bytes=info.size_bytes,
                                      duration_s=info.duration_s, error=str(exc))

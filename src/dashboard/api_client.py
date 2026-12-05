@@ -1,10 +1,3 @@
-"""Small HTTP client the dashboard uses to talk to the FastAPI backend.
-
-The dashboard never touches the database directly: every number it shows
-comes from the same API (and therefore the same PostgreSQL records and
-evaluation reports) that any other client would see.
-"""
-
 from __future__ import annotations
 
 import os

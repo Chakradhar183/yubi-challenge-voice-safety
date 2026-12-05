@@ -1,8 +1,3 @@
-"""Real Whisper API connectivity. Skipped unless OPENAI_API_KEY is set:
-
-    OPENAI_API_KEY=sk-... python -m pytest -m provider tests/audio/test_whisper_provider.py
-"""
-
 from __future__ import annotations
 
 import asyncio
@@ -25,6 +20,6 @@ def test_real_whisper_call_completes():
                           max_seconds=60, min_seconds=0.1)
     try:
         result = asyncio.run(TranscriptionRunner(transcriber, max_retries=0).run(path, info))
-        assert result.model  # a tone has no speech; any well-formed answer is fine
+        assert result.model
     except TranscriptionFailed as exc:
         pytest.fail(f"provider call failed: {exc}")

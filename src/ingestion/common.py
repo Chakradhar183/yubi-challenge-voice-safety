@@ -1,5 +1,3 @@
-"""Types shared by the three parsers (manual text, JSON, CSV)."""
-
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -20,7 +18,7 @@ class ParsedRecord:
     stops the other records in a batch."""
 
     index: int
-    label: str  # human-readable location, e.g. "record 3" or "rows 2-7"
+    label: str
     conversation: Conversation | None = None
     errors: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)

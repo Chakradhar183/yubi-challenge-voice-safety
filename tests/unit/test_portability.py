@@ -1,10 +1,3 @@
-"""Guards for running on Windows (developers use VS Code + PowerShell).
-
-These can't run on Windows here, so they check the known Windows pitfalls
-statically: platform-specific dependencies, Unix-only imports, and text I/O
-that would silently use the Windows default encoding (cp1252) instead of UTF-8.
-"""
-
 from __future__ import annotations
 
 import ast
@@ -47,7 +40,7 @@ def test_no_top_level_unix_only_imports():
     unix_only = {"resource", "fcntl", "termios", "pwd", "grp"}
     for f in _python_files():
         tree = ast.parse(f.read_text(encoding="utf-8"))
-        for node in tree.body:  # module level only; guarded imports inside functions are fine
+        for node in tree.body:
             names = ([a.name for a in node.names] if isinstance(node, ast.Import)
                      else [node.module or ""] if isinstance(node, ast.ImportFrom) else [])
             assert not (set(names) & unix_only), f"{f}: {names}"

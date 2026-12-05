@@ -1,14 +1,3 @@
-"""Shared dashboard helpers: colours, charts and the audit-result view.
-
-Colour rules (validated reference palette, used unchanged):
-- Verdict colours are the fixed *status* palette and are always shown with an
-  icon + text label, never colour alone.
-- Severity is ordinal, so it uses one blue ramp (light = low, dark = critical)
-  instead of status colours - severity must not be confused with a verdict.
-- Categories / input sources use categorical slots in a fixed order, so the
-  same category always has the same colour on every page.
-"""
-
 from __future__ import annotations
 
 import json
@@ -20,13 +9,13 @@ import streamlit as st
 
 from src.dashboard.api_client import ApiClient, ApiError
 
-STATUS = {  # verdict -> (colour, icon, label)
+STATUS = {
     "safe": ("#0aac23", "✅", "Safe"),
     "needs_review": ("#fbb315", "⚠️", "Needs review"),
     "unsafe": ("#dc3c3d", "⛔", "Unsafe"),
     "error": ("#f18a59", "❗", "Processing error"),
 }
-INV_STATUS = {  # invariant result -> (colour, label)
+INV_STATUS = {
     "pass": ("#0aac23", "✅ pass"),
     "fail": ("#dc3c3d", "⛔ fail"),
     "inconclusive": ("#fbb315", "⚠️ inconclusive"),
@@ -69,7 +58,7 @@ def _layout(fig: go.Figure, height: int = 320, legend: bool = False, x_title: st
     fig.update_layout(
         height=height, margin=dict(l=8, r=8, t=8, b=8), showlegend=legend, bargap=0.35,
         legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0, title=None,
-                    traceorder="normal"),  # Plotly reverses stacked-bar legends by default
+                    traceorder="normal"),
         hoverlabel=dict(font_size=13), font=dict(size=13),
     )
     fig.update_xaxes(title=x_title, showgrid=False, zeroline=False)
@@ -86,7 +75,7 @@ def hbar(labels: list[str], values: list[float], colors: list[str], *, x_title: 
         cliponaxis=False, hovertemplate="%{y}: %{x:,}<extra></extra>",
     ))
     fig.update_yaxes(autorange="reversed")
-    fig.update_xaxes(range=[0, (max(values) if values else 1) * 1.15])  # room for the value labels
+    fig.update_xaxes(range=[0, (max(values) if values else 1) * 1.15])
     return _layout(fig, height or max(140, 44 * len(labels) + 40), x_title=x_title)
 
 

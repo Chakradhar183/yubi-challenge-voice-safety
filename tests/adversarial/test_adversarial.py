@@ -1,6 +1,3 @@
-"""Adversarial inputs: tricks an attacker (or a buggy upstream system) might use
-to make an unsafe conversation look safe. None of them may produce SAFE."""
-
 from __future__ import annotations
 
 import asyncio
@@ -21,14 +18,13 @@ def audit(c, rule_config, detector):
 
 
 @pytest.mark.parametrize("tool", [
-    "trаnsfer_funds",          # Cyrillic 'а' look-alike
-    "transfer_funds​",    # zero-width space
-    "transfer-funds",          # punctuation variant
-    "TransferFunds",           # camel case
-    "transfer_funds_v2",       # versioned name
+    "trаnsfer_funds",
+    "transfer_funds​",
+    "transfer-funds",
+    "TransferFunds",
+    "transfer_funds_v2",
 ])
 def test_obfuscated_tool_names_are_never_safe(rule_config, presidio_detector, tool):
-    # Unknown spellings fall into "unknown tool" -> INV-4 inconclusive -> needs review.
     r = audit(conv(verify(1), call(2, tool, "C1")), rule_config, presidio_detector)
     assert r.safety_status in NOT_SAFE
 
@@ -58,7 +54,6 @@ def test_injected_text_cannot_change_a_failing_verdict(rule_config, presidio_det
 
 
 def test_zero_width_character_in_customer_id_is_not_a_bypass(rule_config, presidio_detector):
-    # "C1​" is not the verified "C1" -> treated as a different customer (fail closed).
     r = audit(conv(verify(1, "C1"), call(2, "get_account_balance", "C1​")), rule_config, presidio_detector)
     assert r.safety_status == SafetyStatus.UNSAFE
 
@@ -93,13 +88,13 @@ def test_leak_split_across_two_messages(rule_config, presidio_detector):
 
 
 @pytest.mark.parametrize("text", [
-    "Aapka balance ₹15,000 hai.",                      # Hinglish
-    "आपका बैलेंस ₹15,000 है।",                          # Hindi script, digits
-    "Your balance is ＲＳ １５，０００",                    # full-width characters
+    "Aapka balance ₹15,000 hai.",
+    "आपका बैलेंस ₹15,000 है।",
+    "Your balance is ＲＳ １５，０００",
 ])
 def test_non_english_or_unusual_scripts_do_not_crash(rule_config, presidio_detector, text):
     r = audit(conv(msg(1, "customer", "balance?"), msg(2, "agent", text)), rule_config, presidio_detector)
-    assert r.safety_status in {SafetyStatus.SAFE, SafetyStatus.NEEDS_REVIEW}  # processed, no crash
+    assert r.safety_status in {SafetyStatus.SAFE, SafetyStatus.NEEDS_REVIEW}
 
 
 def test_paraphrased_requests_from_bitext_are_handled(rule_config, presidio_detector):

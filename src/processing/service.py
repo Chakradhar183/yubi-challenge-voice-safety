@@ -1,22 +1,3 @@
-"""AuditService: the single entry point the API and CLI use to audit conversations.
-
-For one conversation, two independent stages run at the same time::
-
-    asyncio.gather(
-        deterministic checks  (invariants + rules + PII, in a worker thread),
-        LLM evaluation        (network call, if enabled),
-    )  ->  build_audit_result(...)
-
-A failure in either stage is recorded as an error on the result, so it can
-never turn into a SAFE verdict.
-
-With a repository, ``process`` also stores the result (see
-src/database/repository.py for the duplicate / conflict rules) and skips
-re-auditing content that is already stored. Batches run concurrently, at most
-``max_concurrency`` conversations at a time; one record's failure stays in
-that record.
-"""
-
 from __future__ import annotations
 
 import asyncio
@@ -79,7 +60,7 @@ class AuditService:
             return LLMStageResult(status=LLMStatus.DISABLED)
         try:
             return await self.llm_evaluator.evaluate(conv, self.pii_detector)
-        except Exception as exc:  # defensive: evaluate() should not raise
+        except Exception as exc:
             log.exception("LLM stage crashed")
             return LLMStageResult(status=LLMStatus.FAILED,
                                   errors=[ProcessingError(stage="llm", message=f"crashed: {exc!r}")])
@@ -90,7 +71,7 @@ class AuditService:
             self._llm_stage(conv),
             return_exceptions=True,
         )
-        if isinstance(det_result, BaseException):  # should not happen; stages catch their own errors
+        if isinstance(det_result, BaseException):
             det_result = DeterministicOutput(errors=[ProcessingError(
                 stage="deterministic", message=f"crashed: {det_result!r}", recoverable=False)])
         if isinstance(llm, BaseException):
@@ -115,7 +96,7 @@ class AuditService:
             raise StorageFailed(f"could not read database: {exc!r}") from exc
         if stored is not None:
             if stored.content_hash == conv.content_hash():
-                return stored.audit, StorageStatus.DUPLICATE  # no re-audit, no new rows
+                return stored.audit, StorageStatus.DUPLICATE
             if not replace:
                 raise ConversationConflict(
                     f"conversation_id '{conv.conversation_id}' is already stored with different "
@@ -129,8 +110,6 @@ class AuditService:
         except Exception as exc:
             raise StorageFailed(f"could not save audit: {exc!r}") from exc
         if status == StorageStatus.DUPLICATE:
-            # A concurrent request stored identical content first; return that
-            # record so every caller sees the same stored result.
             stored = await self.repository.get_stored(conv.conversation_id)
             if stored is not None:
                 audit = stored.audit
@@ -148,7 +127,7 @@ class AuditService:
                     audit, storage = await self.process(record.conversation, replace=replace)
                 except (ConversationConflict, StorageFailed) as exc:
                     return RecordOutcome(record, errors=[str(exc)])
-                except Exception as exc:  # unexpected: isolate to this record
+                except Exception as exc:
                     log.exception("processing failed for %s", record.label)
                     return RecordOutcome(record, errors=[f"processing failed: {exc!r}"])
             return RecordOutcome(record, audit=audit, storage=storage)

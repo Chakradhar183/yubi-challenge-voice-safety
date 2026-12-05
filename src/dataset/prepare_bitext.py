@@ -1,17 +1,3 @@
-"""Extracts a small seed of customer utterances from the Bitext dataset.
-
-Source: Bitext - Customer Service Tagged Training Dataset for LLM-based Virtual
-Assistants, https://huggingface.co/datasets/bitext/Bitext-customer-support-llm-chatbot-training-dataset
-(c) Bitext Innovations, 2023. License: CDLA-Sharing-1.0 (see data/raw/README.md).
-
-Only the customer ``instruction`` column of a few intents is used, as opening
-requests for synthetic conversations. Each utterance is assigned to the dev or
-held-out split by a stable hash, so the two splits never share an utterance.
-
-    # download the CSV (19 MB) to data/raw/, then:
-    python -m src.dataset.prepare_bitext data/raw/Bitext_Sample_Customer_Support_Training_Dataset_27K_responses-v11.csv
-"""
-
 from __future__ import annotations
 
 import csv
@@ -23,7 +9,6 @@ from pathlib import Path
 
 OUT = Path(__file__).resolve().parents[2] / "data" / "raw" / "bitext_seed.csv"
 
-# Bitext intent -> how our generator uses it
 INTENTS = {
     "payment_issue": "account_query",
     "check_invoice": "account_query",
@@ -58,7 +43,7 @@ def main(src: str, out: Path = OUT) -> int:
             for k, v in PLACEHOLDERS.items():
                 text = text.replace(k, v)
             if "{{" in text or not (8 <= len(text) <= 160):
-                continue  # skip remaining template placeholders
+                continue
             text = re.sub(r"\s+", " ", text)
             if text.lower() in seen:
                 continue

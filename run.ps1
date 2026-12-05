@@ -1,14 +1,3 @@
-<#
-.SYNOPSIS
-  Windows PowerShell equivalent of the Makefile.
-
-.EXAMPLE
-  .\run.ps1 run          # one command, end to end (Docker)
-  .\run.ps1 help         # list all commands
-
-  If PowerShell blocks the script ("running scripts is disabled"), run once per terminal:
-  Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-#>
 param([string]$Command = "help")
 
 $ErrorActionPreference = "Stop"
@@ -32,7 +21,6 @@ function Show-Urls {
 }
 
 switch ($Command) {
-    # ---------------------------------------------------------------- Docker
     "run" {
         $start = Get-Date
         Invoke-Step docker @("compose", "build", "app")
@@ -50,7 +38,6 @@ switch ($Command) {
     "status"    { Invoke-Step docker @("compose", "ps") }
     "benchmark" { Invoke-Step docker @("compose", "build", "app"); Invoke-Step docker @("compose", "run", "--rm", "app", "python", "-m", "src.benchmarks.run") }
 
-    # ------------------------------------------- local development (VS Code)
     "db"        { Invoke-Step docker (@("compose") + $DbPort + @("up", "-d", "db")); Write-Host "PostgreSQL on 127.0.0.1 (port from POSTGRES_HOST_PORT, default 5432)" }
     "db-stop"   { Invoke-Step docker @("compose", "stop", "db") }
     "init-db"   { Invoke-Step (Get-Python) @("-m", "src.cli", "init-db") }

@@ -1,13 +1,3 @@
-"""Command-line auditing, used by ``make run`` to audit the sample files.
-
-    python -m src.cli audit data/samples/conversations.json data/samples/manual_transcript.txt
-    python -m src.cli audit --store data/samples/*.json     # also save to PostgreSQL
-    python -m src.cli init-db                               # create the tables (idempotent)
-
-File type is chosen by extension: .json, .csv, or .txt (manual transcript).
-Exit code is 0 when every file was readable (unsafe verdicts are not errors).
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -114,7 +104,7 @@ def get_settings_host() -> str:
     from src.utils.settings import get_settings
 
     url = get_settings().database_url
-    return url.split("@", 1)[-1]  # never print the password
+    return url.split("@", 1)[-1]
 
 
 def main(argv: list[str] | None = None) -> int:

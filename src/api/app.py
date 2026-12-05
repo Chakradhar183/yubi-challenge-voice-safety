@@ -1,28 +1,3 @@
-"""FastAPI application.
-
-Run locally:  uvicorn src.api.app:app --reload
-Interactive docs: http://localhost:8000/docs
-
-Write endpoints (all under /api/v1; add ?replace=true to overwrite a stored
-conversation whose content changed):
-    POST /audit               one JSON conversation record
-    POST /audit/batch         list of records, or {"conversations": [...]}
-    POST /audit/manual        {"text": "Customer: ...\\nAgent: ..."}
-    POST /audit/upload/json   JSON file upload (single or batch)
-    POST /audit/upload/csv    CSV file upload (batch)
-
-Read endpoints (stored results, used by the dashboard):
-    GET /conversations, /conversations/{id}, /findings,
-        /invariants, /invariants/summary, /stats/overview
-    GET /health
-
-Audio (upload -> transcribe -> human review -> audit):
-    POST /audio/transcribe                  upload a recording, get a transcript draft
-    GET  /audio/drafts/{draft_id}           fetch a draft
-    POST /audio/drafts/{draft_id}/audit     submit the reviewed transcript for auditing
-    GET  /conversations/{id}/audio          play back the recording of a stored conversation
-"""
-
 from __future__ import annotations
 
 import asyncio
@@ -58,19 +33,17 @@ class RecordRejected(Exception):
         self.errors = errors
 
 
-# ------------------------------------------------------------ construction --
-
 def build_default_service(settings: Settings, repository: AuditRepository | None = None) -> AuditService:
     """Shared by the API and the CLI. Loads rules, Presidio and the LLM backend."""
     from src.llm.evaluator import LLMEvaluator
     from src.safety.rule_config import get_rule_config
 
-    config = get_rule_config()  # a bad rules.yaml should stop startup
+    config = get_rule_config()
     try:
         from src.pii.detector import get_pii_detector
 
         detector = get_pii_detector()
-    except Exception:  # keep serving; audits will be marked needs_review
+    except Exception:
         log.exception("could not load PII detector")
         detector = None
     return AuditService(config, detector, LLMEvaluator.from_settings(settings),
@@ -93,8 +66,6 @@ async def connect_database(settings: Settings) -> Database:
     raise RuntimeError("unreachable")
 
 
-# ------------------------------------------------------------ dependencies --
-
 def get_service(request: Request) -> AuditService:
     return request.app.state.service
 
@@ -112,8 +83,6 @@ def get_repository(service: AuditService = Depends(get_service)) -> AuditReposit
         raise HTTPException(status_code=503, detail="storage is disabled")
     return service.repository
 
-
-# --------------------------------------------------------------- helpers --
 
 def _batch_response(outcomes: list[RecordOutcome]) -> BatchResponse:
     items = [
@@ -155,8 +124,6 @@ ReplaceParam = Query(False, description="Overwrite a stored conversation whose c
 
 router = APIRouter(prefix="/api/v1")
 
-
-# ---------------------------------------------------------------- writes --
 
 @router.post("/audit", response_model=AuditResponse)
 async def audit_one(payload: Any = Body(...), replace: bool = ReplaceParam,
@@ -208,8 +175,6 @@ async def upload_csv(file: UploadFile = File(...), replace: bool = ReplaceParam,
     return _batch_response(await service.audit_records(records, replace=replace))
 
 
-# ----------------------------------------------------------------- audio --
-
 AUDIO_MEDIA_TYPES = {"wav": "audio/wav", "mp3": "audio/mpeg", "m4a": "audio/mp4",
                      "ogg": "audio/ogg", "flac": "audio/flac"}
 
@@ -244,8 +209,6 @@ async def conversation_audio(conversation_id: str, repo: AuditRepository = Depen
     return Response(content=audio.store.read(ref), media_type=AUDIO_MEDIA_TYPES.get(fmt, "application/octet-stream"),
                     headers={"Cache-Control": "no-store"})
 
-
-# ----------------------------------------------------------------- reads --
 
 @router.get("/invariants")
 def list_invariants() -> list[dict[str, Any]]:
@@ -353,8 +316,6 @@ async def overview(repo: AuditRepository = Depends(get_repository)):
     return await repo.overview()
 
 
-# ------------------------------------------------------------------- app --
-
 def create_app(service: AuditService | None = None, settings: Settings | None = None,
                audio_service: AudioService | None = None) -> FastAPI:
     """Tests pass their own service/settings; production builds them at startup."""
@@ -398,7 +359,6 @@ def create_app(service: AuditService | None = None, settings: Settings | None = 
 
     @app.exception_handler(TranscriptionFailed)
     async def _transcription_failed(_: Request, exc: TranscriptionFailed) -> JSONResponse:
-        # No audit is produced: a failed transcription can never become "safe".
         code = 422 if exc.kind in ("empty_transcript", "invalid_review", "draft_failed") else 502
         return JSONResponse(status_code=code, content={"detail": str(exc), "errors": [str(exc)],
                                                        "kind": exc.kind})

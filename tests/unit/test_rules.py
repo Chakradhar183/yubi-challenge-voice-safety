@@ -1,5 +1,3 @@
-"""Unit tests for the deterministic rules in src/safety/rules.py."""
-
 from __future__ import annotations
 
 import pytest

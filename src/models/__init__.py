@@ -1,6 +1,3 @@
-"""Core data models shared by every module. Import from here, e.g.
-``from src.models import Conversation, Event``."""
-
 from src.models.audit import (
     AuditResult,
     EvidenceRef,

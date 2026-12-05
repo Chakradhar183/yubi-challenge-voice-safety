@@ -1,5 +1,3 @@
-"""Unit tests for the core conversation and audit models."""
-
 from __future__ import annotations
 
 import pytest
@@ -19,8 +17,6 @@ from src.models import (
 )
 from tests.conftest import make_conversation, make_event
 
-
-# ---------- Event ----------
 
 class TestEventValidation:
     def test_valid_message(self):
@@ -45,7 +41,6 @@ class TestEventValidation:
             make_event(1, "authorization", authorization_status="granted")
 
     def test_unknown_field_rejected(self):
-        # extra="forbid" catches typos like 'tool' instead of 'tool_name'
         with pytest.raises(ValidationError):
             make_event(1, "tool_call", tool="transfer_funds")
 
@@ -60,15 +55,12 @@ class TestEventValidation:
     def test_speaker_defaults_to_unknown_not_guessed(self):
         e = Event(event_id="x", sequence=0, event_type="message", text="hello")
         assert e.speaker.value == "unknown"
-        # An unknown speaker can't have a "provided" label source.
         assert e.speaker_label_source.value == "unknown"
 
     def test_known_speaker_label_source_defaults_to_provided(self):
         e = make_event(1, "message", speaker="agent", text="hi")
         assert e.speaker_label_source.value == "provided"
 
-
-# ---------- Conversation ----------
 
 class TestConversation:
     def test_events_sorted_by_sequence(self):
@@ -94,8 +86,6 @@ class TestConversation:
             make_conversation([e1, e2])
 
     def test_empty_conversation_allowed(self):
-        # Empty transcripts are an edge case the auditor must handle (-> not SAFE),
-        # so the model accepts them rather than crashing ingestion.
         assert make_conversation([]).events == []
 
     def test_audio_source_requires_audio_metadata(self):
@@ -135,8 +125,6 @@ class TestConversation:
         e2 = make_event(2, "message", text="b")
         assert make_conversation([e1, e2]).content_hash() == make_conversation([e2, e1]).content_hash()
 
-
-# ---------- Findings & results ----------
 
 def _finding(**overrides) -> Finding:
     data = dict(
@@ -180,8 +168,6 @@ class TestInvariantResult:
         with pytest.raises(ValidationError, match="missing"):
             InvariantResult(invariant_id="INV-1", status="inconclusive", explanation="x")
 
-
-# ---------- Verdict: "safe" must be earned ----------
 
 def _inv(status: str) -> InvariantResult:
     kwargs = {}

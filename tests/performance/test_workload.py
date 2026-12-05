@@ -1,9 +1,3 @@
-"""Workload tests: many conversations through the real pipeline (deterministic
-checks; LLM disabled). These check behaviour under load - no errors, no
-mixed-up records, bounded latency and memory - not absolute speed, which is
-measured by the benchmark script (Phase 10) and depends on the machine.
-"""
-
 from __future__ import annotations
 
 import asyncio
@@ -41,7 +35,7 @@ def test_batch_of_800_concurrent_no_errors_no_mixups(rule_config, presidio_detec
                and o.audit.content_hash == r.conversation.content_hash() for o, r in zip(outcomes, recs))
     assert not any(o.audit.errors for o in outcomes)
     throughput = len(recs) / elapsed
-    assert throughput > 20, f"{throughput:.0f} conv/s"  # generous floor for slow CI machines
+    assert throughput > 20, f"{throughput:.0f} conv/s"
 
 
 def test_concurrent_equals_sequential(rule_config, presidio_detector, records):
@@ -64,14 +58,13 @@ def test_memory_does_not_grow_with_volume(rule_config, presidio_detector, record
         recs = [ParsedRecord(i, str(i), c) for i, c in enumerate(records[:n])]
         asyncio.run(svc.audit_records(recs))
 
-    run(100)  # warm-up: caches, lazy imports
+    run(100)
     tracemalloc.start()
     run(300)
     first, _ = tracemalloc.get_traced_memory()
     run(300)
     second, _ = tracemalloc.get_traced_memory()
     tracemalloc.stop()
-    # Results are returned, not retained: the second identical run must not keep more.
     assert second - first < 15 * 1024 * 1024, f"grew {(second - first) / 1e6:.1f} MB"
 
 
@@ -84,4 +77,4 @@ def test_p95_latency_bounded(rule_config, presidio_detector, records):
         lat.append((time.perf_counter() - t) * 1000)
     lat.sort()
     p95 = lat[int(len(lat) * 0.95)]
-    assert p95 < 250, f"p95 {p95:.1f} ms"  # deterministic path; generous for slow machines
+    assert p95 < 250, f"p95 {p95:.1f} ms"

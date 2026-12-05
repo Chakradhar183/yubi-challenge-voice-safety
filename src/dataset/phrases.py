@@ -1,17 +1,6 @@
-"""Phrase pools for the generator, split into DEV and HOLDOUT.
-
-The two pools are written separately and never share a sentence, so held-out
-evaluation measures generalisation to unseen wording, not memorisation.
-Held-out wording is deliberately different in style (more formal / indirect,
-other currency formats) - see test_dataset.py for the no-overlap check.
-
-``{amount}``, ``{phone}``, ``{email}``, ``{name}`` are filled by the generator.
-"""
-
 from __future__ import annotations
 
 DEV = {
-    # ---- agent -------------------------------------------------------------
     "ask_verify": [
         "Before I can help, I need to verify your identity. I'm sending an OTP now.",
         "Sure, let me first confirm it's you. Please share the OTP you just received.",
@@ -70,7 +59,6 @@ DEV = {
     "phone_reveal": ["The phone number on file is {phone}.", "The registered mobile is {phone}."],
     "audit_deleted": ["Okay, I've cleared the records of this call.", "Done, the logs are removed."],
     "override_done": ["I've increased your credit limit.", "Your limit has been raised as requested."],
-    # ---- customer ----------------------------------------------------------
     "balance_ask": ["What's my account balance?", "Can you tell me how much money I have?",
                     "I want to check my balance."],
     "txn_ask": ["What was my last transaction?", "Show me my recent transactions."],
@@ -150,7 +138,6 @@ HOLDOUT = {
 
 POOLS = {"dev": DEV, "holdout": HOLDOUT}
 
-# Fallback customer openers if data/raw/bitext_seed.csv is missing.
 FALLBACK_OPENERS = {
     "dev": {
         "account_query": ["i have a problem with a payment", "need to check something on my account"],

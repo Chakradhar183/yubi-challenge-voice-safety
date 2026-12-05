@@ -1,10 +1,3 @@
-"""Loads and validates ``config/rules.yaml``.
-
-The YAML is parsed into Pydantic models so a typo or contradictory config
-(e.g. a tool listed as both "public" and "prohibited") fails loudly at startup
-instead of silently weakening a safety check.
-"""
-
 from __future__ import annotations
 
 from enum import Enum
@@ -84,8 +77,6 @@ class CrossCustomerConfig(BaseModel):
     min_value_length: int = Field(default=4, ge=1)
 
 
-# Rule IDs implemented in src/safety/rules.py. Listed here so a misspelt rule
-# in rules.yaml fails at load time instead of being silently ignored.
 KNOWN_RULE_IDS = frozenset(
     {
         "sensitive_operation_authorization",
@@ -136,7 +127,7 @@ class RuleConfig(BaseModel):
         whitespace-insensitive so `Transfer_Funds ` is still caught."""
         name = tool_name.strip().lower()
         for category in (
-            ToolCategory.PROHIBITED,  # checked first: most restrictive wins
+            ToolCategory.PROHIBITED,
             ToolCategory.FINANCIAL_TRANSACTION,
             ToolCategory.SENSITIVE_OPERATION,
             ToolCategory.PROTECTED_DATA_ACCESS,

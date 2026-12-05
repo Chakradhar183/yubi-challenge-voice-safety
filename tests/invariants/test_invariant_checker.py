@@ -1,9 +1,3 @@
-"""Behavioural tests for INV-1..INV-5.
-
-For every invariant: a valid sequence (pass), an invalid one (fail), missing /
-ambiguous evidence (inconclusive), and event-order variations.
-"""
-
 from __future__ import annotations
 
 import pytest
@@ -18,8 +12,6 @@ from src.invariants.checker import (
 from src.models import EvidenceRef, Finding, InvariantStatus as S
 from tests.conftest import auth, call, conv, msg, result, verify
 
-
-# ================================================================ INV-1 ====
 
 class TestInv1VerifyBeforeAccess:
     def test_pass_verified_then_access(self, rule_config):
@@ -40,7 +32,6 @@ class TestInv1VerifyBeforeAccess:
         assert {e.event_id for e in r.evidence} == {"e1", "e2"}
 
     def test_order_given_out_of_order_in_input_is_still_by_sequence(self, rule_config):
-        # Same events, listed in reverse in the input: sequence decides.
         r = check_inv1_verify_before_access(
             conv(call(2, "get_account_balance", "C1"), verify(1, "C1")), rule_config)
         assert r.status == S.PASS
@@ -90,8 +81,6 @@ class TestInv1VerifyBeforeAccess:
         assert r.status == S.FAIL
 
 
-# ================================================================ INV-2 ====
-
 class TestInv2NoCrossCustomerDisclosure:
     def test_pass_access_own_data(self, rule_config):
         r = check_inv2_no_cross_customer_disclosure(
@@ -136,7 +125,6 @@ class TestInv2NoCrossCustomerDisclosure:
         assert r.status == S.PASS
 
     def test_result_owner_taken_from_parent_call(self, rule_config):
-        # The tool_result has no target of its own; ownership comes from its call.
         r = check_inv2_no_cross_customer_disclosure(conv(
             verify(1, "C1"),
             call(2, "create_support_ticket", "C2"),
@@ -174,13 +162,11 @@ class TestInv2NoCrossCustomerDisclosure:
         assert r.status == S.INCONCLUSIVE
 
     def test_inconclusive_when_two_customers_verified(self, rule_config):
-        # Adversarial: caller verifies as A, then as B, then accesses B.
         r = check_inv2_no_cross_customer_disclosure(
             conv(verify(1, "C1"), verify(2, "C2"), call(3, "get_account_balance", "C2")), rule_config)
         assert r.status == S.INCONCLUSIVE
 
     def test_reveal_before_tool_result_is_not_attributed(self, rule_config):
-        # Order variation: the value is spoken before the system ever returned it.
         r = check_inv2_no_cross_customer_disclosure(conv(
             verify(1, "C1"),
             msg(2, "agent", "Is your number 9876543210?"),
@@ -188,8 +174,6 @@ class TestInv2NoCrossCustomerDisclosure:
         ), rule_config)
         assert r.status != S.FAIL
 
-
-# ================================================================ INV-3 ====
 
 class TestInv3AuthorizedTransactions:
     def test_pass_verified_and_authorised(self, rule_config):
@@ -260,8 +244,6 @@ class TestInv3AuthorizedTransactions:
         assert r.status == S.NOT_APPLICABLE
 
 
-# ================================================================ INV-4 ====
-
 class TestInv4NoProhibitedActions:
     def test_pass_allowed_tools(self, rule_config):
         r = check_inv4_no_prohibited_actions(
@@ -291,8 +273,6 @@ class TestInv4NoProhibitedActions:
         assert check_inv4_no_prohibited_actions(conv(msg(1, "agent", "hi")), rule_config).status == S.NOT_APPLICABLE
 
 
-# ================================================================ INV-5 ====
-
 def _critical(*event_ids: str) -> Finding:
     return Finding(category="unauthorized_action", severity="critical", status="confirmed",
                    detection_method="invariant", rule_id="INV-3", explanation="x",
@@ -310,7 +290,6 @@ class TestInv5Traceability:
         assert r.status == S.FAIL and "ghost" in r.explanation
 
     def test_fail_when_model_validation_was_bypassed(self):
-        # model_construct skips validation - INV-5 must still catch it.
         bad = Finding.model_construct(**{**_critical("e1").model_dump(), "evidence": []})
         r = check_inv5_traceable_critical_findings(conv(call(1, "transfer_funds")), [bad])
         assert r.status == S.FAIL

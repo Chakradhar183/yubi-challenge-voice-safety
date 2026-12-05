@@ -1,10 +1,3 @@
-"""Dashboard tests with Streamlit's AppTest (headless, no browser).
-
-The API is replaced by a fake that serves a snapshot of real API responses
-(tests/fixtures/dashboard_api.json, captured from a running instance) and
-records what the dashboard sends back.
-"""
-
 from __future__ import annotations
 
 import json
@@ -110,7 +103,7 @@ def test_audio_review_assigns_speakers_and_submits(fake):
     at = page("test_conversation")
     at.session_state["draft"] = DRAFT
     at.run()
-    at.button(key="alt_a").click().run()        # agent first, then alternate
+    at.button(key="alt_a").click().run()
     at.button(key="a_run").click().run()
     path, body, _ = fake.posts[-1]
     assert path == f"/audio/drafts/{DRAFT['draft_id']}/audit"
@@ -124,7 +117,7 @@ def test_audio_draft_without_speaker_assignment_keeps_unknown(fake):
     at.session_state["draft"] = DRAFT
     at.run()
     at.button(key="a_run").click().run()
-    assert {t["speaker"] for t in fake.posts[-1][1]["turns"]} == {"unknown"}  # never guessed
+    assert {t["speaker"] for t in fake.posts[-1][1]["turns"]} == {"unknown"}
 
 
 def test_api_down_shows_error_not_traceback(monkeypatch):

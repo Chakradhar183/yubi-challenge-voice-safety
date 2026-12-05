@@ -1,5 +1,3 @@
-"""Unit tests for loading and validating config/rules.yaml."""
-
 from __future__ import annotations
 
 import pytest
@@ -31,7 +29,6 @@ def test_categorize_tool(rule_config, tool, expected):
 
 @pytest.mark.parametrize("variant", ["Transfer_Funds", "  transfer_funds ", "TRANSFER_FUNDS"])
 def test_categorize_tool_ignores_case_and_whitespace(rule_config, variant):
-    # An adversarial/sloppy log must not slip past by changing case.
     assert rule_config.categorize_tool(variant) == ToolCategory.FINANCIAL_TRANSACTION
 
 
@@ -67,7 +64,7 @@ def test_duplicate_detection_is_case_insensitive(tmp_path):
 
 def test_unknown_key_rejected(tmp_path):
     data = _base()
-    data["tools"]["prohibitted"] = ["x"]  # typo must not be silently ignored
+    data["tools"]["prohibitted"] = ["x"]
     with pytest.raises(ValidationError):
         load_rule_config(_write(tmp_path, data))
 

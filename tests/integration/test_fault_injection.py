@@ -1,6 +1,3 @@
-"""Fault injection: break stages at random and check the core promise -
-a conversation is SAFE only if every stage ran successfully."""
-
 from __future__ import annotations
 
 import asyncio

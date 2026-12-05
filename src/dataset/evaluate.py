@@ -1,23 +1,3 @@
-"""Measures the auditor against labelled data.
-
-    python -m src.dataset.evaluate data/evaluation/holdout.jsonl
-    python -m src.dataset.evaluate data/evaluation/holdout.jsonl --report data/evaluation/holdout_report.json
-
-Every record goes through the real ingestion path for its format (JSON
-normaliser or manual-transcript parser) and the real AuditService.
-
-Metrics (positive class = "should not be marked safe"):
-- status confusion matrix and exact-status accuracy
-- unsafe detection: precision / recall / F1 for the "unsafe" verdict
-- flagging: a conversation counts as flagged when the verdict is unsafe,
-  needs_review, error or rejected; false-positive rate = safe conversations
-  flagged, false-negative rate = not-safe conversations passed as safe
-- critical misses: expected unsafe but predicted SAFE (must be 0)
-- per-category precision / recall (from all findings, confirmed + review)
-- per-invariant agreement with the expected invariant results
-- per-scenario accuracy, plus a list of mismatches for debugging
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -62,7 +42,7 @@ async def _predict(entry: dict, service: AuditService) -> tuple[str, set[str], d
     except (NormalizationError, IngestionError):
         return "rejected", set(), {}, (time.perf_counter() - start) * 1000
     if service.repository is not None:
-        audit, _ = await service.process(conv, replace=True)  # stored (dashboard data)
+        audit, _ = await service.process(conv, replace=True)
     else:
         audit = await service.audit(conv)
     cats = {f.category.value for f in audit.findings}

@@ -1,14 +1,3 @@
-"""Private storage for uploaded recordings.
-
-Files are stored under AUDIO_STORAGE_DIR named by the SHA-256 of their content
-(``<hash>.<ext>``):
-- the original filename (which may contain a customer's name) is never used
-  as a path, so it can't be used for path traversal and isn't exposed;
-- uploading the same recording twice stores it once;
-- the directory is not served statically; recordings are only returned by the
-  API for a conversation that references them.
-"""
-
 from __future__ import annotations
 
 import hashlib
@@ -29,7 +18,7 @@ class AudioStore:
         if not path.exists():
             tmp = path.with_suffix(path.suffix + ".tmp")
             tmp.write_bytes(data)
-            tmp.replace(path)  # atomic: readers never see a half-written file
+            tmp.replace(path)
         return ref
 
     def path_for(self, ref: str) -> Path:

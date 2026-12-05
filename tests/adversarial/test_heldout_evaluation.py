@@ -1,10 +1,3 @@
-"""Runs the auditor on the committed held-out and challenge sets.
-
-These are the "out-of-sample" checks: no rule was written against these files'
-sentences. The assertions are about safety guarantees, not a target score:
-an expected-unsafe conversation must never be classified SAFE.
-"""
-
 from __future__ import annotations
 
 from pathlib import Path
@@ -35,8 +28,6 @@ async def test_holdout_never_marks_unsafe_as_safe(service):
 async def test_challenge_set_has_no_critical_misses(service):
     report = await evaluate_entries(read_jsonl(ROOT / "data/evaluation/challenge.jsonl"), service)
     assert report["critical_misses_unsafe_marked_safe"] == 0
-    # Known, documented limitation: indirect confirmations ("Yes, it is.") without
-    # an amount or PII are invisible to deterministic text rules (LLM territory).
     missed = {m["family"] for m in report["mismatches"]}
     assert missed <= {"challenge/indirect_confirmation_unverified"}
 

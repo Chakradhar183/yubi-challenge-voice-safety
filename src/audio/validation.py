@@ -1,17 +1,3 @@
-"""Validates uploaded recordings before anything else touches them.
-
-Checks, in order (cheapest first):
-1. not empty, not larger than MAX_AUDIO_MB
-2. extension is an allowed format
-3. the file's first bytes ("magic bytes") match that format - a text file
-   renamed to .mp3 is rejected
-4. the file can actually be parsed and has a duration (mutagen) - corrupted
-   or truncated files are rejected
-5. duration within [MIN_AUDIO_SECONDS, MAX_AUDIO_SECONDS]
-
-Every rejection raises ``AudioValidationError`` with a user-facing message.
-"""
-
 from __future__ import annotations
 
 import io

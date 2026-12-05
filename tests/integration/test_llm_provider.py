@@ -1,8 +1,3 @@
-"""Real provider connectivity. Skipped unless an API key is configured, e.g.:
-
-    OPENAI_API_KEY=sk-... python -m pytest -m provider tests/integration/test_llm_provider.py
-"""
-
 from __future__ import annotations
 
 import asyncio

@@ -1,8 +1,3 @@
-"""PostgreSQL storage: idempotency, conflicts, concurrency and read queries.
-
-Runs against a real PostgreSQL (never SQLite); each test uses its own schema.
-"""
-
 from __future__ import annotations
 
 import asyncio
@@ -46,8 +41,6 @@ def service(rule_config, presidio_detector, repo):
     return AuditService(rule_config, presidio_detector, repository=repo, max_concurrency=8)
 
 
-# ------------------------------------------------------------- writes -----
-
 async def test_save_and_read_back(service, repo):
     c = unsafe_conv()
     audit, status = await service.process(c)
@@ -66,7 +59,7 @@ async def test_duplicate_submission_writes_nothing(service, db):
     rows_after = [await count(db, t) for t in (ConversationRow, AuditRow, FindingRow, InvariantResultRow)]
     assert (s1, s2) == (StorageStatus.CREATED, StorageStatus.DUPLICATE)
     assert rows_before == rows_after
-    assert second == first  # the stored result is returned, not a re-run
+    assert second == first
 
 
 async def test_duplicate_is_not_re_audited(rule_config, presidio_detector, repo):
@@ -76,7 +69,7 @@ async def test_duplicate_is_not_re_audited(rule_config, presidio_detector, repo)
     c = safe_conv()
     await svc.process(c)
     await svc.process(c)
-    assert len(backend.prompts) == 1  # no second LLM call (cost saved)
+    assert len(backend.prompts) == 1
 
 
 async def test_conflicting_content_rejected(service, db):
@@ -102,8 +95,6 @@ async def test_repository_refuses_mismatched_audit(service, repo):
         await repo.save(unsafe_conv("x2"), a)
 
 
-# ------------------------------------------------------- concurrency ------
-
 async def test_concurrent_identical_submissions_store_exactly_once(service, db):
     c = unsafe_conv("race")
     results = await asyncio.gather(*(service.process(c) for _ in range(20)))
@@ -112,7 +103,7 @@ async def test_concurrent_identical_submissions_store_exactly_once(service, db):
     assert statuses.count(StorageStatus.DUPLICATE) == 19
     assert await count(db, ConversationRow) == 1
     finding_ids = {tuple(sorted(f.finding_id for f in a.findings)) for a, _ in results}
-    assert len(finding_ids) == 1  # every caller sees the same stored record
+    assert len(finding_ids) == 1
     assert await count(db, FindingRow) == len(results[0][0].findings)
 
 
@@ -125,7 +116,6 @@ async def test_concurrent_batch_never_mixes_records(service, repo, db):
         assert o.ok and o.audit.content_hash == c.content_hash()
         expected = "safe" if c.conversation_id.startswith("s") else "unsafe"
         assert o.audit.safety_status.value == expected
-        # every stored finding cites only events of its own conversation
         page = await repo.list_findings(conversation_id=c.conversation_id)
         own_ids = {e.event_id for e in c.events}
         assert all(ev["event_id"] in own_ids for f in page.items for ev in f.evidence)
@@ -178,8 +168,6 @@ async def test_bad_record_in_batch_isolated(service):
     assert [o.ok for o in outcomes] == [True, False]
 
 
-# --------------------------------------------------------------- reads ----
-
 async def test_read_queries(service, repo):
     await service.process(safe_conv("r-safe"))
     await service.process(unsafe_conv("r-unsafe"))
@@ -193,7 +181,7 @@ async def test_read_queries(service, repo):
 
     crit = await repo.list_findings(severity="critical")
     assert crit.total >= 1 and all(f.severity == "critical" for f in crit.items)
-    assert all(f.evidence for f in crit.items)  # INV-5 holds in storage too
+    assert all(f.evidence for f in crit.items)
 
     summary = {(s.invariant_id, s.status): s.count for s in await repo.invariant_summary()}
     assert summary[("INV-3", "fail")] == 1 and summary[("INV-1", "pass")] == 1

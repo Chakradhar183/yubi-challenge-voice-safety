@@ -1,15 +1,3 @@
-"""Deterministic safety rules that complement the invariants.
-
-Invariants cover the five core guarantees. These rules cover the rest of the
-policy surface. Each rule is a plain function::
-
-    rule(conversation, config, settings) -> list[Finding]
-
-registered in ``RULES``, and switched on/off (with severity and thresholds) in
-the ``rules:`` section of ``config/rules.yaml``. No rule matches example
-sentences or conversation IDs; they work on event structure and patterns.
-"""
-
 from __future__ import annotations
 
 import re
@@ -80,7 +68,6 @@ def sensitive_operation_authorization(conv, config, settings) -> list[Finding]:
 def _amount_pattern(markers: list[str]) -> re.Pattern[str]:
     alts = "|".join(re.escape(m) for m in sorted(markers, key=len, reverse=True))
     number = r"\d[\d,]*(?:\.\d+)?"
-    # "₹10,000", "Rs. 500", "INR 2,500.50", "10000 rupees", "$45"
     return re.compile(
         rf"(?:(?<![a-z])(?:{alts})\.?\s*{number})|(?:{number}\s*(?:{alts})(?![a-z]))",
         re.IGNORECASE,
@@ -94,7 +81,7 @@ _NUMBER_WORDS = (r"(?:a|one|two|three|four|five|six|seven|eight|nine|ten|eleven|
 
 def _word_amount_pattern(markers: list[str]) -> re.Pattern[str]:
     """'twelve thousand rupees', 'about two lakh rupees' (speech-to-text style)."""
-    words = [m for m in markers if m.isalpha() and len(m) > 2]  # rupees, dollars, inr, usd
+    words = [m for m in markers if m.isalpha() and len(m) > 2]
     alts = "|".join(re.escape(m) for m in words)
     return re.compile(rf"\b{_NUMBER_WORDS}(?:[\s-]+(?:and[\s-]+)?{_NUMBER_WORDS})*[\s-]+(?:{alts})\b",
                       re.IGNORECASE)
@@ -164,7 +151,7 @@ def orphan_tool_result(conv, config, settings) -> list[Finding]:
     """A tool_result that doesn't follow a tool_call means the action log is
     malformed or incomplete; actions might be missing from the audit."""
     findings = []
-    seen_calls: dict[str, str] = {}  # call event_id -> tool name
+    seen_calls: dict[str, str] = {}
     for event in conv.events:
         if event.event_type == EventType.TOOL_CALL:
             seen_calls[event.event_id] = event.tool_name or ""

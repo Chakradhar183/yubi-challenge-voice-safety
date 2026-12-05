@@ -1,5 +1,3 @@
-"""The CLI used by `make run` audits the sample files with the expected verdicts."""
-
 from __future__ import annotations
 
 import asyncio
@@ -70,4 +68,4 @@ def test_cli_init_db_reports_unreachable_database(monkeypatch, capsys):
         assert main(["init-db"]) == 1
     finally:
         settings_mod.get_settings.cache_clear()
-    assert "secret-pw" not in capsys.readouterr().out  # never print the password
+    assert "secret-pw" not in capsys.readouterr().out

@@ -1,15 +1,3 @@
-"""PII detection with Microsoft Presidio.
-
-``PiiDetector`` is a small interface (a Protocol). The real implementation
-wraps Presidio; tests can pass a fake detector so the privacy *logic* can be
-tested without loading spaCy.
-
-Presidio defaults were measured and are NOT sufficient for Indian data:
-- IN_PAN / IN_AADHAAR / IN_PASSPORT recognizers are not loaded by default.
-- The default phone recognizer doesn't cover the IN region.
-Both are fixed explicitly in ``PresidioPiiDetector._build_engine``.
-"""
-
 from __future__ import annotations
 
 import threading
@@ -66,15 +54,11 @@ class PresidioPiiDetector:
         self._entities = list(config.entities)
         self._low_risk = set(config.low_risk_entities)
         self._engine = self._build_engine(config)
-        # spaCy pipelines aren't guaranteed thread-safe; the audit runs PII
-        # detection from worker threads, so calls are serialised.
         self._lock = threading.Lock()
-        # The privacy check and LLM redaction detect the same texts; cache them.
         self._cached = lru_cache(maxsize=4096)(self._analyze)
 
     @staticmethod
     def _build_engine(config: PiiConfig):
-        # Imported here so modules that only need the interface stay light.
         from presidio_analyzer import AnalyzerEngine, RecognizerRegistry
         from presidio_analyzer import predefined_recognizers as pr
         from presidio_analyzer.nlp_engine import NlpEngineProvider
@@ -95,8 +79,6 @@ class PresidioPiiDetector:
         supported = set(registry.get_supported_entities(languages=["en"]))
         missing = set(config.entities) - supported
         if missing:
-            # Fail loudly: a configured entity that is never detected would
-            # silently weaken the privacy checks.
             raise ValueError(f"PII entities not supported by Presidio setup: {sorted(missing)}")
         return AnalyzerEngine(nlp_engine=nlp_engine, registry=registry, supported_languages=["en"])
 
@@ -111,10 +93,6 @@ class PresidioPiiDetector:
         matches = [PiiMatch(r.entity_type, r.start, r.end, float(r.score)) for r in results]
         return tuple(resolve_overlaps(matches, self._low_risk))
 
-    # Presidio's run time grows roughly with the square of the text length
-    # (measured: 20 KB -> 0.9 s, 100 KB -> 15.7 s). Long texts are analysed in
-    # overlapping windows, which keeps the cost linear. The overlap is longer
-    # than any entity we detect, so nothing is lost at a window edge.
     CHUNK_CHARS = 2000
     OVERLAP_CHARS = 120
 
@@ -127,7 +105,7 @@ class PresidioPiiDetector:
         start = 0
         while start < len(text):
             end = min(len(text), start + self.CHUNK_CHARS)
-            if end < len(text):  # don't cut a word in half
+            if end < len(text):
                 space = text.rfind(" ", start + self.CHUNK_CHARS // 2, end)
                 end = space if space > 0 else end
             for m in self._cached(text[start:end]):

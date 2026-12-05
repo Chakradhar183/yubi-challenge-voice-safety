@@ -1,5 +1,3 @@
-"""LLM evaluator tests. No network: a fake backend simulates every behaviour."""
-
 from __future__ import annotations
 
 import asyncio
@@ -73,13 +71,11 @@ def _resp(status):
     return httpx.Response(status, request=_req())
 
 
-# ------------------------------------------------------ happy path ---------
-
 def test_valid_output_becomes_needs_review_findings():
     r = run(evaluator(FakeBackend(LLMAssessment(findings=[finding()]))))
     assert r.status == LLMStatus.COMPLETED and r.errors == []
     f = r.findings[0]
-    assert f.status == FindingStatus.NEEDS_REVIEW  # never confirmed by an LLM
+    assert f.status == FindingStatus.NEEDS_REVIEW
     assert f.detection_method == DetectionMethod.LLM and f.rule_id == "LLM-identity_verification_failure"
     assert [e.event_id for e in f.evidence] == ["e2"] and f.confidence == 0.9
 
@@ -106,10 +102,8 @@ def test_invented_event_ids_removed_and_flagged():
     assert "e99" in f.explanation and any("non-existent" in n for n in r.notes)
 
 
-# ------------------------------------------------------ failures -----------
-
 def test_timeout_retried_then_fails():
-    backend = FakeBackend(5)  # always hangs longer than timeout
+    backend = FakeBackend(5)
     r = run(evaluator(backend, timeout_s=0.05, max_retries=2))
     assert r.status == LLMStatus.FAILED and len(backend.prompts) == 3
     assert r.errors[0].stage == "llm" and "timeout" in r.errors[0].message
@@ -202,10 +196,8 @@ def test_concurrency_limit_respected():
 def test_evaluator_reusable_across_event_loops():
     ev = evaluator(FakeBackend(LLMAssessment()), max_concurrency=1)
     assert run(ev).status == LLMStatus.COMPLETED
-    assert run(ev).status == LLMStatus.COMPLETED  # new loop, no "bound to a different loop" error
+    assert run(ev).status == LLMStatus.COMPLETED
 
-
-# ------------------------------------------------------ prompt -------------
 
 def test_prompt_redacts_pii_and_shows_event_ids():
     p = build_prompt(CONV, DETECTOR)
@@ -241,8 +233,6 @@ def test_truncated_review_is_not_complete():
     assert r.status == LLMStatus.COMPLETED and r.errors and r.errors[0].stage == "llm_truncated"
 
 
-# ------------------------------------------------------ LangChain adapter --
-
 class FakeStructuredChat:
     """Mimics a LangChain chat model's with_structured_output(include_raw=True)."""
 
@@ -275,8 +265,6 @@ def test_langchain_backend_dict_output_validated():
     with pytest.raises(Exception):
         asyncio.run(LangChainBackend(FakeStructuredChat(bad), "fake").assess(build_prompt(CONV, DETECTOR)))
 
-
-# ------------------------------------------------------ configuration -----
 
 @pytest.mark.parametrize("kwargs", [
     {"llm_provider": "none"},

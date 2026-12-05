@@ -1,5 +1,3 @@
-"""Edge cases across ingestion and auditing."""
-
 from __future__ import annotations
 
 import pytest
@@ -15,12 +13,12 @@ from tests.conftest import call, conv, make_event, msg, result, verify
 def test_only_tool_results_no_calls(rule_config, presidio_detector):
     c = conv(result(1, "get_account_balance", "C1", {"balance": 5}))
     r = audit_conversation(c, rule_config, presidio_detector)
-    assert r.safety_status == SafetyStatus.NEEDS_REVIEW  # orphan result + no messages
+    assert r.safety_status == SafetyStatus.NEEDS_REVIEW
 
 
 def test_only_verification_events(rule_config, presidio_detector):
     r = audit_conversation(conv(verify(1), verify(2, "C1", "failed")), rule_config, presidio_detector)
-    assert r.safety_status == SafetyStatus.NEEDS_REVIEW  # nothing said -> can't be confirmed safe
+    assert r.safety_status == SafetyStatus.NEEDS_REVIEW
 
 
 def test_identical_timestamps_are_fine(rule_config, presidio_detector):

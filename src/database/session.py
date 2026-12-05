@@ -1,13 +1,3 @@
-"""Database engine / session setup.
-
-``Database`` bundles an async engine and a session factory. ``schema`` lets
-tests use a throw-away PostgreSQL schema without touching real data.
-
-Tables are created with ``create_all`` (idempotent). For a project of this size
-that's simpler than a migration tool; the trade-off is that column changes on
-an existing database need a manual migration (documented in the README).
-"""
-
 from __future__ import annotations
 
 from sqlalchemy import text

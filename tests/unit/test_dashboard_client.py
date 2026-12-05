@@ -1,5 +1,3 @@
-"""The dashboard's HTTP client: error mapping without a running server."""
-
 from __future__ import annotations
 
 import httpx

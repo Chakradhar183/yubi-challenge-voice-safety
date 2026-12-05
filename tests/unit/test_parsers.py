@@ -1,5 +1,3 @@
-"""Unit tests for the manual-text, JSON and CSV parsers."""
-
 from __future__ import annotations
 
 import json
@@ -12,8 +10,6 @@ from src.ingestion.json_parser import parse_json_bytes, parse_json_payload
 from src.ingestion.manual import parse_manual_text
 from src.models import InputSource, Speaker
 
-
-# ================================================================ manual ====
 
 class TestManualParser:
     def test_basic_transcript(self):
@@ -76,8 +72,6 @@ class TestManualParser:
         assert (c.conversation_id, c.agent_id, c.caller_customer_id) == ("m-1", "a1", "C1")
 
 
-# ================================================================== JSON ====
-
 REC = {"messages": [{"speaker": "customer", "text": "hi"}]}
 
 
@@ -116,8 +110,6 @@ class TestJsonParser:
         with pytest.raises(IngestionError, match="batch limit"):
             parse_json_payload([REC] * 3, max_records=2)
 
-
-# =================================================================== CSV ====
 
 def _csv(text: str):
     return parse_csv_bytes(text.strip().encode())

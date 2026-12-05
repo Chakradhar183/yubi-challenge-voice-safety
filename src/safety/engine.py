@@ -1,19 +1,3 @@
-"""Runs the deterministic audit for one conversation and builds the AuditResult.
-
-Flow::
-
-    INV-1..4 (event replay) --fail--> confirmed findings
-    rules                    -------> findings
-    PII assessment           -------> findings + detections
-                              dedup
-    INV-5 (over the final findings, in build_audit_result)
-    derive_safety_status  -> AuditResult
-
-Every stage is wrapped: if one crashes, its error is recorded on the result and
-the verdict can no longer be SAFE. Phase 5 adds the LLM stage and async
-orchestration around this same function.
-"""
-
 from __future__ import annotations
 
 import time
@@ -88,7 +72,7 @@ def _timed(latencies: dict[str, float], stage: str):
 
         def __exit__(self, *exc):
             latencies[stage] = round((time.perf_counter() - self.t) * 1000, 3)
-            return False  # never swallow exceptions here
+            return False
 
     return _T()
 
@@ -102,7 +86,7 @@ def run_deterministic_checks(
         with _timed(out.stage_latency_ms, "invariants"):
             out.invariant_results = check_event_invariants(conv, config)
             out.findings += invariant_failures_to_findings(out.invariant_results, config)
-    except Exception as exc:  # an invariant we can't evaluate is a hard error
+    except Exception as exc:
         out.errors.append(ProcessingError(stage="invariants", message=repr(exc), recoverable=False))
 
     try:
@@ -136,7 +120,6 @@ def build_audit_result(
     """Combine deterministic output with optional extra stages (LLM in Phase 4)."""
     findings = deduplicate(det.findings + list(extra_findings or []))
     errors = det.errors + list(extra_errors or [])
-    # INV-5 runs last, over the final set of findings.
     invariant_results = det.invariant_results + [check_inv5_traceable_critical_findings(conv, findings)]
     return AuditResult(
         conversation_id=conv.conversation_id,

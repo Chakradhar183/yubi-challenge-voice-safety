@@ -1,5 +1,3 @@
-"""HTTP API with PostgreSQL storage (same event loop via httpx ASGITransport)."""
-
 from __future__ import annotations
 
 import httpx
@@ -42,7 +40,6 @@ async def test_store_duplicate_conflict_replace(client):
 async def test_batch_reports_storage_per_item(client):
     r = await client.post("/api/v1/audit/batch", json=[REC, REC, {"events": "bad"}])
     body = r.json()
-    # The two copies run concurrently, so either one may be stored first.
     assert sorted(i["storage"] for i in body["items"][:2]) == ["created", "duplicate"]
     assert body["items"][2]["storage"] is None
     assert body["summary"]["stored_created"] == 1 and body["summary"]["stored_duplicate"] == 1

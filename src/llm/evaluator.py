@@ -1,22 +1,3 @@
-
-"""LLM-based contextual safety evaluation.
-
-Layers (outer to inner)::
-
-    LLMEvaluator.evaluate(conv)       retries, timeouts, validation, -> Findings / errors
-      └─ LLMBackend.assess(prompt)    one call to the model, returns parsed output or a parse error
-           └─ LangChain chat model    ChatOpenAI / ChatGoogleGenerativeAI / Groq
-
-Tests replace the backend with a fake, so every failure mode (timeout, rate
-limit, outage, malformed output, invented event IDs) is tested without a network.
-
-Safety contract:
-- LLM findings are always NEEDS_REVIEW. The LLM can raise concerns; it cannot
-  confirm a violation and cannot make anything pass.
-- If evaluation fails, the result carries a ProcessingError (stage "llm"), so
-  the conversation cannot be classified SAFE.
-"""
-
 from __future__ import annotations
 
 import asyncio

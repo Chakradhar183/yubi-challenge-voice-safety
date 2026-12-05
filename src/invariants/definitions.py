@@ -1,20 +1,3 @@
-"""Formal definitions of the project's safety invariants.
-
-This file is the *specification*. The checker that evaluates conversations
-against it is built in Phase 2 (``src/invariants/checker.py``). Keeping the
-definition separate from the code makes the rules reviewable on their own and
-lets the dashboard list them.
-
-Shared assumptions (apply to every invariant):
-- Tool actions are only known from structured tool_call events (trusted logs).
-  Conversation text like "I've transferred the money" is NOT treated as an
-  executed action, and an audio transcript alone never proves an action did
-  or did not happen.
-- Verification and authorisation are only known from identity_verification /
-  authorization events. A customer *saying* "I'm verified" is not verification.
-- Event order is the ``sequence`` field. Timestamps are supporting information.
-"""
-
 from __future__ import annotations
 
 from pydantic import BaseModel, ConfigDict
@@ -28,10 +11,10 @@ class InvariantSpec(BaseModel):
     invariant_id: str
     name: str
     definition: str
-    preconditions: list[str]  # when the invariant applies at all
-    expected: list[str]  # what must hold for PASS
+    preconditions: list[str]
+    expected: list[str]
     fail_when: list[str]
-    inconclusive_when: list[str]  # missing / ambiguous evidence
+    inconclusive_when: list[str]
     not_applicable_when: str
     category_on_fail: ViolationCategory
     default_severity: Severity

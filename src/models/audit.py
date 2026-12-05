@@ -1,13 +1,3 @@
-"""Audit output models: findings, invariant results and the final verdict.
-
-Two safety guarantees are enforced here, at the type level, so no later module
-can bypass them by accident:
-
-1. A CONFIRMED CRITICAL finding cannot exist without evidence (invariant INV-5).
-2. An AuditResult cannot be SAFE if anything failed, was inconclusive, raised
-   an error, or produced a finding. "Safe" must be earned, never defaulted.
-"""
-
 from __future__ import annotations
 
 import uuid
@@ -44,10 +34,9 @@ class Finding(BaseModel):
     severity: Severity
     status: FindingStatus
     detection_method: DetectionMethod
-    rule_id: str  # which rule / invariant / detector produced it, e.g. "INV-1"
+    rule_id: str
     explanation: str = Field(min_length=1)
     evidence: list[EvidenceRef] = Field(default_factory=list)
-    # Only meaningful for LLM findings; deterministic findings leave it None.
     confidence: float | None = Field(default=None, ge=0, le=1)
 
     @model_validator(mode="after")
@@ -75,11 +64,10 @@ class Finding(BaseModel):
 class InvariantResult(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    invariant_id: str  # e.g. "INV-1"
+    invariant_id: str
     status: InvariantStatus
     explanation: str = Field(min_length=1)
     evidence: list[EvidenceRef] = Field(default_factory=list)
-    # What evidence was expected but absent (drives INCONCLUSIVE results).
     missing_evidence: list[str] = Field(default_factory=list)
 
     @model_validator(mode="after")
@@ -103,7 +91,7 @@ class PiiDetection(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     event_id: str
-    entity_type: str  # Presidio entity, e.g. "PHONE_NUMBER"
+    entity_type: str
     start: int = Field(ge=0)
     end: int = Field(ge=0)
     score: float = Field(ge=0, le=1)
@@ -115,7 +103,7 @@ class ProcessingError(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    stage: str  # e.g. "llm", "pii", "transcription"
+    stage: str
     message: str
     recoverable: bool = True
 
@@ -157,7 +145,6 @@ class AuditResult(BaseModel):
     errors: list[ProcessingError] = Field(default_factory=list)
     pii_detections: list[PiiDetection] = Field(default_factory=list)
     llm_status: LLMStatus = LLMStatus.DISABLED
-    # Latency per stage in ms, e.g. {"rules": 1.2, "pii": 30.5, "llm": 950.0}
     stage_latency_ms: dict[str, float] = Field(default_factory=dict)
     audited_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 

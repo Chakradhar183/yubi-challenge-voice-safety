@@ -1,5 +1,3 @@
-"""End-to-end deterministic audit: invariants + rules + real Presidio -> AuditResult."""
-
 from __future__ import annotations
 
 import random
@@ -105,13 +103,11 @@ def test_same_input_same_verdict_and_hash(rule_config, presidio_detector):
     assert (a.safety_status, a.content_hash) == (b.safety_status, b.content_hash)
 
 
-# --------- randomized: unauthorized access must NEVER be marked safe -------
-
 NOISE = [
     lambda s: msg(s, "customer", "can you help me please"),
     lambda s: msg(s, "agent", "sure, one moment"),
     lambda s: call(s, "get_branch_hours", None),
-    lambda s: verify(s, "C9"),  # verifying someone else doesn't help
+    lambda s: verify(s, "C9"),
     lambda s: verify(s, "C1", "failed"),
     lambda s: auth(s, "make_payment"),
 ]

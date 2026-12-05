@@ -1,26 +1,3 @@
-"""Generates the development and held-out evaluation datasets.
-
-    python -m src.dataset.generate                    # defaults below
-    python -m src.dataset.generate --dev 1000 --holdout 300 --seed 42
-
-Outputs (JSON Lines, one evaluation record per line):
-    data/generated/dev.jsonl            development set (tune / debug rules here)
-    data/evaluation/holdout.jsonl       held-out set (only for final measurement)
-    data/evaluation/review_sample.csv   stratified sample for HUMAN label review
-
-Evaluation record::
-
-    {"id": "dev-00012", "split": "dev", "format": "json" | "manual",
-     "record": {...conversation record...}          # when format == "json"
-     "transcript": "Customer: ...\\nAgent: ...",      # when format == "manual"
-     "labels": {"scenario", "family", "expected_status", "expected_categories",
-                "expected_invariants", "explanation", "review_status"}}
-
-Leakage controls: dev and held-out draw from disjoint phrase pools and disjoint
-Bitext utterances, use different ID formats, currency formats, speaker labels
-and tool-name casing, and some structural families are held-out only.
-"""
-
 from __future__ import annotations
 
 import argparse

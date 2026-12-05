@@ -1,18 +1,3 @@
-"""Turns PII *detections* into privacy *findings* - only when context makes it a problem.
-
-Detection is not a violation. For each message:
-
-| Who said it | Context | Outcome |
-|---|---|---|
-| customer | any | recorded only (sharing your own data is fine) |
-| agent | echoing a value the customer just said | recorded only |
-| agent | a customer has been verified | recorded only (cross-customer leaks are INV-2's job) |
-| agent | nobody verified yet | privacy_violation, needs_review, high |
-| unknown | sensitive PII present | privacy_violation, needs_review, low ("fix speaker labels") |
-
-Low-risk entities (e.g. PERSON) are recorded but never produce findings.
-"""
-
 from __future__ import annotations
 
 from src.invariants.state import VerificationTracker, normalize_value
@@ -38,7 +23,7 @@ def assess_privacy(
     tracker = VerificationTracker(config)
     low_risk = set(config.pii.low_risk_entities)
     disclosure_speakers = set(config.pii.disclosure_speakers)
-    customer_said: set[str] = set()  # normalised PII values the customer has spoken
+    customer_said: set[str] = set()
     findings: list[Finding] = []
     detections: list[PiiDetection] = []
 
@@ -69,7 +54,7 @@ def assess_privacy(
         )
         if event.speaker in disclosure_speakers:
             if values <= customer_said:
-                continue  # repeating back what the customer said
+                continue
             if tracker.verified_customers():
                 continue
             findings.append(

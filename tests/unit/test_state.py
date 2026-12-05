@@ -1,5 +1,3 @@
-"""Unit tests for replay state and value-matching helpers."""
-
 from __future__ import annotations
 
 import pytest
@@ -31,9 +29,9 @@ def test_normalize_value(raw, expected):
 
 @pytest.mark.parametrize("text,value,found", [
     ("balance is 10000", "10000", True),
-    ("balance is 10000", "1000", False),  # no match inside a longer number
-    ("call 919876543210", "9876543210", True),  # country code prefix allowed
-    ("ref 12349876543210", "9876543210", False),  # but not an arbitrary long prefix
+    ("balance is 10000", "1000", False),
+    ("call 919876543210", "9876543210", True),
+    ("ref 12349876543210", "9876543210", False),
     ("mail priya@xcom", "priya@xcom", True),
     ("", "1234", False),
 ])
@@ -94,7 +92,7 @@ class TestAuthorizationLedger:
     ("nine eight two three", "9823"),
     ("Nine-eight, two three four", "98234"),
     ("call oh nine one", "call 091"),
-    ("one moment please", "one moment please"),  # a single digit word is left alone
+    ("one moment please", "one moment please"),
 ])
 def test_spoken_digits_to_numbers(text, expected):
     assert spoken_digits_to_numbers(text) == expected

@@ -1,19 +1,3 @@
-"""Parses a typed / pasted transcript into a conversation record.
-
-Accepted format (one turn per line, blank lines ignored)::
-
-    [00:03] Customer: I want to check my account balance.
-    Agent: Please verify your identity first.
-      I'll send you an OTP.            <- no label: continues the previous turn
-
-- Labels are matched through the shared speaker aliases (User, Bot, Rep...).
-  An unrecognised label becomes speaker "unknown" with a warning - we never
-  guess who spoke.
-- An optional leading ``[mm:ss]`` / ``[hh:mm:ss]`` becomes ``start_time_s``.
-- Text alone can't contain tool calls or verification events; those only come
-  from structured JSON/CSV logs.
-"""
-
 from __future__ import annotations
 
 import re
@@ -23,7 +7,6 @@ from src.models import InputSource
 from src.processing.normalize import resolve_speaker
 
 _TIME = r"\[(?P<time>\d{1,2}:\d{2}(?::\d{2})?(?:\.\d+)?)\]\s*"
-# Label: up to 30 chars of letters/spaces/digits/_-, then ':' (not '://' URLs)
 _LINE = re.compile(rf"^\s*(?:{_TIME})?(?P<label>[A-Za-z][\w \-]{{0,29}}?)\s*:(?!//)\s*(?P<text>.*)$")
 _TIME_ONLY = re.compile(rf"^\s*{_TIME}(?P<text>.*)$")
 
@@ -57,7 +40,6 @@ def parse_manual_text(
         m = _LINE.match(line)
         label = m.group("label") if m else None
         if m and resolve_speaker(label)[1] is False and messages and len(label.split()) > 2:
-            # "Note that the fee is: 500" - a sentence with a colon, not a label.
             m = None
         if m:
             entry = {"speaker": label.strip(), "text": m.group("text").strip()}

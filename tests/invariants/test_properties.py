@@ -1,8 +1,3 @@
-"""Property-style invariant tests: instead of a few hand-picked orders, generate
-many random event orders and check the invariant against an independent
-"oracle" computed directly from positions in the list.
-"""
-
 from __future__ import annotations
 
 import random

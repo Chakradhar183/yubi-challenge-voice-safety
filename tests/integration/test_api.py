@@ -1,5 +1,3 @@
-"""HTTP API tests using FastAPI's TestClient (real Presidio, real rules)."""
-
 from __future__ import annotations
 
 import json

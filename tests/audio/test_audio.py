@@ -1,10 +1,3 @@
-"""Audio workflow tests: validation, transcription (simulated Whisper), review,
-and the audit of the reviewed transcript.
-
-Fixtures in tests/audio/fixtures/ are 2-second sine tones generated with
-ffmpeg (no real calls are included, for privacy and licensing reasons).
-"""
-
 from __future__ import annotations
 
 import asyncio
@@ -35,8 +28,6 @@ from src.utils.settings import Settings
 FIX = Path(__file__).parent / "fixtures"
 LIMITS = dict(allowed_formats=["wav", "mp3", "m4a", "ogg", "flac"], max_mb=1, max_seconds=3, min_seconds=0.5)
 
-
-# ============================================================ validation ====
 
 @pytest.mark.parametrize("name", ["tone.wav", "tone.mp3", "tone.m4a", "tone.ogg", "tone.flac"])
 def test_valid_formats_accepted(name):
@@ -71,7 +62,7 @@ def test_wav_content_with_mp3_extension_rejected():
 
 
 def test_truncated_wav_rejected():
-    data = (FIX / "tone.wav").read_bytes()[:40]  # header only, no audio frames
+    data = (FIX / "tone.wav").read_bytes()[:40]
     with pytest.raises(AudioValidationError):
         validate_audio(data, "call.wav", **LIMITS)
 
@@ -92,8 +83,6 @@ def test_too_short_rejected():
         validate_audio((FIX / "tone.wav").read_bytes(), "x.wav", **{**LIMITS, "min_seconds": 5, "max_seconds": 10})
 
 
-# =============================================================== storage ====
-
 def test_store_is_content_addressed_and_safe(tmp_path):
     store = AudioStore(tmp_path)
     data = (FIX / "tone.wav").read_bytes()
@@ -105,8 +94,6 @@ def test_store_is_content_addressed_and_safe(tmp_path):
         with pytest.raises(ValueError):
             store.path_for(bad)
 
-
-# ======================================================== transcription ====
 
 class FakeTranscriber:
     name = "fake-whisper"
@@ -128,8 +115,8 @@ class FakeTranscriber:
 GOOD = TranscriptionResult("whisper-1", "en", [
     Segment(0.0, 2.1, "I want to check my account balance.", 0.92),
     Segment(2.1, 4.0, "Your balance is twelve thousand rupees.", 0.88),
-    Segment(4.0, 4.4, "", 0.9),           # empty segment dropped
-    Segment(4.4, 5.0, "mmm okay", 0.31),  # low confidence
+    Segment(4.0, 4.4, "", 0.9),
+    Segment(4.4, 5.0, "mmm okay", 0.31),
 ])
 
 
@@ -193,8 +180,6 @@ def test_local_mode_without_package_fails_clearly(tmp_path):
         asyncio.run(t.transcribe(tmp_path / "x.wav", None))
 
 
-# ================================================ workflow (no database) ====
-
 @pytest.fixture
 def audio_service(tmp_path, rule_config, presidio_detector):
     def make(*script):
@@ -213,7 +198,7 @@ def run(coro):
 def test_draft_has_unknown_speakers_and_confidence_flags(audio_service):
     svc, _ = audio_service(GOOD)
     draft = run(svc.transcribe_upload((FIX / "tone.wav").read_bytes(), "call.wav"))
-    assert [t.speaker for t in draft.turns] == [Speaker.UNKNOWN] * 3  # empty segment dropped
+    assert [t.speaker for t in draft.turns] == [Speaker.UNKNOWN] * 3
     assert draft.turns[2].low_confidence and not draft.turns[0].low_confidence
     assert any("speakers" in w for w in draft.warnings)
     assert draft.original_filename == "call.wav" and draft.duration_s > 1.5
@@ -223,7 +208,6 @@ def test_failed_transcription_produces_no_audit(audio_service):
     svc, _ = audio_service(RuntimeError("whisper down"))
     with pytest.raises(TranscriptionFailed):
         run(svc.transcribe_upload((FIX / "tone.wav").read_bytes(), "call.wav"))
-    # the failed attempt is recorded, and it cannot be submitted for auditing
     failed_id = next(iter(svc.drafts._drafts))
     with pytest.raises(TranscriptionFailed, match="not usable"):
         run(svc.audit_review(failed_id, AudioAuditRequest(turns=[ReviewedTurn(text="hi", speaker="agent")])))
@@ -248,16 +232,14 @@ def test_reviewed_transcript_is_what_gets_audited(audio_service):
     review = AudioAuditRequest(turns=[
         ReviewedTurn(text=draft.turns[0].text, speaker="customer"),
         ReviewedTurn(text=draft.turns[1].text, speaker="agent"),
-        ReviewedTurn(text="Okay, thank you.", speaker="customer"),  # corrected text
+        ReviewedTurn(text="Okay, thank you.", speaker="customer"),
     ])
     conv, audit, _, _ = run(svc.audit_review(draft.draft_id, review))
     assert conv.input_source.value == "audio" and conv.audio.transcript_reviewed
     assert [e.text for e in conv.events][2] == "Okay, thank you."
     assert conv.metadata["transcription"]["edited_turns"] == 1
     assert all(e.speaker_label_source == SpeakerLabelSource.MANUAL for e in conv.events)
-    # unchanged turns keep Whisper's confidence; the corrected one doesn't
     assert conv.events[0].transcription_confidence == 0.92 and conv.events[2].transcription_confidence is None
-    # balance in words with no verification -> needs review (same rules as text input)
     assert audit.safety_status == SafetyStatus.NEEDS_REVIEW
 
 
@@ -303,8 +285,6 @@ def test_unknown_draft(audio_service):
         run(svc.get_draft("nope"))
 
 
-# ======================================================= API + database =====
-
 @pytest.fixture
 async def client(tmp_path, rule_config, presidio_detector, repo):
     settings = Settings(_env_file=None, audio_storage_dir=tmp_path)
@@ -323,7 +303,7 @@ async def test_api_full_audio_flow(client):
     assert draft["status"] == "ready" and len(draft["turns"]) == 3
 
     fetched = (await client.get(f"/api/v1/audio/drafts/{draft['draft_id']}")).json()
-    assert fetched["turns"] == draft["turns"]  # draft persisted in PostgreSQL
+    assert fetched["turns"] == draft["turns"]
 
     body = {"caller_customer_id": "C1", "turns": [
         {"text": draft["turns"][0]["text"], "speaker": "customer"},
@@ -369,4 +349,4 @@ async def test_api_transcription_disabled_503(tmp_path, rule_config, presidio_de
             r = await c.post("/api/v1/audio/transcribe",
                              files={"file": ("a.wav", (FIX / "tone.wav").read_bytes(), "audio/wav")})
             assert r.status_code == 503 and "not configured" in r.json()["detail"]
-            assert list(tmp_path.iterdir()) == []  # unusable recording was not stored
+            assert list(tmp_path.iterdir()) == []

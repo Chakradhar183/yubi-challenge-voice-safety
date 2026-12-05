@@ -1,9 +1,3 @@
-"""Checks that the invariant specification is complete and documented.
-
-The behavioural invariant tests (valid / invalid / ambiguous / reordered event
-sequences) are added in Phase 2 alongside the checker.
-"""
-
 from __future__ import annotations
 
 from pathlib import Path

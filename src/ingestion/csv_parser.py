@@ -1,16 +1,3 @@
-"""Parses CSV uploads: one row per event, grouped into conversations by
-``conversation_id`` (rows keep their file order within a conversation).
-
-Minimal file (messages only)::
-
-    conversation_id,speaker,text
-    c1,customer,What's my balance?
-    c1,agent,Please verify first.
-
-Full column list and rules: docs/INPUT_FORMATS.md. Row numbers in error
-messages match the line numbers a spreadsheet shows (header = row 1).
-"""
-
 from __future__ import annotations
 
 import csv
@@ -22,7 +9,6 @@ from src.ingestion.common import IngestionError, ParsedRecord, to_parsed_record
 from src.models import InputSource
 
 REQUIRED_COLUMNS = {"conversation_id"}
-# Per-conversation columns (same value on every row of a conversation).
 CONVERSATION_COLUMNS = {"agent_id", "caller_customer_id"}
 EVENT_COLUMNS = {
     "event_id", "sequence", "timestamp", "event_type", "speaker", "text",
@@ -70,7 +56,7 @@ def parse_csv_bytes(data: bytes, *, max_records: int = 1000) -> list[ParsedRecor
     if not data or not data.strip():
         raise IngestionError("file is empty")
     try:
-        text = data.decode("utf-8-sig")  # tolerate Excel's BOM
+        text = data.decode("utf-8-sig")
     except UnicodeDecodeError:
         raise IngestionError("file is not valid UTF-8 text") from None
 
@@ -86,15 +72,14 @@ def parse_csv_bytes(data: bytes, *, max_records: int = 1000) -> list[ParsedRecor
         raise IngestionError("CSV needs an 'event_type' or 'text' column")
     file_warnings = [f"ignored unknown column '{c}'" for c in sorted(columns - ALL_COLUMNS)]
 
-    # Group rows by conversation, keeping first-seen order.
     groups: dict[str, list[tuple[int, dict[str, str]]]] = {}
     row_errors: list[str] = []
     for rownum, row in enumerate(reader, start=2):
-        if None in row:  # more cells than headers
+        if None in row:
             row_errors.append(f"row {rownum}: has more values than there are columns")
             continue
         if not any((v or "").strip() for v in row.values()):
-            continue  # skip blank lines
+            continue
         conv_id = (row.get("conversation_id") or "").strip()
         if not conv_id:
             row_errors.append(f"row {rownum}: missing conversation_id")
@@ -127,6 +112,5 @@ def parse_csv_bytes(data: bytes, *, max_records: int = 1000) -> list[ParsedRecor
             results.append(to_parsed_record(index, label, record, InputSource.CSV, file_warnings))
 
     if row_errors:
-        # Rows that couldn't be assigned to any conversation.
         results.append(ParsedRecord(len(results), "unassigned rows", errors=row_errors))
     return results

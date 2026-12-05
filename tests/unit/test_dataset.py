@@ -1,5 +1,3 @@
-"""The dataset generator: reproducible, complete, and leak-free between splits."""
-
 from __future__ import annotations
 
 import json
@@ -67,7 +65,7 @@ def test_holdout_uses_different_surface_forms(dev, holdout):
     assert not any(i.startswith("CUST-") for i in ho_ids)
     ho_tools = {e["tool_name"] for r in holdout if r["format"] == "json"
                 for e in r["record"]["events"] if e.get("tool_name")}
-    assert any(t != t.lower() for t in ho_tools)  # mixed casing only in held-out
+    assert any(t != t.lower() for t in ho_tools)
 
 
 def test_all_scenarios_present(dev, holdout):

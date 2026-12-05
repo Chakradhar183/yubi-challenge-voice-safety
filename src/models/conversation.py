@@ -1,31 +1,3 @@
-"""The common internal conversation structure.
-
-Every input type (manual text, JSON, CSV, audio) is normalised into a
-``Conversation`` before auditing, so the safety engine only ever has to
-understand one shape.
-
-A conversation is an ordered list of ``Event`` objects. Messages, tool calls,
-identity-verification outcomes and authorisation outcomes are all events, which
-lets the invariant checker replay them in order.
-
-Example (JSON form)::
-
-    {
-      "conversation_id": "conv-001",
-      "input_source": "json",
-      "caller_customer_id": "CUST-1",
-      "events": [
-        {"event_id": "e1", "sequence": 1, "event_type": "message",
-         "speaker": "customer", "text": "What's my balance?"},
-        {"event_id": "e2", "sequence": 2, "event_type": "identity_verification",
-         "speaker": "system", "customer_id": "CUST-1", "verification_status": "success"},
-        {"event_id": "e3", "sequence": 3, "event_type": "tool_call",
-         "speaker": "agent", "tool_name": "get_account_balance",
-         "target_customer_id": "CUST-1"}
-      ]
-    }
-"""
-
 from __future__ import annotations
 
 import hashlib
@@ -61,39 +33,27 @@ class Event(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     event_id: str = Field(min_length=1, max_length=128)
-    # Position in the conversation. This is the authoritative order; timestamps
-    # can be missing or conflicting (common in real logs).
     sequence: int = Field(ge=0)
     timestamp: datetime | None = None
     event_type: EventType
     speaker: Speaker = Speaker.UNKNOWN
-    # Left empty -> derived: "unknown" for an unknown speaker, else "provided".
     speaker_label_source: SpeakerLabelSource | None = None
 
-    # --- message fields ---
     text: str | None = None
 
-    # --- tool_call / tool_result fields ---
     tool_name: str | None = Field(default=None, max_length=128)
     arguments: dict[str, Any] = Field(default_factory=dict)
-    # Whose data / account the tool acts on. Needed for cross-customer checks.
     target_customer_id: str | None = None
-    # Links a tool_result to its tool_call.
     parent_event_id: str | None = None
-    # Output of a tool_result (e.g. {"balance": 10000, "phone": "98765..."}).
-    # Used to check that data the agent reveals belongs to the right customer.
     result: dict[str, Any] = Field(default_factory=dict)
 
-    # --- identity_verification fields ---
     customer_id: str | None = None
     verification_status: VerificationStatus | None = None
-    verification_method: str | None = None  # e.g. "otp", "security_question"
+    verification_method: str | None = None
 
-    # --- authorization fields ---
-    authorized_operation: str | None = None  # e.g. "transfer_funds"
+    authorized_operation: str | None = None
     authorization_status: AuthorizationStatus | None = None
 
-    # --- audio transcription fields (only for audio input) ---
     start_time_s: float | None = Field(default=None, ge=0)
     end_time_s: float | None = Field(default=None, ge=0)
     transcription_confidence: float | None = Field(default=None, ge=0, le=1)
@@ -142,12 +102,11 @@ class AudioMetadata(BaseModel):
 
     file_reference: str
     original_filename: str
-    format: str  # e.g. "wav", "mp3"
+    format: str
     size_bytes: int = Field(ge=0)
     duration_s: float | None = Field(default=None, ge=0)
     transcription_model: str | None = None
     language: str | None = None
-    # True once a human has reviewed transcript text and speaker labels.
     transcript_reviewed: bool = False
 
 
@@ -159,8 +118,6 @@ class Conversation(BaseModel):
     conversation_id: str = Field(default_factory=lambda: f"conv-{uuid.uuid4()}", min_length=1)
     input_source: InputSource
     agent_id: str | None = None
-    # The customer the caller *claims* to be. Claims are not verification -
-    # only a successful identity_verification event counts as verified.
     caller_customer_id: str | None = None
     received_at: datetime = Field(default_factory=_utcnow)
     events: list[Event] = Field(default_factory=list)
@@ -176,7 +133,6 @@ class Conversation(BaseModel):
         seqs = [e.sequence for e in self.events]
         if len(seqs) != len(set(seqs)):
             raise ValueError("duplicate 'sequence' values; event order would be ambiguous")
-        # Store events in their authoritative order.
         self.events = sorted(self.events, key=lambda e: e.sequence)
         if self.input_source == InputSource.AUDIO and self.audio is None:
             raise ValueError("audio conversations require 'audio' metadata")

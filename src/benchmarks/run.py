@@ -1,22 +1,3 @@
-"""Benchmarks: `make benchmark` (or `python -m src.benchmarks.run`).
-
-Writes data/benchmarks/benchmark.json (shown on the dashboard's Performance
-page) and prints a table. Every result row says whether it is MEASURED or a
-SIMULATION, and whether external API latency is included.
-
-    B1  text transcripts      manual parser + deterministic audit, in process
-    B2  structured JSON       normaliser + deterministic audit, concurrency 1/8/32, in process
-    B3  JSON batch via API    HTTP API + PostgreSQL storage, batches of 100 (needs a database)
-    B4  audio intake          validation + private storage of a recording (measured)
-    B5  audio -> audit        whole workflow with an instant fake transcriber (our overhead only)
-    B6  transcription         real Whisper only if OPENAI_API_KEY is set, else NOT MEASURED
-    B7  LLM latency hiding    fake LLM with fixed 500 ms latency: SIMULATION of concurrency effect
-    B8  multi-process         the B2 workload split over N worker processes (horizontal scaling)
-
-The PII detector's per-text cache is bypassed: the synthetic workload repeats
-template sentences far more than real calls, so caching would inflate results.
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -39,7 +20,7 @@ DAILY_TARGET = 100_000
 
 def environment() -> dict[str, Any]:
     cpu = platform.processor() or "unknown"
-    try:  # Linux has a friendlier model name
+    try:
         with open("/proc/cpuinfo", encoding="utf-8") as fh:
             cpu = next(line.split(":", 1)[1].strip() for line in fh if line.startswith("model name"))
     except (OSError, StopIteration):
@@ -64,13 +45,13 @@ def environment() -> dict[str, Any]:
 def peak_rss_mb() -> float | None:
     """Peak resident memory of this process in MB (Linux/macOS and Windows)."""
     try:
-        import resource  # Unix only
+        import resource
 
         kb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-        return round(kb / 1024 / (1024 if sys.platform == "darwin" else 1), 1)  # macOS reports bytes
+        return round(kb / 1024 / (1024 if sys.platform == "darwin" else 1), 1)
     except ImportError:
         pass
-    try:  # Windows: PeakWorkingSetSize via the Win32 API
+    try:
         import ctypes
         from ctypes import wintypes
 
@@ -112,8 +93,6 @@ def row(name: str, records: int, concurrency: int, elapsed_s: float, latencies_m
     }
 
 
-# ------------------------------------------------------------------ workload --
-
 def workload(n: int, seed: int) -> tuple[list[Any], list[str]]:
     """Fresh generated conversations (seed differs from the evaluation sets)."""
     from src.dataset.generate import generate_split
@@ -154,8 +133,6 @@ async def timed_batch(items: list[Any], fn, concurrency: int) -> tuple[float, li
     return time.perf_counter() - start, lat, errors, results
 
 
-# ---------------------------------------------------------- multi-process --
-
 def _worker(records: list[dict]) -> tuple[float, int]:
     """Runs in a separate process: load models, then time only the auditing."""
     import asyncio as aio
@@ -169,7 +146,7 @@ def _worker(records: list[dict]) -> tuple[float, int]:
     det._cached = det._analyze
     svc = AuditService(get_rule_config(), det)
     convs = [Conversation.model_validate(r) for r in records]
-    aio.run(svc.audit(convs[0]))  # warm-up
+    aio.run(svc.audit(convs[0]))
     start = time.perf_counter()
 
     async def all_():
@@ -187,7 +164,7 @@ def multi_process(convs: list[Any], workers: int) -> dict[str, Any]:
     shards = [payload[i::workers] for i in range(workers)]
     with ProcessPoolExecutor(max_workers=workers) as pool:
         outs = list(pool.map(_worker, shards))
-    elapsed = max(e for e, _ in outs)  # shards run in parallel; the slowest decides
+    elapsed = max(e for e, _ in outs)
     n = sum(k for _, k in outs)
     return {"benchmark": "B8 structured JSON, multi-process", "records": n, "concurrency": workers,
             "throughput_per_s": round(n / elapsed, 2), "mean_ms": None, "p50_ms": None, "p95_ms": None,
@@ -196,8 +173,6 @@ def multi_process(convs: list[Any], workers: int) -> dict[str, Any]:
             "notes": f"{workers} worker processes, each with its own models (startup excluded); "
                      "concurrency column = processes"}
 
-
-# -------------------------------------------------------------- benchmarks --
 
 async def run(args) -> dict[str, Any]:
     from src.api.app import connect_database, create_app
@@ -222,9 +197,6 @@ async def run(args) -> dict[str, Any]:
 
     settings = get_settings()
     config, detector = get_rule_config(), get_pii_detector()
-    # The detector caches results per text. The synthetic workload repeats
-    # template sentences far more than real calls do, so the cache would make
-    # every run after the first look several times faster. Benchmarks bypass it.
     detector._cached = detector._analyze
     results: list[dict[str, Any]] = []
     stage_samples: dict[str, list[float]] = {}
@@ -232,9 +204,8 @@ async def run(args) -> dict[str, Any]:
     print(f"generating workload ({args.records} conversations, seed {args.seed})...", flush=True)
     convs, transcripts = workload(args.records, args.seed)
     svc = AuditService(config, detector, max_concurrency=64)
-    await svc.audit(convs[0])  # warm-up (lazy imports, first spaCy call)
+    await svc.audit(convs[0])
 
-    # B1 text transcripts ------------------------------------------------------
     async def audit_text(text):
         rec = parse_manual_text(text)
         return await svc.audit(rec.conversation)
@@ -243,7 +214,6 @@ async def run(args) -> dict[str, Any]:
     results.append(row("B1 text transcripts (parse + audit)", len(transcripts), 1, el, lat, err,
                        notes="deterministic checks only; LLM disabled"))
 
-    # B2 structured JSON, concurrency scaling --------------------------------
     for conc in (1, 8, 32):
         el, lat, err, audits = await timed_batch(convs, svc.audit, conc)
         results.append(row("B2 structured JSON (audit)", len(convs), conc, el, lat, err,
@@ -254,7 +224,6 @@ async def run(args) -> dict[str, Any]:
                 for stage, ms in (a.stage_latency_ms if a else {}).items():
                     stage_samples.setdefault(stage, []).append(ms)
 
-    # B3 HTTP API + PostgreSQL --------------------------------------------------
     if args.skip_db:
         results.append({"benchmark": "B3 JSON batch via API + PostgreSQL", "kind": "not measured",
                         "notes": "skipped (--skip-db)"})
@@ -289,15 +258,14 @@ async def run(args) -> dict[str, Any]:
             r["p95_batch_ms"] = pct(lat, 0.95)
             results.append(r)
             await db.dispose()
-        except Exception as exc:  # no database reachable
+        except Exception as exc:
             results.append({"benchmark": "B3 JSON batch via API + PostgreSQL", "kind": "not measured",
                             "notes": f"database unavailable: {type(exc).__name__}"})
 
-    # B4 / B5 audio -----------------------------------------------------------
     audio_bytes = (ROOT / "data/audio_samples/sample_tone.wav").read_bytes()
     with tempfile.TemporaryDirectory() as tmp:
         store = AudioStore(Path(tmp))
-        validate_audio(audio_bytes, "a.wav", allowed_formats=settings.audio_formats,  # warm-up (imports)
+        validate_audio(audio_bytes, "a.wav", allowed_formats=settings.audio_formats,
                        max_mb=settings.max_audio_mb, max_seconds=settings.max_audio_seconds,
                        min_seconds=settings.min_audio_seconds)
         lat = []
@@ -334,7 +302,6 @@ async def run(args) -> dict[str, Any]:
                            notes="instant fake transcriber: measures validation, storage, draft, review "
                                  "and audit only. Add Whisper time (B6) for the real total."))
 
-    # B6 real Whisper ----------------------------------------------------------
     transcriber = build_transcriber(settings) if not args.skip_external else None
     if transcriber is None:
         results.append({"benchmark": "B6 Whisper transcription", "kind": "not measured",
@@ -361,7 +328,6 @@ async def run(args) -> dict[str, Any]:
         results.append(row("B6 Whisper transcription (real API)", 3, 1, time.perf_counter() - start, lat,
                            errors, external_api=True, notes="2 s recording; network + provider time"))
 
-    # B7 LLM latency hiding (simulation) ---------------------------------------
     class SlowFakeLLM:
         name = "fake-500ms"
 
@@ -378,7 +344,6 @@ async def run(args) -> dict[str, Any]:
                            notes="fake LLM that sleeps 500 ms: shows that concurrency hides network latency. "
                                  "Real provider latency and rate limits NOT measured."))
 
-    # B8 horizontal scaling across processes ------------------------------------
     for workers in ([] if args.skip_processes else sorted({1, min(2, os.cpu_count() or 1), os.cpu_count() or 1})):
         print(f"B8: {workers} process(es)...", flush=True)
         results.append(multi_process(convs, workers))

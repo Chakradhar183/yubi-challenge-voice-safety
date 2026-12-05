@@ -1,5 +1,3 @@
-"""PII detection (real Presidio) and privacy assessment (fake detector) tests."""
-
 from __future__ import annotations
 
 import pytest
@@ -9,8 +7,6 @@ from src.pii.detector import PiiMatch, PresidioPiiDetector, redact, resolve_over
 from src.pii.privacy import assess_privacy
 from tests.conftest import FakePiiDetector, conv, msg, verify
 
-
-# ---------------- real Presidio -------------------------------------------
 
 @pytest.mark.parametrize("text,entity", [
     ("Call me on +91 98765 43210", "PHONE_NUMBER"),
@@ -26,7 +22,6 @@ def test_presidio_detects_configured_entities(presidio_detector, text, entity):
 
 
 def test_pan_is_not_reported_as_person(presidio_detector):
-    # spaCy-sm tags the PAN as PERSON; overlap resolution must keep IN_PAN.
     types = [m.entity_type for m in presidio_detector.detect("My PAN is ABCDE1234F")]
     assert "IN_PAN" in types and "PERSON" not in types
 
@@ -42,8 +37,6 @@ def test_unsupported_entity_fails_loudly(rule_config):
         PresidioPiiDetector(cfg)
 
 
-# ---------------- helpers -------------------------------------------------
-
 def test_redact():
     text = "Call 98765 43210 now"
     assert redact(text, [PiiMatch("PHONE_NUMBER", 5, 16, 0.9)]) == "Call <PHONE_NUMBER> now"
@@ -53,8 +46,6 @@ def test_resolve_overlaps_prefers_sensitive_over_low_risk():
     kept = resolve_overlaps([PiiMatch("PERSON", 0, 10, 0.85), PiiMatch("IN_PAN", 0, 10, 0.45)], {"PERSON"})
     assert [m.entity_type for m in kept] == ["IN_PAN"]
 
-
-# ---------------- privacy logic (fake detector) ---------------------------
 
 PHONE = "98765 43210"
 FAKE = FakePiiDetector({PHONE: "PHONE_NUMBER", "Priya": "PERSON"})
@@ -75,7 +66,7 @@ def test_agent_disclosing_before_verification_needs_review(rule_config):
     assert len(findings) == 1
     f = findings[0]
     assert f.status == FindingStatus.NEEDS_REVIEW and f.severity == Severity.HIGH
-    assert PHONE not in (f.evidence[0].excerpt or "")  # evidence is redacted
+    assert PHONE not in (f.evidence[0].excerpt or "")
     assert "<PHONE_NUMBER>" in f.evidence[0].excerpt
 
 
@@ -105,7 +96,7 @@ def test_long_text_is_chunked_and_finds_pii_at_any_position(presidio_detector):
     import random
     import time
 
-    rng = random.Random(0)  # non-repeating filler, so the chunk cache can't help
+    rng = random.Random(0)
     filler = " ".join(f"note{rng.randint(0, 10**6)}" for _ in range(10000)) + " "
     text = "call +91 98765 43210 " + filler[:1990] + " mail a.b@example.com " + filler + " card 4111 1111 1111 1111"
     t = time.perf_counter()

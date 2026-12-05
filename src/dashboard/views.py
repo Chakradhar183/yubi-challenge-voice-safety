@@ -1,5 +1,3 @@
-"""The seven dashboard pages. Each page is a function registered in app.py."""
-
 from __future__ import annotations
 
 import json
@@ -30,8 +28,6 @@ from src.dashboard.ui import (
 SAMPLE = ("Customer: I want to check my account balance.\nAgent: Please verify your identity first.\n"
           "Customer: My verification is complete.\nAgent: Your account balance is ₹10,000.")
 
-
-# ================================================================= 1. overview
 
 def overview() -> None:
     st.title("Overview")
@@ -83,8 +79,6 @@ def overview() -> None:
     else:
         st.caption("No high or critical alerts.")
 
-
-# ========================================================= 2. test a conversation
 
 def _show_batch(result: dict) -> None:
     sm = result["summary"]
@@ -175,7 +169,7 @@ def _audio_tab(replace: bool) -> None:
                     status.update(label=f"Transcribed: {len(draft['turns'])} turns", state="complete")
                     st.session_state["draft"] = draft
                     st.session_state.pop("audio_result", None)
-                else:  # keep the reason (shown inside the box) visible
+                else:
                     status.update(label="Transcription failed — nothing was audited", state="error",
                                   expanded=True)
 
@@ -231,8 +225,6 @@ def _audio_tab(replace: bool) -> None:
         show_audit(out["audit"], out["conversation"], out["warnings"], out["storage"])
 
 
-# ======================================================= 3. conversation monitoring
-
 def monitoring() -> None:
     st.title("Conversation Monitoring")
     c1, c2, c3 = st.columns([1, 1, 1])
@@ -284,8 +276,6 @@ def monitoring() -> None:
                 st.dataframe(evidence_table(f["evidence"]), hide_index=True, width="stretch")
 
 
-# ======================================================== 4. violation detection
-
 def violations() -> None:
     st.title("Violation Detection")
     c = st.columns(4)
@@ -324,8 +314,6 @@ def violations() -> None:
     st.write(f["explanation"])
     st.dataframe(evidence_table(f["evidence"]), hide_index=True, width="stretch")
 
-
-# ===================================================== 5. invariant verification
 
 def invariants() -> None:
     st.title("Invariant Verification")
@@ -383,8 +371,6 @@ def invariants() -> None:
     elif page:
         st.caption("No results match.")
 
-
-# ======================================================== 6. performance analytics
 
 def performance() -> None:
     st.title("Performance Analytics")
@@ -471,8 +457,6 @@ def performance() -> None:
     else:
         st.info("No benchmark results yet. Run `make benchmark`.")
 
-
-# =============================================================== 7. audit reports
 
 def reports() -> None:
     st.title("Audit Reports")

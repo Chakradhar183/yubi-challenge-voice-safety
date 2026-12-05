@@ -1,9 +1,3 @@
-"""Parses JSON input: one record, a list of records, or {"conversations": [...]}.
-
-Each record follows the schema in docs/INPUT_FORMATS.md. Invalid records are
-reported individually; valid ones are still returned.
-"""
-
 from __future__ import annotations
 
 import json

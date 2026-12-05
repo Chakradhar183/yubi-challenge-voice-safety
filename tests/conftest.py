@@ -1,5 +1,3 @@
-"""Shared test helpers. Builders keep each test short and readable."""
-
 from __future__ import annotations
 
 from typing import Any
@@ -25,8 +23,6 @@ def make_conversation(events: list[Event], **fields: Any) -> Conversation:
 def rule_config() -> RuleConfig:
     return load_rule_config(DEFAULT_RULES_PATH)
 
-
-# ---- short builders for event sequences (keep invariant tests readable) ----
 
 def msg(seq: int, speaker: str, text: str) -> Event:
     return make_event(seq, "message", speaker=speaker, text=text)
@@ -59,7 +55,7 @@ class FakePiiDetector:
     """Finds configured substrings - lets privacy logic be tested without spaCy."""
 
     def __init__(self, patterns: dict[str, str]):
-        self.patterns = patterns  # substring -> entity type
+        self.patterns = patterns
 
     def detect(self, text: str):
         from src.pii.detector import PiiMatch
@@ -84,8 +80,6 @@ def presidio_detector():
 
     return PresidioPiiDetector(load_rule_config(DEFAULT_RULES_PATH).pii)
 
-
-# ---- PostgreSQL (real database; each test gets its own throw-away schema) ----
 
 @pytest.fixture
 async def db():

@@ -1,5 +1,3 @@
-"""The benchmark script runs and labels every result honestly."""
-
 from __future__ import annotations
 
 import json

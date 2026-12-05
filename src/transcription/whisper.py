@@ -1,21 +1,3 @@
-"""Speech-to-text with OpenAI Whisper.
-
-Two backends behind one interface (``Transcriber``):
-- ``OpenAIWhisperTranscriber``: the hosted Whisper API (``WHISPER_MODE=api``).
-  Default, because it adds no large model to the Docker image.
-- ``LocalWhisperTranscriber``: the open-source ``openai-whisper`` package
-  (``WHISPER_MODE=local``). Not in requirements.txt on purpose - it pulls in
-  PyTorch (several GB) and would break the 3-minute `make run` budget.
-  Install it yourself: ``pip install openai-whisper``.
-
-``TranscriptionRunner`` adds timeout + retry with the same error
-classification as the LLM stage. A failure raises ``TranscriptionFailed`` -
-there is no code path where a failed transcription produces an audit result.
-
-Whisper does NOT identify speakers, so every segment comes back with speaker
-"unknown"; the human reviewer assigns customer / agent.
-"""
-
 from __future__ import annotations
 
 import asyncio
@@ -107,7 +89,6 @@ class OpenAIWhisperTranscriber:
             )
         segments = parse_segments(_get(resp, "segments"))
         if not segments and (_get(resp, "text") or "").strip():
-            # Some models return text without segments; keep it as one segment.
             segments = [Segment(0.0, info.duration_s, _get(resp, "text").strip())]
         return TranscriptionResult(self.model, _get(resp, "language"), segments)
 
@@ -120,7 +101,7 @@ class LocalWhisperTranscriber:
 
     def _run(self, path: Path) -> dict:
         try:
-            import whisper  # type: ignore[import-not-found]
+            import whisper
         except ImportError as exc:
             raise TranscriptionFailed(
                 "WHISPER_MODE=local needs the openai-whisper package (pip install openai-whisper)",

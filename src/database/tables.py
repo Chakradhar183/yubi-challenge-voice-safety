@@ -1,19 +1,3 @@
-"""PostgreSQL tables (SQLAlchemy 2.x ORM).
-
-    conversations       1 row per conversation_id  (transcript + events as JSONB)
-      └─ audit_results  1 row per conversation      (verdict, timings, full audit JSON)
-      └─ findings       N rows                       (queryable: category / severity / status)
-      └─ invariant_results  N rows                   (queryable: invariant / status)
-
-Why both ``audit_results.audit_json`` and separate findings/invariant tables?
-The JSON lets the API return *exactly* what was audited; the tables let the
-dashboard filter and aggregate with indexed SQL instead of scanning JSON.
-Both are written in the same transaction, so they can't disagree.
-
-No ORM relationships are declared: async SQLAlchemy can't lazy-load them, and
-child rows are removed by PostgreSQL's ON DELETE CASCADE instead.
-"""
-
 from __future__ import annotations
 
 from datetime import datetime

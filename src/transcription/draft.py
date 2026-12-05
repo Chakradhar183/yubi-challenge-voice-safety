@@ -1,14 +1,3 @@
-"""Transcript drafts: the reviewable step between Whisper and the audit.
-
-    Whisper segments --build_draft--> TranscriptDraft (speakers "unknown")
-        --human reviews text + speaker labels--> AudioAuditRequest
-        --conversation_from_review--> Conversation (input_source=audio) --> audit
-
-The audit only ever sees the *reviewed* transcript, so corrections are what
-gets audited. Low transcription confidence is shown to the reviewer as a
-warning; it is never treated as evidence of a violation.
-"""
-
 from __future__ import annotations
 
 import uuid
@@ -34,7 +23,7 @@ class DraftTurn(BaseModel):
 
 class TranscriptDraft(BaseModel):
     draft_id: str = Field(default_factory=lambda: uuid.uuid4().hex)
-    status: str = "ready"  # ready | failed
+    status: str = "ready"
     audio_ref: str
     original_filename: str
     format: str
@@ -80,7 +69,7 @@ def build_draft(result: TranscriptionResult, info: AudioInfo, audio_ref: str, fi
     warnings: list[str] = []
     for seg in result.segments:
         text = (seg.text or "").strip()
-        if not text:  # whitespace-only segments are silence, not speech
+        if not text:
             continue
         low = seg.confidence is not None and seg.confidence < low_confidence_threshold
         turns.append(DraftTurn(index=len(turns), start_time_s=seg.start, end_time_s=max(seg.end, seg.start),

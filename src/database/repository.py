@@ -1,14 +1,3 @@
-"""All database reads and writes go through ``AuditRepository``.
-
-Writing (``save``) is idempotent and race-safe:
-
-    same conversation_id + same content   -> "duplicate"  (nothing written)
-    same conversation_id + other content  -> ConversationConflict  (unless replace=True)
-    replace=True                          -> old rows deleted, new rows inserted, one transaction
-    two identical inserts at the same time -> the PRIMARY KEY rejects the loser, which
-                                              re-checks and reports "duplicate"
-"""
-
 from __future__ import annotations
 
 from datetime import datetime
@@ -32,9 +21,9 @@ from src.models import AuditResult, Conversation, FindingStatus, SafetyStatus, S
 
 class StorageStatus(str, Enum):
     CREATED = "created"
-    DUPLICATE = "duplicate"  # identical content already stored; returned as-is
+    DUPLICATE = "duplicate"
     REPLACED = "replaced"
-    NOT_STORED = "not_stored"  # storage disabled (e.g. CLI without --store)
+    NOT_STORED = "not_stored"
 
 
 class ConversationConflict(Exception):
@@ -45,8 +34,6 @@ class StoredAudit(BaseModel):
     content_hash: str
     audit: AuditResult
 
-
-# ---- read models returned to the API / dashboard ----------------------------
 
 class ConversationSummary(BaseModel):
     conversation_id: str
@@ -131,8 +118,6 @@ class OverviewStats(BaseModel):
     recent_alerts: list[FindingRecord]
 
 
-# ---- repository ------------------------------------------------------------
-
 def _rows_for(conv: Conversation, audit: AuditResult) -> list[Any]:
     total_latency = round(sum(audit.stage_latency_ms.values()), 3)
     rows: list[Any] = [
@@ -189,10 +174,8 @@ class AuditRepository:
     def __init__(self, db: Database) -> None:
         self.db = db
 
-    # ------------------------------------------------------------ writes --
     async def save(self, conv: Conversation, audit: AuditResult, *, replace: bool = False) -> StorageStatus:
         if audit.conversation_id != conv.conversation_id or audit.content_hash != conv.content_hash():
-            # Guards against mixing up records under concurrency.
             raise ValueError("audit result does not belong to this conversation")
         for attempt in range(2):
             try:
@@ -210,15 +193,12 @@ class AuditRepository:
                         await session.execute(delete(ConversationRow).where(
                             ConversationRow.conversation_id == conv.conversation_id))
                         status = StorageStatus.REPLACED
-                    # Parent row first so the foreign keys of child rows are satisfied.
                     rows = _rows_for(conv, audit)
                     session.add(rows[0])
                     await session.flush()
                     session.add_all(rows[1:])
                 return status
             except IntegrityError:
-                # Another request inserted the same conversation_id between our
-                # check and our insert. Re-check once: it is now a duplicate or conflict.
                 if attempt == 1:
                     raise
         raise RuntimeError("unreachable")
@@ -243,7 +223,6 @@ class AuditRepository:
                 return None
             return row.audio["file_reference"], row.audio["format"]
 
-    # ------------------------------------------------------------- reads --
     async def get_stored(self, conversation_id: str) -> StoredAudit | None:
         async with self.db.sessions() as session:
             row = await session.get(AuditRow, conversation_id)
@@ -335,7 +314,7 @@ class AuditRepository:
 
         def mk(group, row) -> LatencyStats:
             n, avg, p50, p95 = row
-            r = lambda v: round(float(v), 3) if v is not None else None  # noqa: E731
+            r = lambda v: round(float(v), 3) if v is not None else None
             return LatencyStats(group=group, conversations=n or 0, avg_ms=r(avg), p50_ms=r(p50), p95_ms=r(p95))
 
         stages = ("invariants", "rules", "pii", "llm")

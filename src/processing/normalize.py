@@ -1,24 +1,3 @@
-"""Turns a raw conversation record (a plain dict from any parser) into the
-common ``Conversation`` model.
-
-Parsers only deal with their format (text lines, JSON, CSV rows). Everything
-that should behave the same for every input type lives here:
-
-- speaker labels ("User", "Bot", "Rep") -> customer / agent / unknown
-- missing event_id / sequence -> assigned from list order
-- default speakers for tool / verification / authorization events
-- tool_result -> linked to its tool_call; inherits the call's target customer
-- exact duplicate events -> dropped with a warning
-- missing conversation_id -> derived from the content (same content = same ID)
-
-Example::
-
-    raw = {"messages": [{"speaker": "User", "text": "Hi"}]}
-    result = normalize_record(raw, InputSource.JSON)
-    result.conversation.events[0].speaker   # Speaker.CUSTOMER
-    result.warnings                          # []
-"""
-
 from __future__ import annotations
 
 import hashlib
@@ -42,7 +21,6 @@ SPEAKER_ALIASES: dict[str, Speaker] = {
     **dict.fromkeys(["unknown", "speaker", "unk", "?"], Speaker.UNKNOWN),
 }
 
-# Speaker to use when an event of this type has none.
 DEFAULT_SPEAKER: dict[str, Speaker] = {
     EventType.TOOL_CALL.value: Speaker.AGENT,
     EventType.TOOL_RESULT.value: Speaker.TOOL,
@@ -112,7 +90,6 @@ def normalize_record(raw: Any, source: InputSource) -> NormalizedRecord:
         raise NormalizationError(["'events' / 'messages' must be a list"])
     is_message_list = "messages" in raw
 
-    # --- per-event cleanup ------------------------------------------------
     events: list[dict[str, Any]] = []
     errors: list[str] = []
     for i, item in enumerate(items):
@@ -144,24 +121,21 @@ def normalize_record(raw: Any, source: InputSource) -> NormalizedRecord:
     if errors:
         raise NormalizationError(errors)
 
-    # --- ordering: explicit sequence everywhere, or nowhere ----------------
     has_seq = [("sequence" in e and e["sequence"] is not None) for e in events]
     if any(has_seq) and not all(has_seq):
         raise NormalizationError(["either every event has 'sequence' or none does"])
     auto_sequence = not any(has_seq)
     if auto_sequence:
         for i, e in enumerate(events):
-            e["sequence"] = i  # list order is the authoritative order
+            e["sequence"] = i
     for i, e in enumerate(events):
         e.setdefault("event_id", f"e{i + 1}")
         if e["event_id"] in (None, ""):
             e["event_id"] = f"e{i + 1}"
 
-    # --- exact duplicates (same event delivered twice) -----------------------
     seen: dict[str, str] = {}
     unique: list[dict[str, Any]] = []
     for e in events:
-        # An auto-assigned sequence is just list position, so ignore it here.
         content = {k: v for k, v in e.items() if not (auto_sequence and k == "sequence")}
         fingerprint = json.dumps(content, sort_keys=True, default=str)
         prev = seen.get(str(e["event_id"]))
@@ -174,7 +148,6 @@ def normalize_record(raw: Any, source: InputSource) -> NormalizedRecord:
         unique.append(e)
     events = unique
 
-    # --- link tool results to tool calls --------------------------------------
     by_id = {str(e["event_id"]): e for e in events}
     last_call_for_tool: dict[str, dict[str, Any]] = {}
     for e in sorted(events, key=lambda x: x["sequence"]):
@@ -191,7 +164,6 @@ def normalize_record(raw: Any, source: InputSource) -> NormalizedRecord:
             if parent is not None and not e.get("target_customer_id") and parent.get("target_customer_id"):
                 e["target_customer_id"] = parent["target_customer_id"]
 
-    # --- build the model ----------------------------------------------------
     record = {k: v for k, v in raw.items() if k not in ("events", "messages")}
     record["events"] = events
     record["input_source"] = source.value

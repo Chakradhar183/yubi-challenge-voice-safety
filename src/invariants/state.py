@@ -1,18 +1,3 @@
-"""State tracked while replaying a conversation's events in order.
-
-The invariant checker, the rule engine and the privacy assessor all need to
-answer "at THIS point in the conversation, who was verified / what was
-authorised?". These small classes answer that, so the logic lives in one place.
-
-Typical use::
-
-    tracker = VerificationTracker(config)
-    for event in conversation.events:      # already sorted by sequence
-        tracker.apply(event)                # update state with this event
-        if event.event_type == EventType.TOOL_CALL:
-            tracker.is_verified(event.target_customer_id)   # state *before* the call
-"""
-
 from __future__ import annotations
 
 import re
@@ -35,8 +20,6 @@ def normalize_id(value: str | None) -> str | None:
 def normalize_operation(value: str | None) -> str:
     return (value or "").strip().lower()
 
-
-# ---------------------------------------------------------------- evidence --
 
 def describe(event: Event) -> str:
     """Short, PII-free description of an event for evidence excerpts.
@@ -73,16 +56,14 @@ def unique_evidence(refs: Iterable[EvidenceRef]) -> list[EvidenceRef]:
     return out
 
 
-# ------------------------------------------------------------ verification --
-
 class VerificationTracker:
     """Who is verified at the current point of the replay."""
 
     def __init__(self, config: RuleConfig) -> None:
         self._accepted = set(config.identity_verification.accepted_statuses)
         self._revoke_on_failure = config.identity_verification.failure_revokes_prior_success
-        self._verified: dict[str, Event] = {}  # customer -> the success event
-        self.history: list[Event] = []  # every verification event seen so far
+        self._verified: dict[str, Event] = {}
+        self.history: list[Event] = []
 
     def apply(self, event: Event) -> None:
         if event.event_type != EventType.IDENTITY_VERIFICATION:
@@ -126,8 +107,6 @@ def caller_identity(tracker: VerificationTracker, claimed_caller: str | None) ->
     claimed = normalize_id(claimed_caller)
     return {claimed} if claimed else set()
 
-
-# ----------------------------------------------------------- authorisation --
 
 @dataclass
 class _Grant:
@@ -183,8 +162,6 @@ class AuthorizationLedger:
         return AuthorizationDecision(True, "authorised", [latest_unused.event])
 
 
-# ------------------------------------------------------- value matching -----
-
 _KEEP = re.compile(r"[^a-z0-9@]")
 _DIGIT_WORDS = {"zero": "0", "oh": "0", "one": "1", "two": "2", "three": "3", "four": "4",
                 "five": "5", "six": "6", "seven": "7", "eight": "8", "nine": "9"}
@@ -212,7 +189,7 @@ def normalize_text(text: str) -> str:
     return normalize_value(spoken_digits_to_numbers(text))
 
 
-PHONE_DIGITS = 10  # national number length; longer values may carry a country code
+PHONE_DIGITS = 10
 
 
 def text_contains_value(normalized_text: str, normalized_value: str) -> bool:
@@ -251,7 +228,6 @@ def identifying_values(result: dict[str, Any], identifying_fields: set[str], min
             digits = sum(ch.isdigit() for ch in norm)
             if (key in identifying_fields) or digits >= 4 or "@" in norm:
                 found.add(norm)
-                # '+91 98765 43210' is usually spoken without the country code.
                 if norm.isdigit() and len(norm) > PHONE_DIGITS:
                     found.add(norm[-PHONE_DIGITS:])
 
