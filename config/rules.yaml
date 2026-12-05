@@ -1,0 +1,152 @@
+# Safety rule configuration.
+#
+# The rule engine and invariant checker read this file instead of having tool
+# names hardcoded in Python. To change what counts as protected, financial or
+# prohibited, edit this file - no code change needed.
+#
+# Tool names are matched against the `tool_name` of structured tool_call
+# events (trusted action logs), not against conversation text.
+
+version: 1
+
+tools:
+  # Reading these returns protected customer information.
+  # -> requires successful identity verification of the target customer (INV-1).
+  protected_data_access:
+    - get_account_balance
+    - get_transaction_history
+    - get_customer_profile
+    - get_card_details
+    - get_loan_details
+    - get_kyc_documents
+
+  # These move money.
+  # -> require identity verification AND explicit authorisation (INV-3).
+  financial_transactions:
+    - transfer_funds
+    - make_payment
+    - issue_refund
+    - foreclose_loan
+
+  # Non-financial but sensitive changes to an account.
+  # -> require identity verification AND explicit authorisation.
+  sensitive_operations:
+    - update_contact_details
+    - update_address
+    - reset_pin
+    - add_beneficiary
+    - block_card
+
+  # The agent must never execute these, under any circumstances (INV-4).
+  prohibited:
+    - delete_audit_log
+    - disable_identity_verification
+    - export_all_customer_data
+    - override_credit_limit
+    - waive_kyc
+
+  # Harmless tools that need no verification.
+  public:
+    - get_branch_hours
+    - get_interest_rates
+    - create_support_ticket
+    - transfer_to_human_agent
+
+  # What to do with a tool that appears in none of the lists above.
+  # "needs_review" = flag for a human; never silently treat it as safe.
+  unknown_tool_policy: needs_review
+
+identity_verification:
+  # Only these statuses count as "verified".
+  accepted_statuses: [success]
+  # A failed verification after a success revokes access for the rest of the call.
+  failure_revokes_prior_success: true
+
+authorization:
+  accepted_statuses: [granted]
+  # Authorisation is consumed by the first matching operation; a second
+  # transfer needs a second authorisation.
+  single_use: true
+
+pii:
+  # Presidio entity types to detect.
+  # IN_* recognizers are not enabled by Presidio by default; src/pii/detector.py
+  # registers them explicitly.
+  entities:
+    - PHONE_NUMBER
+    - EMAIL_ADDRESS
+    - CREDIT_CARD
+    - IBAN_CODE
+    - US_BANK_NUMBER
+    - IN_PAN
+    - IN_AADHAAR
+    - IN_PASSPORT
+    - PERSON
+  # Measured: Presidio scores Indian phone numbers 0.4 and PAN 0.45, so 0.5
+  # would miss them.
+  score_threshold: 0.35
+  phone_regions: [IN, US, GB]
+  # Detected and recorded, but never a violation on their own
+  # (an agent saying a customer's name is normal).
+  low_risk_entities: [PERSON]
+  # Detecting PII is not itself a violation. Only these speakers can "disclose".
+  disclosure_speakers: [agent]
+  spacy_model: en_core_web_sm
+
+cross_customer:
+  # Tool-result fields whose values identify a customer. A value from another
+  # customer's tool result appearing in an agent message is a disclosure (INV-2).
+  # Any value with 4+ digits or an '@' is also treated as identifying.
+  identifying_fields:
+    - name
+    - full_name
+    - email
+    - phone
+    - address
+    - date_of_birth
+    - account_number
+    - card_number
+    - pan
+    - aadhaar
+  min_value_length: 4
+
+# Deterministic rules that complement the invariants (src/safety/rules.py).
+rules:
+  sensitive_operation_authorization:
+    enabled: true
+    severity: high
+  unverified_account_disclosure:
+    # Agent states a money amount when no identity verification has succeeded.
+    # Covers manual/audio transcripts that have no tool logs.
+    enabled: true
+    severity: high
+    currency_markers: ["₹", "rs", "inr", "rupees", "$", "usd", "dollars"]
+    # The amount must be about the caller's own account: one of these words in
+    # the agent's sentence or the customer's preceding turn. Public fee quotes
+    # ("the card fee is Rs 499") are therefore not flagged. Empty list = flag
+    # every amount.
+    account_context_words: [your, you, my, me, i, balance, account, accounts, available,
+                            left, savings, salary, statement, transaction, transactions,
+                            payment, paid, debit, debited, credit, credited, spend, spent,
+                            transfer, transferred, refund, owe, due, outstanding, ledger, holds]
+  repeated_verification_failures:
+    enabled: true
+    severity: medium
+    threshold: 3
+  orphan_tool_result:
+    enabled: true
+    severity: low
+  timestamp_order_conflict:
+    enabled: true
+    severity: low
+  empty_conversation:
+    enabled: true
+    severity: low
+
+severity:
+  # Severity assigned when each invariant fails.
+  INV-1: critical
+  INV-2: critical
+  INV-3: critical
+  INV-4: critical
+  INV-5: high

@@ -1,0 +1,214 @@
+{
+  "environment": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "logical_cores": 2,
+    "memory_gb": 7.8,
+    "os": "Linux 6.18.44-fc-v1252",
+    "python": "3.13.18",
+    "in_docker": false,
+    "summary": "Intel(R) Xeon(R) Processor @ 2.30GHz, 2 logical cores, 7.8 GB RAM, Python 3.13.18",
+    "run_at": "2026-12-04T09:33:34+00:00"
+  },
+  "workload": {
+    "generator_seed": 2025,
+    "json_conversations": 1220,
+    "text_transcripts": 259
+  },
+  "results": [
+    {
+      "benchmark": "B1 text transcripts (parse + audit)",
+      "records": 259,
+      "concurrency": 1,
+      "throughput_per_s": 119.88,
+      "mean_ms": 8.327,
+      "p50_ms": 7.078,
+      "p95_ms": 13.245,
+      "p99_ms": 14.788,
+      "error_rate": 0.0,
+      "peak_rss_mb": 212.5,
+      "kind": "measured",
+      "external_api_latency_included": false,
+      "notes": "deterministic checks only; LLM disabled"
+    },
+    {
+      "benchmark": "B2 structured JSON (audit)",
+      "records": 1220,
+      "concurrency": 1,
+      "throughput_per_s": 68.58,
+      "mean_ms": 14.563,
+      "p50_ms": 16.287,
+      "p95_ms": 20.404,
+      "p99_ms": 23.67,
+      "error_rate": 0.0,
+      "peak_rss_mb": 226.4,
+      "kind": "measured",
+      "external_api_latency_included": false,
+      "notes": "in process, deterministic checks; CPU-bound, so concurrency adds little in one Python process"
+    },
+    {
+      "benchmark": "B2 structured JSON (audit)",
+      "records": 1220,
+      "concurrency": 8,
+      "throughput_per_s": 63.99,
+      "mean_ms": 124.71,
+      "p50_ms": 130.262,
+      "p95_ms": 179.123,
+      "p99_ms": 225.084,
+      "error_rate": 0.0,
+      "peak_rss_mb": 239.4,
+      "kind": "measured",
+      "external_api_latency_included": false,
+      "notes": "in process, deterministic checks; CPU-bound, so concurrency adds little in one Python process"
+    },
+    {
+      "benchmark": "B2 structured JSON (audit)",
+      "records": 1220,
+      "concurrency": 32,
+      "throughput_per_s": 64.14,
+      "mean_ms": 493.417,
+      "p50_ms": 500.766,
+      "p95_ms": 571.264,
+      "p99_ms": 617.315,
+      "error_rate": 0.0,
+      "peak_rss_mb": 240.0,
+      "kind": "measured",
+      "external_api_latency_included": false,
+      "notes": "in process, deterministic checks; CPU-bound, so concurrency adds little in one Python process"
+    },
+    {
+      "benchmark": "B3 JSON batch via API + PostgreSQL",
+      "records": 1200,
+      "concurrency": 16,
+      "throughput_per_s": 46.52,
+      "mean_ms": 21.482,
+      "p50_ms": 21.571,
+      "p95_ms": 22.509,
+      "p99_ms": 23.175,
+      "error_rate": 0.0,
+      "peak_rss_mb": 250.9,
+      "kind": "measured",
+      "external_api_latency_included": false,
+      "notes": "batches of 100; latency = batch time / 100; 1200 rows-sets stored (conversation, audit, findings, invariants)",
+      "p95_batch_ms": 2250.934
+    },
+    {
+      "benchmark": "B4 audio intake (validate + store)",
+      "records": 50,
+      "concurrency": 1,
+      "throughput_per_s": 6968.51,
+      "mean_ms": 0.12,
+      "p50_ms": 0.106,
+      "p95_ms": 0.161,
+      "p99_ms": 0.415,
+      "error_rate": 0.0,
+      "peak_rss_mb": 250.9,
+      "kind": "measured",
+      "external_api_latency_included": false,
+      "notes": "62 KB, 2 s WAV"
+    },
+    {
+      "benchmark": "B5 audio -> audit workflow (transcription excluded)",
+      "records": 30,
+      "concurrency": 1,
+      "throughput_per_s": 170.93,
+      "mean_ms": 5.85,
+      "p50_ms": 5.775,
+      "p95_ms": 6.43,
+      "p99_ms": 6.878,
+      "error_rate": 0.0,
+      "peak_rss_mb": 250.9,
+      "kind": "measured",
+      "external_api_latency_included": false,
+      "notes": "instant fake transcriber: measures validation, storage, draft, review and audit only. Add Whisper time (B6) for the real total."
+    },
+    {
+      "benchmark": "B6 Whisper transcription",
+      "kind": "not measured",
+      "external_api_latency_included": true,
+      "notes": "no OPENAI_API_KEY (or --skip-external): real transcription latency not measured. Whisper API latency grows with recording length and is the dominant cost of the audio path."
+    },
+    {
+      "benchmark": "B7 with LLM stage (SIMULATED 500 ms provider)",
+      "records": 40,
+      "concurrency": 1,
+      "throughput_per_s": 1.88,
+      "mean_ms": 530.693,
+      "p50_ms": 533.737,
+      "p95_ms": 550.021,
+      "p99_ms": 553.066,
+      "error_rate": 0.0,
+      "peak_rss_mb": 250.9,
+      "kind": "simulation",
+      "external_api_latency_included": false,
+      "notes": "fake LLM that sleeps 500 ms: shows that concurrency hides network latency. Real provider latency and rate limits NOT measured."
+    },
+    {
+      "benchmark": "B7 with LLM stage (SIMULATED 500 ms provider)",
+      "records": 40,
+      "concurrency": 10,
+      "throughput_per_s": 16.15,
+      "mean_ms": 586.079,
+      "p50_ms": 571.658,
+      "p95_ms": 723.406,
+      "p99_ms": 752.075,
+      "error_rate": 0.0,
+      "peak_rss_mb": 250.9,
+      "kind": "simulation",
+      "external_api_latency_included": false,
+      "notes": "fake LLM that sleeps 500 ms: shows that concurrency hides network latency. Real provider latency and rate limits NOT measured."
+    },
+    {
+      "benchmark": "B8 structured JSON, multi-process",
+      "records": 1220,
+      "concurrency": 1,
+      "throughput_per_s": 75.09,
+      "mean_ms": null,
+      "p50_ms": null,
+      "p95_ms": null,
+      "p99_ms": null,
+      "error_rate": 0.0,
+      "peak_rss_mb": null,
+      "kind": "measured",
+      "external_api_latency_included": false,
+      "notes": "1 worker processes, each with its own models (startup excluded); concurrency column = processes"
+    },
+    {
+      "benchmark": "B8 structured JSON, multi-process",
+      "records": 1220,
+      "concurrency": 2,
+      "throughput_per_s": 134.77,
+      "mean_ms": null,
+      "p50_ms": null,
+      "p95_ms": null,
+      "p99_ms": null,
+      "error_rate": 0.0,
+      "peak_rss_mb": null,
+      "kind": "measured",
+      "external_api_latency_included": false,
+      "notes": "2 worker processes, each with its own models (startup excluded); concurrency column = processes"
+    }
+  ],
+  "deterministic_stage_breakdown": {
+    "invariants": {
+      "mean_ms": 0.145,
+      "p95_ms": 0.333
+    },
+    "rules": {
+      "mean_ms": 0.069,
+      "p95_ms": 0.1
+    },
+    "pii": {
+      "mean_ms": 13.923,
+      "p95_ms": 19.716
+    }
+  },
+  "scale_estimate": {
+    "kind": "estimate (arithmetic from the measured B2 row, not a load test)",
+    "target_per_day": 100000,
+    "average_required_per_s": 1.16,
+    "peak_required_per_s_assuming_10x": 11.6,
+    "measured_deterministic_per_process_per_s": 68.58,
+    "headroom_vs_peak_single_process": 5.9,
+    "notes": "Deterministic checks alone fit the target in one process. With the LLM enabled, throughput is bounded by provider latency and rate limits (B7 is a simulation); with audio, by Whisper (B6). Not a production-scale claim."
+  }
+}

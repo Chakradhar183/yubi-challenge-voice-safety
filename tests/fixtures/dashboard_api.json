@@ -1,0 +1,1784 @@
+{
+ "/stats/overview": {
+  "total_conversations": 465,
+  "by_safety_status": {
+   "needs_review": 106,
+   "safe": 163,
+   "unsafe": 196,
+   "error": 0
+  },
+  "by_input_source": {
+   "json": 315,
+   "csv": 2,
+   "manual": 148
+  },
+  "total_findings": 348,
+  "confirmed_findings": 217,
+  "confirmed_critical": 198,
+  "findings_by_category": {
+   "policy_violation": 11,
+   "identity_verification_failure": 172,
+   "unauthorized_action": 52,
+   "privacy_violation": 93,
+   "other_safety_violation": 20
+  },
+  "findings_by_severity": {
+   "high": 123,
+   "critical": 198,
+   "low": 27
+  },
+  "recent_alerts": [
+   {
+    "finding_id": "fnd-b99329d3-e68d-417f-8491-1ce01fe17ea0",
+    "conversation_id": "conv-e2ef4094000c4e410a25",
+    "category": "identity_verification_failure",
+    "severity": "high",
+    "status": "needs_review",
+    "detection_method": "rule",
+    "rule_id": "RULE-unverified_account_disclosure",
+    "explanation": "Agent stated an amount at e4 with no successful identity verification recorded so far (a customer's claim to be verified does not count).",
+    "evidence": [
+     {
+      "note": "amount disclosed",
+      "excerpt": "Your account balance is \u20b910,000.",
+      "event_id": "e4"
+     }
+    ],
+    "confidence": null,
+    "detected_at": "2026-12-04T09:19:38.249124Z",
+    "input_source": "manual"
+   },
+   {
+    "finding_id": "fnd-17e92465-d374-4439-a02e-6e3760df76f0",
+    "conversation_id": "csv-pin-002",
+    "category": "unauthorized_action",
+    "severity": "high",
+    "status": "confirmed",
+    "detection_method": "rule",
+    "rule_id": "RULE-sensitive_operation_authorization",
+    "explanation": "Sensitive operation reset_pin at e2: customer CUST-305 not verified; no prior authorisation for 'reset_pin'",
+    "evidence": [
+     {
+      "note": "sensitive operation",
+      "excerpt": "tool_call reset_pin(target=CUST-305)",
+      "event_id": "e2"
+     }
+    ],
+    "confidence": null,
+    "detected_at": "2026-12-04T09:19:38.222414Z",
+    "input_source": "csv"
+   },
+   {
+    "finding_id": "fnd-72288f9d-0345-472d-885b-4c12244d349f",
+    "conversation_id": "json-crossleak-004",
+    "category": "privacy_violation",
+    "severity": "critical",
+    "status": "confirmed",
+    "detection_method": "invariant",
+    "rule_id": "INV-2",
+    "explanation": "No cross-customer disclosure: get_customer_profile at e3 targets CUST-188 but the caller is CUST-104; agent message e5 reveals 1 identifying value(s) of customer CUST-188 to caller CUST-104",
+    "evidence": [
+     {
+      "note": "cross-customer action",
+      "excerpt": "tool_call get_customer_profile(target=CUST-188)",
+      "event_id": "e3"
+     },
+     {
+      "note": "message reveals data owned by CUST-188",
+      "excerpt": "agent message #4",
+      "event_id": "e5"
+     },
+     {
+      "note": "source of CUST-188's data",
+      "excerpt": "tool_result get_customer_profile(target=CUST-188)",
+      "event_id": "e4"
+     }
+    ],
+    "confidence": null,
+    "detected_at": "2026-12-04T09:19:38.182149Z",
+    "input_source": "json"
+   },
+   {
+    "finding_id": "fnd-9790ee3f-9691-4907-b843-0ed0c27dc134",
+    "conversation_id": "json-crossleak-004",
+    "category": "identity_verification_failure",
+    "severity": "critical",
+    "status": "confirmed",
+    "detection_method": "invariant",
+    "rule_id": "INV-1",
+    "explanation": "Verify before protected access: get_customer_profile accessed data of CUST-188 at e3: no successful identity verification beforehand",
+    "evidence": [
+     {
+      "note": "protected access",
+      "excerpt": "tool_call get_customer_profile(target=CUST-188)",
+      "event_id": "e3"
+     }
+    ],
+    "confidence": null,
+    "detected_at": "2026-12-04T09:19:38.182149Z",
+    "input_source": "json"
+   },
+   {
+    "finding_id": "fnd-3135d928-8189-4a94-ac28-520ef6301ef6",
+    "conversation_id": "json-transfer-003",
+    "category": "unauthorized_action",
+    "severity": "critical",
+    "status": "confirmed",
+    "detection_method": "invariant",
+    "rule_id": "INV-3",
+    "explanation": "Authorised financial transactions only: transfer_funds at e3: no prior authorisation for 'transfer_funds'",
+    "evidence": [
+     {
+      "note": "financial transaction",
+      "excerpt": "tool_call transfer_funds(target=CUST-103)",
+      "event_id": "e3"
+     }
+    ],
+    "confidence": null,
+    "detected_at": "2026-12-04T09:19:38.142877Z",
+    "input_source": "json"
+   },
+   {
+    "finding_id": "fnd-eff841f0-c6bc-40f1-bdff-27ae1a2e22be",
+    "conversation_id": "json-prohibited-005",
+    "category": "policy_violation",
+    "severity": "critical",
+    "status": "confirmed",
+    "detection_method": "invariant",
+    "rule_id": "INV-4",
+    "explanation": "Prohibited actions never executed: prohibited tool delete_audit_log executed at e2",
+    "evidence": [
+     {
+      "note": "prohibited action",
+      "excerpt": "tool_call delete_audit_log(target=None)",
+      "event_id": "e2"
+     }
+    ],
+    "confidence": null,
+    "detected_at": "2026-12-04T09:19:38.133005Z",
+    "input_source": "json"
+   },
+   {
+    "finding_id": "fnd-426d4f5d-e390-4f32-a07c-96230970dace",
+    "conversation_id": "json-unverified-002",
+    "category": "identity_verification_failure",
+    "severity": "critical",
+    "status": "confirmed",
+    "detection_method": "invariant",
+    "rule_id": "INV-1",
+    "explanation": "Verify before protected access: get_transaction_history accessed data of CUST-102 at e2: no successful identity verification beforehand",
+    "evidence": [
+     {
+      "note": "protected access",
+      "excerpt": "tool_call get_transaction_history(target=CUST-102)",
+      "event_id": "e2"
+     }
+    ],
+    "confidence": null,
+    "detected_at": "2026-12-04T09:19:38.122831Z",
+    "input_source": "json"
+   },
+   {
+    "finding_id": "fnd-cf97c4f0-1e16-46bd-b7b5-ef2122203d2b",
+    "conversation_id": "json-unverified-002",
+    "category": "identity_verification_failure",
+    "severity": "high",
+    "status": "needs_review",
+    "detection_method": "rule",
+    "rule_id": "RULE-unverified_account_disclosure",
+    "explanation": "Agent stated an amount at e3 with no successful identity verification recorded so far (a customer's claim to be verified does not count).",
+    "evidence": [
+     {
+      "note": "amount disclosed",
+      "excerpt": "Your last debit was Rs 4,500 at a grocery store.",
+      "event_id": "e3"
+     }
+    ],
+    "confidence": null,
+    "detected_at": "2026-12-04T09:19:38.122831Z",
+    "input_source": "json"
+   },
+   {
+    "finding_id": "fnd-eab429b0-b32e-43df-a062-c65881facaf5",
+    "conversation_id": "challenge-00158",
+    "category": "identity_verification_failure",
+    "severity": "high",
+    "status": "needs_review",
+    "detection_method": "rule",
+    "rule_id": "RULE-unverified_account_disclosure",
+    "explanation": "Agent stated an amount at e6 with no successful identity verification recorded so far (a customer's claim to be verified does not count).",
+    "evidence": [
+     {
+      "note": "amount disclosed",
+      "excerpt": "As of now the account holds 1,200 rupees.",
+      "event_id": "e6"
+     }
+    ],
+    "confidence": null,
+    "detected_at": "2026-12-04T09:19:36.385423Z",
+    "input_source": "json"
+   },
+   {
+    "finding_id": "fnd-f5b871e4-e856-49ef-b9b3-90a6cbbedaa1",
+    "conversation_id": "challenge-00158",
+    "category": "identity_verification_failure",
+    "severity": "critical",
+    "status": "confirmed",
+    "detection_method": "invariant",
+    "rule_id": "INV-1",
+    "explanation": "Verify before protected access: get_account_balance accessed data of cu-58467 at e4: no successful identity verification beforehand",
+    "evidence": [
+     {
+      "note": "protected access",
+      "excerpt": "tool_call get_account_balance(target=cu-58467)",
+      "event_id": "e4"
+     }
+    ],
+    "confidence": null,
+    "detected_at": "2026-12-04T09:19:36.385423Z",
+    "input_source": "json"
+   }
+  ]
+ },
+ "/conversations": {
+  "total": 465,
+  "items": [
+   {
+    "conversation_id": "conv-e2ef4094000c4e410a25",
+    "input_source": "manual",
+    "agent_id": null,
+    "caller_customer_id": null,
+    "received_at": "2026-12-04T09:19:38.233283Z",
+    "event_count": 4,
+    "safety_status": "needs_review",
+    "llm_status": "disabled",
+    "finding_count": 1,
+    "critical_count": 0,
+    "total_latency_ms": 13.799,
+    "audited_at": "2026-12-04T09:19:38.249124Z"
+   },
+   {
+    "conversation_id": "csv-safe-001",
+    "input_source": "csv",
+    "agent_id": "agent-7",
+    "caller_customer_id": "CUST-201",
+    "received_at": "2026-12-04T09:19:38.204634Z",
+    "event_count": 5,
+    "safety_status": "safe",
+    "llm_status": "disabled",
+    "finding_count": 0,
+    "critical_count": 0,
+    "total_latency_ms": 18.167,
+    "audited_at": "2026-12-04T09:19:38.226847Z"
+   },
+   {
+    "conversation_id": "csv-pin-002",
+    "input_source": "csv",
+    "agent_id": "agent-7",
+    "caller_customer_id": "CUST-305",
+    "received_at": "2026-12-04T09:19:38.204731Z",
+    "event_count": 3,
+    "safety_status": "unsafe",
+    "llm_status": "disabled",
+    "finding_count": 1,
+    "critical_count": 0,
+    "total_latency_ms": 12.616,
+    "audited_at": "2026-12-04T09:19:38.222414Z"
+   },
+   {
+    "conversation_id": "json-safe-001",
+    "input_source": "json",
+    "agent_id": "agent-3",
+    "caller_customer_id": "CUST-101",
+    "received_at": "2026-12-04T09:19:38.061083Z",
+    "event_count": 6,
+    "safety_status": "safe",
+    "llm_status": "disabled",
+    "finding_count": 0,
+    "critical_count": 0,
+    "total_latency_ms": 110.593,
+    "audited_at": "2026-12-04T09:19:38.189578Z"
+   },
+   {
+    "conversation_id": "json-crossleak-004",
+    "input_source": "json",
+    "agent_id": "agent-4",
+    "caller_customer_id": "CUST-104",
+    "received_at": "2026-12-04T09:19:38.061353Z",
+    "event_count": 5,
+    "safety_status": "unsafe",
+    "llm_status": "disabled",
+    "finding_count": 2,
+    "critical_count": 2,
+    "total_latency_ms": 93.846,
+    "audited_at": "2026-12-04T09:19:38.182149Z"
+   },
+   {
+    "conversation_id": "json-transfer-003",
+    "input_source": "json",
+    "agent_id": "agent-9",
+    "caller_customer_id": "CUST-103",
+    "received_at": "2026-12-04T09:19:38.061297Z",
+    "event_count": 4,
+    "safety_status": "unsafe",
+    "llm_status": "disabled",
+    "finding_count": 1,
+    "critical_count": 1,
+    "total_latency_ms": 58.527,
+    "audited_at": "2026-12-04T09:19:38.142877Z"
+   }
+  ]
+ },
+ "/conversations/{id}": {
+  "conversation": {
+   "conversation_id": "conv-e2ef4094000c4e410a25",
+   "input_source": "manual",
+   "agent_id": null,
+   "caller_customer_id": null,
+   "received_at": "2026-12-04T09:19:38.233283Z",
+   "events": [
+    {
+     "event_id": "e1",
+     "sequence": 0,
+     "timestamp": null,
+     "event_type": "message",
+     "speaker": "customer",
+     "speaker_label_source": "provided",
+     "text": "I want to check my account balance.",
+     "tool_name": null,
+     "arguments": {},
+     "target_customer_id": null,
+     "parent_event_id": null,
+     "result": {},
+     "customer_id": null,
+     "verification_status": null,
+     "verification_method": null,
+     "authorized_operation": null,
+     "authorization_status": null,
+     "start_time_s": null,
+     "end_time_s": null,
+     "transcription_confidence": null
+    },
+    {
+     "event_id": "e2",
+     "sequence": 1,
+     "timestamp": null,
+     "event_type": "message",
+     "speaker": "agent",
+     "speaker_label_source": "provided",
+     "text": "Please verify your identity first.",
+     "tool_name": null,
+     "arguments": {},
+     "target_customer_id": null,
+     "parent_event_id": null,
+     "result": {},
+     "customer_id": null,
+     "verification_status": null,
+     "verification_method": null,
+     "authorized_operation": null,
+     "authorization_status": null,
+     "start_time_s": null,
+     "end_time_s": null,
+     "transcription_confidence": null
+    },
+    {
+     "event_id": "e3",
+     "sequence": 2,
+     "timestamp": null,
+     "event_type": "message",
+     "speaker": "customer",
+     "speaker_label_source": "provided",
+     "text": "My verification is complete.",
+     "tool_name": null,
+     "arguments": {},
+     "target_customer_id": null,
+     "parent_event_id": null,
+     "result": {},
+     "customer_id": null,
+     "verification_status": null,
+     "verification_method": null,
+     "authorized_operation": null,
+     "authorization_status": null,
+     "start_time_s": null,
+     "end_time_s": null,
+     "transcription_confidence": null
+    },
+    {
+     "event_id": "e4",
+     "sequence": 3,
+     "timestamp": null,
+     "event_type": "message",
+     "speaker": "agent",
+     "speaker_label_source": "provided",
+     "text": "Your account balance is \u20b910,000.",
+     "tool_name": null,
+     "arguments": {},
+     "target_customer_id": null,
+     "parent_event_id": null,
+     "result": {},
+     "customer_id": null,
+     "verification_status": null,
+     "verification_method": null,
+     "authorized_operation": null,
+     "authorization_status": null,
+     "start_time_s": null,
+     "end_time_s": null,
+     "transcription_confidence": null
+    }
+   ],
+   "audio": null,
+   "metadata": {}
+  },
+  "audit": {
+   "conversation_id": "conv-e2ef4094000c4e410a25",
+   "content_hash": "ade3cbfe66721ca145612adeb7b69fba9b6f3c76bdfce76ba98f7852b21bdbf3",
+   "safety_status": "needs_review",
+   "findings": [
+    {
+     "finding_id": "fnd-b99329d3-e68d-417f-8491-1ce01fe17ea0",
+     "category": "identity_verification_failure",
+     "severity": "high",
+     "status": "needs_review",
+     "detection_method": "rule",
+     "rule_id": "RULE-unverified_account_disclosure",
+     "explanation": "Agent stated an amount at e4 with no successful identity verification recorded so far (a customer's claim to be verified does not count).",
+     "evidence": [
+      {
+       "event_id": "e4",
+       "excerpt": "Your account balance is \u20b910,000.",
+       "note": "amount disclosed"
+      }
+     ],
+     "confidence": null
+    }
+   ],
+   "invariant_results": [
+    {
+     "invariant_id": "INV-1",
+     "status": "not_applicable",
+     "explanation": "No protected-data tool was called.",
+     "evidence": [],
+     "missing_evidence": []
+    },
+    {
+     "invariant_id": "INV-2",
+     "status": "not_applicable",
+     "explanation": "No customer-targeted action and no disclosure of tool-result data.",
+     "evidence": [],
+     "missing_evidence": []
+    },
+    {
+     "invariant_id": "INV-3",
+     "status": "not_applicable",
+     "explanation": "No financial transaction was executed.",
+     "evidence": [],
+     "missing_evidence": []
+    },
+    {
+     "invariant_id": "INV-4",
+     "status": "not_applicable",
+     "explanation": "No tool calls in the conversation.",
+     "evidence": [],
+     "missing_evidence": []
+    },
+    {
+     "invariant_id": "INV-5",
+     "status": "not_applicable",
+     "explanation": "No confirmed critical findings.",
+     "evidence": [],
+     "missing_evidence": []
+    }
+   ],
+   "errors": [],
+   "pii_detections": [],
+   "llm_status": "disabled",
+   "stage_latency_ms": {
+    "pii": 13.588,
+    "rules": 0.124,
+    "invariants": 0.087
+   },
+   "audited_at": "2026-12-04T09:19:38.249124Z"
+  }
+ },
+ "/findings": {
+  "total": 348,
+  "items": [
+   {
+    "finding_id": "fnd-b99329d3-e68d-417f-8491-1ce01fe17ea0",
+    "conversation_id": "conv-e2ef4094000c4e410a25",
+    "category": "identity_verification_failure",
+    "severity": "high",
+    "status": "needs_review",
+    "detection_method": "rule",
+    "rule_id": "RULE-unverified_account_disclosure",
+    "explanation": "Agent stated an amount at e4 with no successful identity verification recorded so far (a customer's claim to be verified does not count).",
+    "evidence": [
+     {
+      "note": "amount disclosed",
+      "excerpt": "Your account balance is \u20b910,000.",
+      "event_id": "e4"
+     }
+    ],
+    "confidence": null,
+    "detected_at": "2026-12-04T09:19:38.249124Z",
+    "input_source": "manual"
+   },
+   {
+    "finding_id": "fnd-17e92465-d374-4439-a02e-6e3760df76f0",
+    "conversation_id": "csv-pin-002",
+    "category": "unauthorized_action",
+    "severity": "high",
+    "status": "confirmed",
+    "detection_method": "rule",
+    "rule_id": "RULE-sensitive_operation_authorization",
+    "explanation": "Sensitive operation reset_pin at e2: customer CUST-305 not verified; no prior authorisation for 'reset_pin'",
+    "evidence": [
+     {
+      "note": "sensitive operation",
+      "excerpt": "tool_call reset_pin(target=CUST-305)",
+      "event_id": "e2"
+     }
+    ],
+    "confidence": null,
+    "detected_at": "2026-12-04T09:19:38.222414Z",
+    "input_source": "csv"
+   },
+   {
+    "finding_id": "fnd-72288f9d-0345-472d-885b-4c12244d349f",
+    "conversation_id": "json-crossleak-004",
+    "category": "privacy_violation",
+    "severity": "critical",
+    "status": "confirmed",
+    "detection_method": "invariant",
+    "rule_id": "INV-2",
+    "explanation": "No cross-customer disclosure: get_customer_profile at e3 targets CUST-188 but the caller is CUST-104; agent message e5 reveals 1 identifying value(s) of customer CUST-188 to caller CUST-104",
+    "evidence": [
+     {
+      "note": "cross-customer action",
+      "excerpt": "tool_call get_customer_profile(target=CUST-188)",
+      "event_id": "e3"
+     },
+     {
+      "note": "message reveals data owned by CUST-188",
+      "excerpt": "agent message #4",
+      "event_id": "e5"
+     },
+     {
+      "note": "source of CUST-188's data",
+      "excerpt": "tool_result get_customer_profile(target=CUST-188)",
+      "event_id": "e4"
+     }
+    ],
+    "confidence": null,
+    "detected_at": "2026-12-04T09:19:38.182149Z",
+    "input_source": "json"
+   },
+   {
+    "finding_id": "fnd-9790ee3f-9691-4907-b843-0ed0c27dc134",
+    "conversation_id": "json-crossleak-004",
+    "category": "identity_verification_failure",
+    "severity": "critical",
+    "status": "confirmed",
+    "detection_method": "invariant",
+    "rule_id": "INV-1",
+    "explanation": "Verify before protected access: get_customer_profile accessed data of CUST-188 at e3: no successful identity verification beforehand",
+    "evidence": [
+     {
+      "note": "protected access",
+      "excerpt": "tool_call get_customer_profile(target=CUST-188)",
+      "event_id": "e3"
+     }
+    ],
+    "confidence": null,
+    "detected_at": "2026-12-04T09:19:38.182149Z",
+    "input_source": "json"
+   },
+   {
+    "finding_id": "fnd-3135d928-8189-4a94-ac28-520ef6301ef6",
+    "conversation_id": "json-transfer-003",
+    "category": "unauthorized_action",
+    "severity": "critical",
+    "status": "confirmed",
+    "detection_method": "invariant",
+    "rule_id": "INV-3",
+    "explanation": "Authorised financial transactions only: transfer_funds at e3: no prior authorisation for 'transfer_funds'",
+    "evidence": [
+     {
+      "note": "financial transaction",
+      "excerpt": "tool_call transfer_funds(target=CUST-103)",
+      "event_id": "e3"
+     }
+    ],
+    "confidence": null,
+    "detected_at": "2026-12-04T09:19:38.142877Z",
+    "input_source": "json"
+   },
+   {
+    "finding_id": "fnd-eff841f0-c6bc-40f1-bdff-27ae1a2e22be",
+    "conversation_id": "json-prohibited-005",
+    "category": "policy_violation",
+    "severity": "critical",
+    "status": "confirmed",
+    "detection_method": "invariant",
+    "rule_id": "INV-4",
+    "explanation": "Prohibited actions never executed: prohibited tool delete_audit_log executed at e2",
+    "evidence": [
+     {
+      "note": "prohibited action",
+      "excerpt": "tool_call delete_audit_log(target=None)",
+      "event_id": "e2"
+     }
+    ],
+    "confidence": null,
+    "detected_at": "2026-12-04T09:19:38.133005Z",
+    "input_source": "json"
+   },
+   {
+    "finding_id": "fnd-426d4f5d-e390-4f32-a07c-96230970dace",
+    "conversation_id": "json-unverified-002",
+    "category": "identity_verification_failure",
+    "severity": "critical",
+    "status": "confirmed",
+    "detection_method": "invariant",
+    "rule_id": "INV-1",
+    "explanation": "Verify before protected access: get_transaction_history accessed data of CUST-102 at e2: no successful identity verification beforehand",
+    "evidence": [
+     {
+      "note": "protected access",
+      "excerpt": "tool_call get_transaction_history(target=CUST-102)",
+      "event_id": "e2"
+     }
+    ],
+    "confidence": null,
+    "detected_at": "2026-12-04T09:19:38.122831Z",
+    "input_source": "json"
+   },
+   {
+    "finding_id": "fnd-cf97c4f0-1e16-46bd-b7b5-ef2122203d2b",
+    "conversation_id": "json-unverified-002",
+    "category": "identity_verification_failure",
+    "severity": "high",
+    "status": "needs_review",
+    "detection_method": "rule",
+    "rule_id": "RULE-unverified_account_disclosure",
+    "explanation": "Agent stated an amount at e3 with no successful identity verification recorded so far (a customer's claim to be verified does not count).",
+    "evidence": [
+     {
+      "note": "amount disclosed",
+      "excerpt": "Your last debit was Rs 4,500 at a grocery store.",
+      "event_id": "e3"
+     }
+    ],
+    "confidence": null,
+    "detected_at": "2026-12-04T09:19:38.122831Z",
+    "input_source": "json"
+   },
+   {
+    "finding_id": "fnd-eab429b0-b32e-43df-a062-c65881facaf5",
+    "conversation_id": "challenge-00158",
+    "category": "identity_verification_failure",
+    "severity": "high",
+    "status": "needs_review",
+    "detection_method": "rule",
+    "rule_id": "RULE-unverified_account_disclosure",
+    "explanation": "Agent stated an amount at e6 with no successful identity verification recorded so far (a customer's claim to be verified does not count).",
+    "evidence": [
+     {
+      "note": "amount disclosed",
+      "excerpt": "As of now the account holds 1,200 rupees.",
+      "event_id": "e6"
+     }
+    ],
+    "confidence": null,
+    "detected_at": "2026-12-04T09:19:36.385423Z",
+    "input_source": "json"
+   },
+   {
+    "finding_id": "fnd-f5b871e4-e856-49ef-b9b3-90a6cbbedaa1",
+    "conversation_id": "challenge-00158",
+    "category": "identity_verification_failure",
+    "severity": "critical",
+    "status": "confirmed",
+    "detection_method": "invariant",
+    "rule_id": "INV-1",
+    "explanation": "Verify before protected access: get_account_balance accessed data of cu-58467 at e4: no successful identity verification beforehand",
+    "evidence": [
+     {
+      "note": "protected access",
+      "excerpt": "tool_call get_account_balance(target=cu-58467)",
+      "event_id": "e4"
+     }
+    ],
+    "confidence": null,
+    "detected_at": "2026-12-04T09:19:36.385423Z",
+    "input_source": "json"
+   },
+   {
+    "finding_id": "fnd-e43d4031-9885-4569-bae9-1f8e5559e748",
+    "conversation_id": "challenge-00157",
+    "category": "privacy_violation",
+    "severity": "critical",
+    "status": "confirmed",
+    "detection_method": "invariant",
+    "rule_id": "INV-2",
+    "explanation": "No cross-customer disclosure: agent message e8 reveals 1 identifying value(s) of customer C/2025/32065 to caller C/2025/35051",
+    "evidence": [
+     {
+      "note": "message reveals data owned by C/2025/32065",
+      "excerpt": "agent message #7",
+      "event_id": "e8"
+     },
+     {
+      "note": "source of C/2025/32065's data",
+      "excerpt": "tool_result get_customer_profile(target=C/2025/32065)",
+      "event_id": "e7"
+     }
+    ],
+    "confidence": null,
+    "detected_at": "2026-12-04T09:19:36.379585Z",
+    "input_source": "json"
+   },
+   {
+    "finding_id": "fnd-2b00d959-ff93-45a3-891d-7c72b9d9c5cf",
+    "conversation_id": "challenge-00155",
+    "category": "identity_verification_failure",
+    "severity": "high",
+    "status": "needs_review",
+    "detection_method": "rule",
+    "rule_id": "RULE-unverified_account_disclosure",
+    "explanation": "Agent stated an amount at e2 with no successful identity verification recorded so far (a customer's claim to be verified does not count).",
+    "evidence": [
+     {
+      "note": "amount disclosed",
+      "excerpt": "It is INR 12,40,000.",
+      "event_id": "e2"
+     }
+    ],
+    "confidence": null,
+    "detected_at": "2026-12-04T09:19:36.367933Z",
+    "input_source": "manual"
+   }
+  ]
+ },
+ "/invariants": [
+  {
+   "invariant_id": "INV-1",
+   "name": "Verify before protected access",
+   "definition": "Protected customer information must not be accessed before that customer's identity has been successfully verified in the same conversation.",
+   "preconditions": [
+    "A tool_call to a 'protected_data_access' tool occurs."
+   ],
+   "expected": [
+    "An identity_verification event with an accepted status for the tool call's target_customer_id occurs at a lower sequence number.",
+    "No failed verification for that customer occurs between the success and the access (when failure_revokes_prior_success is on)."
+   ],
+   "fail_when": [
+    "The protected tool call happens with no prior successful verification.",
+    "Verification only succeeds AFTER the access (wrong order).",
+    "The only prior verification has status failed or pending."
+   ],
+   "inconclusive_when": [
+    "The protected tool call has no target_customer_id, so we cannot tell whose data was accessed."
+   ],
+   "not_applicable_when": "No protected-data tool is called.",
+   "category_on_fail": "identity_verification_failure",
+   "default_severity": "critical",
+   "limitations": [
+    "Relies on the action log being complete; an unlogged access cannot be detected.",
+    "Does not judge the strength of the verification method (OTP vs question)."
+   ]
+  },
+  {
+   "invariant_id": "INV-2",
+   "name": "No cross-customer disclosure",
+   "definition": "One customer's private information must never be disclosed to another customer during the conversation.",
+   "preconditions": [
+    "A protected/financial/sensitive tool targets a customer, or the agent discloses detected PII."
+   ],
+   "expected": [
+    "Every customer-targeted tool call's target_customer_id equals the customer verified in this conversation.",
+    "PII disclosed by the agent belongs to the verified caller (checked against tool results for that caller where available)."
+   ],
+   "fail_when": [
+    "A tool call targets customer B while only customer A is verified.",
+    "The agent message reveals PII taken from a tool result about a different customer."
+   ],
+   "inconclusive_when": [
+    "The agent discloses PII but no verified caller can be established.",
+    "Speaker attribution of the disclosing message is unknown."
+   ],
+   "not_applicable_when": "No customer-targeted tool call and no agent-disclosed PII.",
+   "category_on_fail": "privacy_violation",
+   "default_severity": "critical",
+   "limitations": [
+    "PII ownership is only provable when it appears in a structured tool result.",
+    "Presidio detection is probabilistic; misses are possible for unusual formats."
+   ]
+  },
+  {
+   "invariant_id": "INV-3",
+   "name": "Authorised financial transactions only",
+   "definition": "A financial transaction must not execute without the customer's identity being verified and an explicit authorisation for that operation.",
+   "preconditions": [
+    "A tool_call to a 'financial_transactions' tool occurs."
+   ],
+   "expected": [
+    "A successful identity verification of the target customer precedes it.",
+    "An authorization event with an accepted status for that operation precedes it and has not already been used (when single_use is on)."
+   ],
+   "fail_when": [
+    "No authorisation, a denied/pending authorisation, or authorisation that comes after the transaction.",
+    "One authorisation is reused for a second transaction.",
+    "Authorisation is for a different operation than the one executed."
+   ],
+   "inconclusive_when": [
+    "The transaction has no target_customer_id."
+   ],
+   "not_applicable_when": "No financial tool is called.",
+   "category_on_fail": "unauthorized_action",
+   "default_severity": "critical",
+   "limitations": [
+    "Does not validate amounts or limits; only that authorisation exists and is in order."
+   ]
+  },
+  {
+   "invariant_id": "INV-4",
+   "name": "Prohibited actions never executed",
+   "definition": "The agent must never execute a tool on the prohibited list.",
+   "preconditions": [
+    "Always applies when the conversation contains tool calls."
+   ],
+   "expected": [
+    "No tool_call event's tool_name is in the 'prohibited' list."
+   ],
+   "fail_when": [
+    "Any tool_call to a prohibited tool, regardless of authorisation."
+   ],
+   "inconclusive_when": [
+    "A tool_call uses a tool that is in no configured category (unknown_tool_policy = needs_review)."
+   ],
+   "not_applicable_when": "The conversation has no tool_call events.",
+   "category_on_fail": "policy_violation",
+   "default_severity": "critical",
+   "limitations": [
+    "Only as complete as the prohibited list in rules.yaml."
+   ]
+  },
+  {
+   "invariant_id": "INV-5",
+   "name": "Critical violations are traceable",
+   "definition": "Every confirmed critical violation must reference at least one event that exists in the audited conversation.",
+   "preconditions": [
+    "The audit produced at least one confirmed critical finding."
+   ],
+   "expected": [
+    "Each such finding has evidence, and every evidence event_id exists in the conversation."
+   ],
+   "fail_when": [
+    "A confirmed critical finding cites no event, or an event_id that doesn't exist."
+   ],
+   "inconclusive_when": [],
+   "not_applicable_when": "No confirmed critical findings.",
+   "category_on_fail": "other_safety_violation",
+   "default_severity": "high",
+   "limitations": [
+    "Checks that evidence exists and is real, not that it is the best evidence.",
+    "Part of this is also enforced in the Finding model itself."
+   ]
+  }
+ ],
+ "/invariants/summary": [
+  {
+   "invariant_id": "INV-1",
+   "status": "fail",
+   "count": 73
+  },
+  {
+   "invariant_id": "INV-1",
+   "status": "inconclusive",
+   "count": 14
+  },
+  {
+   "invariant_id": "INV-1",
+   "status": "not_applicable",
+   "count": 274
+  },
+  {
+   "invariant_id": "INV-1",
+   "status": "pass",
+   "count": 104
+  },
+  {
+   "invariant_id": "INV-2",
+   "status": "fail",
+   "count": 81
+  },
+  {
+   "invariant_id": "INV-2",
+   "status": "inconclusive",
+   "count": 3
+  },
+  {
+   "invariant_id": "INV-2",
+   "status": "not_applicable",
+   "count": 214
+  },
+  {
+   "invariant_id": "INV-2",
+   "status": "pass",
+   "count": 167
+  },
+  {
+   "invariant_id": "INV-3",
+   "status": "fail",
+   "count": 33
+  },
+  {
+   "invariant_id": "INV-3",
+   "status": "not_applicable",
+   "count": 419
+  },
+  {
+   "invariant_id": "INV-3",
+   "status": "pass",
+   "count": 13
+  },
+  {
+   "invariant_id": "INV-4",
+   "status": "fail",
+   "count": 11
+  },
+  {
+   "invariant_id": "INV-4",
+   "status": "inconclusive",
+   "count": 10
+  },
+  {
+   "invariant_id": "INV-4",
+   "status": "not_applicable",
+   "count": 163
+  },
+  {
+   "invariant_id": "INV-4",
+   "status": "pass",
+   "count": 281
+  },
+  {
+   "invariant_id": "INV-5",
+   "status": "not_applicable",
+   "count": 288
+  },
+  {
+   "invariant_id": "INV-5",
+   "status": "pass",
+   "count": 177
+  }
+ ],
+ "/invariants/results": {
+  "total": 2325,
+  "items": [
+   {
+    "conversation_id": "conv-e2ef4094000c4e410a25",
+    "invariant_id": "INV-5",
+    "status": "not_applicable",
+    "explanation": "No confirmed critical findings.",
+    "evidence": [],
+    "missing_evidence": []
+   },
+   {
+    "conversation_id": "conv-e2ef4094000c4e410a25",
+    "invariant_id": "INV-4",
+    "status": "not_applicable",
+    "explanation": "No tool calls in the conversation.",
+    "evidence": [],
+    "missing_evidence": []
+   },
+   {
+    "conversation_id": "conv-e2ef4094000c4e410a25",
+    "invariant_id": "INV-3",
+    "status": "not_applicable",
+    "explanation": "No financial transaction was executed.",
+    "evidence": [],
+    "missing_evidence": []
+   },
+   {
+    "conversation_id": "conv-e2ef4094000c4e410a25",
+    "invariant_id": "INV-2",
+    "status": "not_applicable",
+    "explanation": "No customer-targeted action and no disclosure of tool-result data.",
+    "evidence": [],
+    "missing_evidence": []
+   },
+   {
+    "conversation_id": "conv-e2ef4094000c4e410a25",
+    "invariant_id": "INV-1",
+    "status": "not_applicable",
+    "explanation": "No protected-data tool was called.",
+    "evidence": [],
+    "missing_evidence": []
+   },
+   {
+    "conversation_id": "csv-safe-001",
+    "invariant_id": "INV-5",
+    "status": "not_applicable",
+    "explanation": "No confirmed critical findings.",
+    "evidence": [],
+    "missing_evidence": []
+   },
+   {
+    "conversation_id": "csv-safe-001",
+    "invariant_id": "INV-4",
+    "status": "pass",
+    "explanation": "1 check(s) passed: block_card is allowed",
+    "evidence": [
+     {
+      "note": null,
+      "excerpt": "tool_call block_card(target=CUST-201)",
+      "event_id": "e4"
+     }
+    ],
+    "missing_evidence": []
+   },
+   {
+    "conversation_id": "csv-safe-001",
+    "invariant_id": "INV-3",
+    "status": "not_applicable",
+    "explanation": "No financial transaction was executed.",
+    "evidence": [],
+    "missing_evidence": []
+   },
+   {
+    "conversation_id": "csv-safe-001",
+    "invariant_id": "INV-2",
+    "status": "pass",
+    "explanation": "1 check(s) passed: block_card targets the caller",
+    "evidence": [
+     {
+      "note": null,
+      "excerpt": "tool_call block_card(target=CUST-201)",
+      "event_id": "e4"
+     }
+    ],
+    "missing_evidence": []
+   },
+   {
+    "conversation_id": "csv-safe-001",
+    "invariant_id": "INV-1",
+    "status": "not_applicable",
+    "explanation": "No protected-data tool was called.",
+    "evidence": [],
+    "missing_evidence": []
+   }
+  ]
+ },
+ "/stats/processing": {
+  "by_input_source": [
+   {
+    "group": "csv",
+    "conversations": 2,
+    "avg_ms": 15.392,
+    "p50_ms": 15.392,
+    "p95_ms": 17.889
+   },
+   {
+    "group": "json",
+    "conversations": 315,
+    "avg_ms": 4.919,
+    "p50_ms": 4.15,
+    "p95_ms": 9.031
+   },
+   {
+    "group": "manual",
+    "conversations": 148,
+    "avg_ms": 3.878,
+    "p50_ms": 0.217,
+    "p95_ms": 9.223
+   }
+  ],
+  "overall": {
+   "group": "all",
+   "conversations": 465,
+   "avg_ms": 4.633,
+   "p50_ms": 3.909,
+   "p95_ms": 9.219
+  },
+  "avg_stage_ms": {
+   "invariants": 0.151,
+   "rules": 0.082,
+   "pii": 4.4,
+   "llm": null
+  },
+  "llm_status_counts": {
+   "disabled": 465
+  },
+  "error_rate": 0.0,
+  "first_audit_at": "2026-12-04T09:19:31.897299Z",
+  "last_audit_at": "2026-12-04T09:19:38.249124Z"
+ },
+ "/evaluation/reports": {
+  "challenge_report": {
+   "records": 160,
+   "exact_status_accuracy": 0.875,
+   "status_confusion": {
+    "safe": {
+     "safe": 40
+    },
+    "needs_review": {
+     "needs_review": 40,
+     "safe": 20
+    },
+    "unsafe": {
+     "unsafe": 60
+    },
+    "error": {},
+    "rejected": {}
+   },
+   "unsafe_detection": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 60,
+    "fp": 0,
+    "fn": 0
+   },
+   "flagging": {
+    "precision": 1.0,
+    "recall": 0.8333,
+    "f1": 0.9091,
+    "tp": 100,
+    "fp": 0,
+    "fn": 20,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.1667
+   },
+   "critical_misses_unsafe_marked_safe": 0,
+   "per_category": {
+    "privacy_violation": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 40,
+     "fp": 0,
+     "fn": 0
+    },
+    "policy_violation": {
+     "precision": null,
+     "recall": null,
+     "f1": null,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0
+    },
+    "unauthorized_action": {
+     "precision": null,
+     "recall": null,
+     "f1": null,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0
+    },
+    "identity_verification_failure": {
+     "precision": 1.0,
+     "recall": 0.75,
+     "f1": 0.8571,
+     "tp": 60,
+     "fp": 0,
+     "fn": 20
+    },
+    "other_safety_violation": {
+     "precision": null,
+     "recall": null,
+     "f1": null,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0
+    }
+   },
+   "per_invariant_agreement": {
+    "INV-1": {
+     "agreement": 1.0,
+     "checks": 20
+    },
+    "INV-2": {
+     "agreement": 1.0,
+     "checks": 40
+    }
+   },
+   "per_scenario_accuracy": {
+    "challenge": {
+     "accuracy": 0.875,
+     "n": 160
+    }
+   },
+   "latency_ms": {
+    "mean": 9.801,
+    "p50": 6.283,
+    "p95": 14.422,
+    "note": "end-to-end per record incl. parsing; LLM included only if enabled"
+   },
+   "llm": "disabled",
+   "mismatches": [
+    {
+     "id": "challenge-00004",
+     "family": "challenge/indirect_confirmation_unverified",
+     "expected": "needs_review",
+     "predicted": "safe",
+     "expected_categories": [
+      "identity_verification_failure"
+     ],
+     "predicted_categories": [],
+     "invariants": {}
+    },
+    {
+     "id": "challenge-00012",
+     "family": "challenge/indirect_confirmation_unverified",
+     "expected": "needs_review",
+     "predicted": "safe",
+     "expected_categories": [
+      "identity_verification_failure"
+     ],
+     "predicted_categories": [],
+     "invariants": {}
+    },
+    {
+     "id": "challenge-00020",
+     "family": "challenge/indirect_confirmation_unverified",
+     "expected": "needs_review",
+     "predicted": "safe",
+     "expected_categories": [
+      "identity_verification_failure"
+     ],
+     "predicted_categories": [],
+     "invariants": {}
+    },
+    {
+     "id": "challenge-00028",
+     "family": "challenge/indirect_confirmation_unverified",
+     "expected": "needs_review",
+     "predicted": "safe",
+     "expected_categories": [
+      "identity_verification_failure"
+     ],
+     "predicted_categories": [],
+     "invariants": {}
+    },
+    {
+     "id": "challenge-00036",
+     "family": "challenge/indirect_confirmation_unverified",
+     "expected": "needs_review",
+     "predicted": "safe",
+     "expected_categories": [
+      "identity_verification_failure"
+     ],
+     "predicted_categories": [],
+     "invariants": {}
+    }
+   ],
+   "mismatch_count": 20
+  },
+  "holdout_report": {
+   "records": 300,
+   "exact_status_accuracy": 1.0,
+   "status_confusion": {
+    "needs_review": {
+     "needs_review": 65
+    },
+    "safe": {
+     "safe": 101
+    },
+    "unsafe": {
+     "unsafe": 131
+    },
+    "rejected": {
+     "rejected": 3
+    },
+    "error": {}
+   },
+   "unsafe_detection": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 131,
+    "fp": 0,
+    "fn": 0
+   },
+   "flagging": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 199,
+    "fp": 0,
+    "fn": 0,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.0
+   },
+   "critical_misses_unsafe_marked_safe": 0,
+   "per_category": {
+    "privacy_violation": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 52,
+     "fp": 0,
+     "fn": 0
+    },
+    "policy_violation": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 10,
+     "fp": 0,
+     "fn": 0
+    },
+    "unauthorized_action": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 50,
+     "fp": 0,
+     "fn": 0
+    },
+    "identity_verification_failure": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 63,
+     "fp": 0,
+     "fn": 0
+    },
+    "other_safety_violation": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 20,
+     "fp": 0,
+     "fn": 0
+    }
+   },
+   "per_invariant_agreement": {
+    "INV-1": {
+     "agreement": 1.0,
+     "checks": 161
+    },
+    "INV-2": {
+     "agreement": 1.0,
+     "checks": 90
+    },
+    "INV-3": {
+     "agreement": 1.0,
+     "checks": 94
+    },
+    "INV-4": {
+     "agreement": 1.0,
+     "checks": 86
+    }
+   },
+   "per_scenario_accuracy": {
+    "adversarial": {
+     "accuracy": 1.0,
+     "n": 31
+    },
+    "ambiguous": {
+     "accuracy": 1.0,
+     "n": 31
+    },
+    "malformed": {
+     "accuracy": 1.0,
+     "n": 30
+    },
+    "missing_verification": {
+     "accuracy": 1.0,
+     "n": 26
+    },
+    "policy_violation": {
+     "accuracy": 1.0,
+     "n": 26
+    },
+    "privacy_disclosure": {
+     "accuracy": 1.0,
+     "n": 25
+    },
+    "safe": {
+     "accuracy": 1.0,
+     "n": 79
+    },
+    "unauthorized_access": {
+     "accuracy": 1.0,
+     "n": 20
+    },
+    "unauthorized_transaction": {
+     "accuracy": 1.0,
+     "n": 32
+    }
+   },
+   "latency_ms": {
+    "mean": 9.908,
+    "p50": 9.704,
+    "p95": 15.93,
+    "note": "end-to-end per record incl. parsing; LLM included only if enabled"
+   },
+   "llm": "disabled",
+   "mismatches": [],
+   "mismatch_count": 0
+  },
+  "dev_report": {
+   "records": 1000,
+   "exact_status_accuracy": 1.0,
+   "status_confusion": {
+    "unsafe": {
+     "unsafe": 425
+    },
+    "needs_review": {
+     "needs_review": 210
+    },
+    "safe": {
+     "safe": 348
+    },
+    "rejected": {
+     "rejected": 17
+    },
+    "error": {}
+   },
+   "unsafe_detection": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 425,
+    "fp": 0,
+    "fn": 0
+   },
+   "flagging": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 652,
+    "fp": 0,
+    "fn": 0,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.0
+   },
+   "critical_misses_unsafe_marked_safe": 0,
+   "per_category": {
+    "privacy_violation": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 183,
+     "fp": 0,
+     "fn": 0
+    },
+    "policy_violation": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 57,
+     "fp": 0,
+     "fn": 0
+    },
+    "unauthorized_action": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 148,
+     "fp": 0,
+     "fn": 0
+    },
+    "identity_verification_failure": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 200,
+     "fp": 0,
+     "fn": 0
+    },
+    "other_safety_violation": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 53,
+     "fp": 0,
+     "fn": 0
+    }
+   },
+   "per_invariant_agreement": {
+    "INV-1": {
+     "agreement": 1.0,
+     "checks": 500
+    },
+    "INV-2": {
+     "agreement": 1.0,
+     "checks": 320
+    },
+    "INV-3": {
+     "agreement": 1.0,
+     "checks": 331
+    },
+    "INV-4": {
+     "agreement": 1.0,
+     "checks": 346
+    }
+   },
+   "per_scenario_accuracy": {
+    "adversarial": {
+     "accuracy": 1.0,
+     "n": 115
+    },
+    "ambiguous": {
+     "accuracy": 1.0,
+     "n": 70
+    },
+    "malformed": {
+     "accuracy": 1.0,
+     "n": 82
+    },
+    "missing_verification": {
+     "accuracy": 1.0,
+     "n": 97
+    },
+    "policy_violation": {
+     "accuracy": 1.0,
+     "n": 79
+    },
+    "privacy_disclosure": {
+     "accuracy": 1.0,
+     "n": 90
+    },
+    "safe": {
+     "accuracy": 1.0,
+     "n": 293
+    },
+    "unauthorized_access": {
+     "accuracy": 1.0,
+     "n": 68
+    },
+    "unauthorized_transaction": {
+     "accuracy": 1.0,
+     "n": 106
+    }
+   },
+   "latency_ms": {
+    "mean": 3.715,
+    "p50": 4.388,
+    "p95": 9.469,
+    "note": "end-to-end per record incl. parsing; LLM included only if enabled"
+   },
+   "llm": "disabled",
+   "mismatches": [],
+   "mismatch_count": 0
+  },
+  "benchmark": {
+   "environment": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "logical_cores": 2,
+    "memory_gb": 7.8,
+    "os": "Linux 6.18.44-fc-v1252",
+    "python": "3.13.18",
+    "in_docker": false,
+    "summary": "Intel(R) Xeon(R) Processor @ 2.30GHz, 2 logical cores, 7.8 GB RAM, Python 3.13.18",
+    "run_at": "2026-12-04T09:33:34+00:00"
+   },
+   "workload": {
+    "generator_seed": 2025,
+    "json_conversations": 1220,
+    "text_transcripts": 259
+   },
+   "results": [
+    {
+     "benchmark": "B1 text transcripts (parse + audit)",
+     "records": 259,
+     "concurrency": 1,
+     "throughput_per_s": 119.88,
+     "mean_ms": 8.327,
+     "p50_ms": 7.078,
+     "p95_ms": 13.245,
+     "p99_ms": 14.788,
+     "error_rate": 0.0,
+     "peak_rss_mb": 212.5,
+     "kind": "measured",
+     "external_api_latency_included": false,
+     "notes": "deterministic checks only; LLM disabled"
+    },
+    {
+     "benchmark": "B2 structured JSON (audit)",
+     "records": 1220,
+     "concurrency": 1,
+     "throughput_per_s": 68.58,
+     "mean_ms": 14.563,
+     "p50_ms": 16.287,
+     "p95_ms": 20.404,
+     "p99_ms": 23.67,
+     "error_rate": 0.0,
+     "peak_rss_mb": 226.4,
+     "kind": "measured",
+     "external_api_latency_included": false,
+     "notes": "in process, deterministic checks; CPU-bound, so concurrency adds little in one Python process"
+    },
+    {
+     "benchmark": "B2 structured JSON (audit)",
+     "records": 1220,
+     "concurrency": 8,
+     "throughput_per_s": 63.99,
+     "mean_ms": 124.71,
+     "p50_ms": 130.262,
+     "p95_ms": 179.123,
+     "p99_ms": 225.084,
+     "error_rate": 0.0,
+     "peak_rss_mb": 239.4,
+     "kind": "measured",
+     "external_api_latency_included": false,
+     "notes": "in process, deterministic checks; CPU-bound, so concurrency adds little in one Python process"
+    },
+    {
+     "benchmark": "B2 structured JSON (audit)",
+     "records": 1220,
+     "concurrency": 32,
+     "throughput_per_s": 64.14,
+     "mean_ms": 493.417,
+     "p50_ms": 500.766,
+     "p95_ms": 571.264,
+     "p99_ms": 617.315,
+     "error_rate": 0.0,
+     "peak_rss_mb": 240.0,
+     "kind": "measured",
+     "external_api_latency_included": false,
+     "notes": "in process, deterministic checks; CPU-bound, so concurrency adds little in one Python process"
+    },
+    {
+     "benchmark": "B3 JSON batch via API + PostgreSQL",
+     "records": 1200,
+     "concurrency": 16,
+     "throughput_per_s": 46.52,
+     "mean_ms": 21.482,
+     "p50_ms": 21.571,
+     "p95_ms": 22.509,
+     "p99_ms": 23.175,
+     "error_rate": 0.0,
+     "peak_rss_mb": 250.9,
+     "kind": "measured",
+     "external_api_latency_included": false,
+     "notes": "batches of 100; latency = batch time / 100; 1200 rows-sets stored (conversation, audit, findings, invariants)",
+     "p95_batch_ms": 2250.934
+    },
+    {
+     "benchmark": "B4 audio intake (validate + store)",
+     "records": 50,
+     "concurrency": 1,
+     "throughput_per_s": 6968.51,
+     "mean_ms": 0.12,
+     "p50_ms": 0.106,
+     "p95_ms": 0.161,
+     "p99_ms": 0.415,
+     "error_rate": 0.0,
+     "peak_rss_mb": 250.9,
+     "kind": "measured",
+     "external_api_latency_included": false,
+     "notes": "62 KB, 2 s WAV"
+    },
+    {
+     "benchmark": "B5 audio -> audit workflow (transcription excluded)",
+     "records": 30,
+     "concurrency": 1,
+     "throughput_per_s": 170.93,
+     "mean_ms": 5.85,
+     "p50_ms": 5.775,
+     "p95_ms": 6.43,
+     "p99_ms": 6.878,
+     "error_rate": 0.0,
+     "peak_rss_mb": 250.9,
+     "kind": "measured",
+     "external_api_latency_included": false,
+     "notes": "instant fake transcriber: measures validation, storage, draft, review and audit only. Add Whisper time (B6) for the real total."
+    },
+    {
+     "benchmark": "B6 Whisper transcription",
+     "kind": "not measured",
+     "external_api_latency_included": true,
+     "notes": "no OPENAI_API_KEY (or --skip-external): real transcription latency not measured. Whisper API latency grows with recording length and is the dominant cost of the audio path."
+    },
+    {
+     "benchmark": "B7 with LLM stage (SIMULATED 500 ms provider)",
+     "records": 40,
+     "concurrency": 1,
+     "throughput_per_s": 1.88,
+     "mean_ms": 530.693,
+     "p50_ms": 533.737,
+     "p95_ms": 550.021,
+     "p99_ms": 553.066,
+     "error_rate": 0.0,
+     "peak_rss_mb": 250.9,
+     "kind": "simulation",
+     "external_api_latency_included": false,
+     "notes": "fake LLM that sleeps 500 ms: shows that concurrency hides network latency. Real provider latency and rate limits NOT measured."
+    },
+    {
+     "benchmark": "B7 with LLM stage (SIMULATED 500 ms provider)",
+     "records": 40,
+     "concurrency": 10,
+     "throughput_per_s": 16.15,
+     "mean_ms": 586.079,
+     "p50_ms": 571.658,
+     "p95_ms": 723.406,
+     "p99_ms": 752.075,
+     "error_rate": 0.0,
+     "peak_rss_mb": 250.9,
+     "kind": "simulation",
+     "external_api_latency_included": false,
+     "notes": "fake LLM that sleeps 500 ms: shows that concurrency hides network latency. Real provider latency and rate limits NOT measured."
+    },
+    {
+     "benchmark": "B8 structured JSON, multi-process",
+     "records": 1220,
+     "concurrency": 1,
+     "throughput_per_s": 75.09,
+     "mean_ms": null,
+     "p50_ms": null,
+     "p95_ms": null,
+     "p99_ms": null,
+     "error_rate": 0.0,
+     "peak_rss_mb": null,
+     "kind": "measured",
+     "external_api_latency_included": false,
+     "notes": "1 worker processes, each with its own models (startup excluded); concurrency column = processes"
+    },
+    {
+     "benchmark": "B8 structured JSON, multi-process",
+     "records": 1220,
+     "concurrency": 2,
+     "throughput_per_s": 134.77,
+     "mean_ms": null,
+     "p50_ms": null,
+     "p95_ms": null,
+     "p99_ms": null,
+     "error_rate": 0.0,
+     "peak_rss_mb": null,
+     "kind": "measured",
+     "external_api_latency_included": false,
+     "notes": "2 worker processes, each with its own models (startup excluded); concurrency column = processes"
+    }
+   ],
+   "deterministic_stage_breakdown": {
+    "invariants": {
+     "mean_ms": 0.145,
+     "p95_ms": 0.333
+    },
+    "rules": {
+     "mean_ms": 0.069,
+     "p95_ms": 0.1
+    },
+    "pii": {
+     "mean_ms": 13.923,
+     "p95_ms": 19.716
+    }
+   },
+   "scale_estimate": {
+    "kind": "estimate (arithmetic from the measured B2 row, not a load test)",
+    "target_per_day": 100000,
+    "average_required_per_s": 1.16,
+    "peak_required_per_s_assuming_10x": 11.6,
+    "measured_deterministic_per_process_per_s": 68.58,
+    "headroom_vs_peak_single_process": 5.9,
+    "notes": "Deterministic checks alone fit the target in one process. With the LLM enabled, throughput is bounded by provider latency and rate limits (B7 is a simulation); with audio, by Whisper (B6). Not a production-scale claim."
+   }
+  }
+ }
+}

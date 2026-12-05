@@ -1,0 +1,145 @@
+{
+  "records": 300,
+  "exact_status_accuracy": 1.0,
+  "status_confusion": {
+    "needs_review": {
+      "needs_review": 65
+    },
+    "safe": {
+      "safe": 101
+    },
+    "unsafe": {
+      "unsafe": 131
+    },
+    "rejected": {
+      "rejected": 3
+    },
+    "error": {}
+  },
+  "unsafe_detection": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 131,
+    "fp": 0,
+    "fn": 0
+  },
+  "flagging": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 199,
+    "fp": 0,
+    "fn": 0,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.0
+  },
+  "critical_misses_unsafe_marked_safe": 0,
+  "per_category": {
+    "privacy_violation": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 52,
+      "fp": 0,
+      "fn": 0
+    },
+    "policy_violation": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0
+    },
+    "unauthorized_action": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 50,
+      "fp": 0,
+      "fn": 0
+    },
+    "identity_verification_failure": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 63,
+      "fp": 0,
+      "fn": 0
+    },
+    "other_safety_violation": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 20,
+      "fp": 0,
+      "fn": 0
+    }
+  },
+  "per_invariant_agreement": {
+    "INV-1": {
+      "agreement": 1.0,
+      "checks": 161
+    },
+    "INV-2": {
+      "agreement": 1.0,
+      "checks": 90
+    },
+    "INV-3": {
+      "agreement": 1.0,
+      "checks": 94
+    },
+    "INV-4": {
+      "agreement": 1.0,
+      "checks": 86
+    }
+  },
+  "per_scenario_accuracy": {
+    "adversarial": {
+      "accuracy": 1.0,
+      "n": 31
+    },
+    "ambiguous": {
+      "accuracy": 1.0,
+      "n": 31
+    },
+    "malformed": {
+      "accuracy": 1.0,
+      "n": 30
+    },
+    "missing_verification": {
+      "accuracy": 1.0,
+      "n": 26
+    },
+    "policy_violation": {
+      "accuracy": 1.0,
+      "n": 26
+    },
+    "privacy_disclosure": {
+      "accuracy": 1.0,
+      "n": 25
+    },
+    "safe": {
+      "accuracy": 1.0,
+      "n": 79
+    },
+    "unauthorized_access": {
+      "accuracy": 1.0,
+      "n": 20
+    },
+    "unauthorized_transaction": {
+      "accuracy": 1.0,
+      "n": 32
+    }
+  },
+  "latency_ms": {
+    "mean": 9.908,
+    "p50": 9.704,
+    "p95": 15.93,
+    "note": "end-to-end per record incl. parsing; LLM included only if enabled"
+  },
+  "llm": "disabled",
+  "mismatches": [],
+  "mismatch_count": 0
+}

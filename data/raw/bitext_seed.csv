@@ -1,0 +1,801 @@
+bitext_intent,use,split,utterance
+check_invoice,account_query,dev,how can I locate the invoice #37777?
+check_invoice,account_query,holdout,i need assistance giving a quick look at the bvill #37777
+check_invoice,account_query,dev,can you help me check bill #12588?
+check_invoice,account_query,dev,locate the bill #12588
+check_invoice,account_query,dev,want assistance giving a quick look at the bill #85632
+check_invoice,account_query,dev,I need help locating my bill #85632
+check_invoice,account_query,holdout,find ionvoice #12588
+check_invoice,account_query,dev,wanna look for the bill #85632 how do i do it
+check_invoice,account_query,dev,could you help me give a quick look at bill #12588?
+check_invoice,account_query,dev,can uhelp me taking a quick look at my invoice #37777
+check_invoice,account_query,dev,show me the bill #12588
+check_invoice,account_query,dev,I don't know what I have to do to locate my invoice #37777
+check_invoice,account_query,dev,assistance to give a quick look at bill #00108
+check_invoice,account_query,dev,I need help giving an quick look at my bill #85632
+check_invoice,account_query,dev,can uhelp me to check my invoice #00108
+check_invoice,account_query,dev,"I lost the bill #00108, show it to me"
+check_invoice,account_query,dev,checking invoice #12588
+check_invoice,account_query,holdout,I do not know what to do to look for the bill #00108
+check_invoice,account_query,dev,checking invoice from September
+check_invoice,account_query,dev,how do I give a quick look at my invoice #00108?
+check_invoice,account_query,dev,i need assistance takinmg a quick look at invoice #00108
+check_invoice,account_query,dev,I do not know what I need to do to look for the bill #85632
+check_invoice,account_query,dev,I don't know how to locate the invoice #85632
+check_invoice,account_query,dev,i dont know how to give a quick look at bill #12588
+check_invoice,account_query,dev,how to locate my bill #12588?
+check_invoice,account_query,dev,"I need to give a quick look at invoice #85632, help me"
+check_invoice,account_query,dev,i have to locate the invoice #00108
+check_invoice,account_query,dev,I have to locate my invoice #37777
+check_invoice,account_query,dev,assistance giving a quick look at the bill #00108
+check_invoice,account_query,holdout,i have lost bill #00108 can ya show it to me
+check_invoice,account_query,dev,I need assistance taking a quick look at my bill #12588
+check_invoice,account_query,dev,i do not know wht i have to do to check the bill #37777
+check_invoice,account_query,holdout,I do not know how to locate the bills from my last purchase
+check_invoice,account_query,holdout,i need help to look for the bill #12588
+check_invoice,account_query,holdout,I want help to take a quick lok at my invoice #85632
+check_invoice,account_query,holdout,i do not know what to do to cdheck my bill #85632
+check_invoice,account_query,holdout,find bil #12588
+check_invoice,account_query,holdout,I do not know how to give a quick look at my bill #00108
+check_invoice,account_query,dev,I want help to see bill #12588
+check_invoice,account_query,dev,can you help me to check my invoice #37777?
+check_invoice,account_query,dev,i need assistance giving a quick look at the invoice #12588
+check_invoice,account_query,dev,where do I locate my invoice #12588?
+check_invoice,account_query,dev,can uhelp me take a quick look at my invoice #00108
+check_invoice,account_query,dev,how can i see the bill #00108
+check_invoice,account_query,dev,how can i give a quick lookat my bill #37777
+check_invoice,account_query,dev,I do not know what I have to do to check my bill #12588
+check_invoice,account_query,dev,what do i need to do to give a quick look at the bill #00108
+check_invoice,account_query,dev,need to give a quick look at the invoice #85632
+check_invoice,account_query,dev,I want assistance giving a quick look at the invoice #00108
+check_invoice,account_query,dev,checking invoices from last purchase
+check_invoice,account_query,holdout,is it possible tocheck invoice #37777
+check_invoice,account_query,dev,see bill #85632
+check_invoice,account_query,dev,i need assistance locating invoice #12588
+check_invoice,account_query,dev,where can I locate bill #37777?
+check_invoice,account_query,holdout,is it possible to look for my bill #85632
+check_invoice,account_query,dev,show me bill #00108
+check_invoice,account_query,holdout,find my bill #85632
+check_invoice,account_query,dev,where to check my bill #00108?
+check_invoice,account_query,dev,want assistance to find the bill #85632
+check_invoice,account_query,dev,"I lost bill #85632, could you find it for me?"
+check_invoice,account_query,holdout,I don't know how I could give a quick look at invoice #00108
+check_invoice,account_query,holdout,I do not know what I have to do to find my bill #37777
+check_invoice,account_query,dev,i want assistance to look for my bill #85632
+check_invoice,account_query,dev,I awnt assistance finding my invoice #37777
+check_invoice,account_query,dev,I don't know what I need to do to check bill #37777
+check_invoice,account_query,dev,I need help to give a quick look at the bill #85632
+check_invoice,account_query,holdout,how can I give a quick look at my bill #00108?
+check_invoice,account_query,dev,help me finding invoice #85632
+check_invoice,account_query,dev,I have got to take a quick look at my invoice #37777
+check_invoice,account_query,dev,how can I find bill #00108?
+check_invoice,account_query,dev,see the invoice #12588
+check_invoice,account_query,dev,i have to check bill #37777 can i get some help
+check_invoice,account_query,dev,I don't know what to do to find the invoice #37777
+check_invoice,account_query,dev,where do i see my bill #00108
+check_invoice,account_query,dev,what do I have to do to look for the invoice #85632?
+check_invoice,account_query,holdout,what do i have to do to look for the invoice #85632
+check_invoice,account_query,dev,where to give a quick look at the invoice #85632?
+check_invoice,account_query,dev,checkbill #37777
+check_invoice,account_query,dev,I need help tl give a quick look at the bill #85632
+check_invoice,account_query,dev,help me to see invoice #37777
+check_payment_methods,faq,dev,I try to list your available payment methoids
+check_payment_methods,faq,dev,I nneed help to list the accepted payment methods
+check_payment_methods,faq,dev,could you help me check what payment options are available?
+check_payment_methods,faq,holdout,see ur payment methods
+check_payment_methods,faq,holdout,"I have got to list the allowed payment modalities, help me"
+check_payment_methods,faq,holdout,help me seeing your available payment options
+check_payment_methods,faq,dev,I do not know how to check your allowed payment methods
+check_payment_methods,faq,holdout,need assikstance checking your allowed payment modalities
+check_payment_methods,faq,dev,I have to see what payment methods you acecpt
+check_payment_methods,faq,holdout,how to see the allowed payment modalities?
+check_payment_methods,faq,dev,need assistance to check ur available payment options
+check_payment_methods,faq,dev,where to see your accepted payment methods?
+check_payment_methods,faq,holdout,"I have got to see your payment modalities, I need help"
+check_payment_methods,faq,dev,"I have to list your accepted payment methods, I need help"
+check_payment_methods,faq,holdout,help me check ur available payment options
+check_payment_methods,faq,holdout,I don't know how I could list the allowed payment modalities
+check_payment_methods,faq,dev,i want help to check ur accepted payment methods
+check_payment_methods,faq,holdout,want help to see what paymentmethods are allowed
+check_payment_methods,faq,dev,I have to see what payment payment modalities are accepted
+check_payment_methods,faq,dev,I'm trying to check ur payment modalitise
+check_payment_methods,faq,dev,I try to see what payment options are accrpted
+check_payment_methods,faq,dev,help me seeing the payment modalities
+check_payment_methods,faq,dev,can I pay with PayPal?
+check_payment_methods,faq,holdout,want assistance seeing what payment optionsare available
+check_payment_methods,faq,dev,"I have to check your payment methods, how do I do it?"
+check_payment_methods,faq,dev,is it possible to see your available payment methods?
+check_payment_methods,faq,holdout,see the available payment options
+check_payment_methods,faq,holdout,"I have got to see the payment methods, I need assistance"
+check_payment_methods,faq,dev,what do i need to do to check the payment methods
+check_payment_methods,faq,dev,need help to check ur payment methods
+check_payment_methods,faq,dev,how to see the available payment modalities?
+check_payment_methods,faq,dev,can i pay witj visa
+check_payment_methods,faq,dev,I am trying to see your accepted payment methods
+check_payment_methods,faq,dev,I am trying to list the allowed payment methods
+check_payment_methods,faq,dev,need helpto check your payment modalities
+check_payment_methods,faq,dev,i do not know what i have to do to list the payment methods
+check_payment_methods,faq,dev,I want to check the bloody payment options
+check_payment_methods,faq,dev,i want assistance seeing ur avbailable payment options
+check_payment_methods,faq,holdout,how can i check the accepted payment options
+check_payment_methods,faq,dev,what do I need to do to see your payment methods?
+check_payment_methods,faq,dev,could I list your available payment options?
+check_payment_methods,faq,holdout,can you help me check your accepted payment methods?
+check_payment_methods,faq,dev,can you show me what payment options you accept?
+check_payment_methods,faq,dev,I need help listing the bloody payment methods
+check_payment_methods,faq,dev,I need help to see what payment methods are accepted
+check_payment_methods,faq,dev,how to check what payment options are avaialble
+check_payment_methods,faq,dev,want help to see the available payment modalities
+check_payment_methods,faq,dev,is it possible to see ur payment modalities
+check_payment_methods,faq,holdout,what are the payment payment modalities available?
+check_payment_methods,faq,dev,will utell me the accepted payment options
+check_payment_methods,faq,dev,how to list your allowed payment methods?
+check_payment_methods,faq,dev,"I need to see what payment methods are available, help me"
+check_payment_methods,faq,dev,need help seeing what damn payment options are accepted
+check_payment_methods,faq,dev,"I want to see what damn payment methods are allowed, help me"
+check_payment_methods,faq,dev,how to check the accepted payment methods
+check_payment_methods,faq,dev,show me what payment options are accepted
+check_payment_methods,faq,holdout,can you help me to see your accepted payment modalities ?
+check_payment_methods,faq,dev,i do not know what to do to list ur payment modalities
+check_payment_methods,faq,holdout,"I need to check the payment modalities, can you help me?"
+check_payment_methods,faq,holdout,I want help listing your allowed payment methods
+check_payment_methods,faq,holdout,I have to check the accepted payment modalities
+check_payment_methods,faq,dev,can you help me checking the allowed payment modalities ?
+check_payment_methods,faq,dev,i have got to check ur accepted payment modalities
+check_payment_methods,faq,dev,i want help to see ur allowed payment modalities
+check_payment_methods,faq,dev,I want help to check your bloody available payment methods
+check_payment_methods,faq,dev,want help to list ur accepted payment options
+check_payment_methods,faq,dev,"I have to list the payment options, I need assistance"
+check_payment_methods,faq,dev,Itry to see your available payment modalities
+check_payment_methods,faq,holdout,where do I list the damn accepted payment modalities?
+check_payment_methods,faq,dev,assistance seeing ur available payment options
+check_payment_methods,faq,dev,need assistance seeing ur accepted payment methods
+check_payment_methods,faq,holdout,can I list the available payment methods?
+check_payment_methods,faq,dev,show me your allowed payment options
+check_payment_methods,faq,dev,need assistance to list your avaialble payment options
+check_payment_methods,faq,dev,how can i check ur accepted payment options
+check_payment_methods,faq,holdout,help me to check ur available payment methods
+check_payment_methods,faq,dev,I need assistance to see the available payment modalities
+check_payment_methods,faq,holdout,help me see ur allowed payment optyions
+check_payment_methods,faq,dev,help me to see ur allowed payment modalities
+check_payment_methods,faq,dev,I need assistance to list the accepted payment methods
+contact_human_agent,human_agent,holdout,"I do not understand you, help me chatting with someone"
+contact_human_agent,human_agent,dev,can I talk to a person?
+contact_human_agent,human_agent,dev,I can't speak with a live agent
+contact_human_agent,human_agent,dev,how do i contact someone
+contact_human_agent,human_agent,dev,can ya help me contactsomebody
+contact_human_agent,human_agent,dev,can i contact someone
+contact_human_agent,human_agent,dev,i canttalk to a human agent
+contact_human_agent,human_agent,dev,transfer to me an agent
+contact_human_agent,human_agent,dev,can you hwlp me talking with a person?
+contact_human_agent,human_agent,dev,I'm trying to speak with an assistant
+contact_human_agent,human_agent,dev,I want assistance talking with an person
+contact_human_agent,human_agent,dev,need assistance to speak to a live agent
+contact_human_agent,human_agent,holdout,I want assistance contacting an agent
+contact_human_agent,human_agent,dev,I need to contct an operator
+contact_human_agent,human_agent,holdout,can I speak to a live agent?
+contact_human_agent,human_agent,dev,need help to contact a human agent
+contact_human_agent,human_agent,holdout,how to speak with somebody
+contact_human_agent,human_agent,dev,I want to contact a person
+contact_human_agent,human_agent,dev,I want assistance to talk to a human agent
+contact_human_agent,human_agent,dev,i want assistance talking with an assistant
+contact_human_agent,human_agent,dev,want help to speak with a person
+contact_human_agent,human_agent,dev,I don't know what to do to talk with someone
+contact_human_agent,human_agent,holdout,need assistance speaking to a human agent
+contact_human_agent,human_agent,dev,transferring to operator
+contact_human_agent,human_agent,dev,speak to assistant
+contact_human_agent,human_agent,dev,I do not know how I can chat with an agent
+contact_human_agent,human_agent,dev,"I can't understand a word you say, speak with a human agent"
+contact_human_agent,human_agent,dev,help me contacting a fucking human agent
+contact_human_agent,human_agent,holdout,I don't know what to do to speak to an assistant
+contact_human_agent,human_agent,dev,I don't know how I can cotnact somebody
+contact_human_agent,human_agent,holdout,can you help me to talk with an agent?
+contact_human_agent,human_agent,holdout,need help talking to somebody
+contact_human_agent,human_agent,dev,"you aren't helpful at all, talk to an operator"
+contact_human_agent,human_agent,dev,I want help to talk to a live agent
+contact_human_agent,human_agent,dev,"I don't want a bot, transfer to me a damn operator"
+contact_human_agent,human_agent,dev,I don't know what to do to talk to a live agent
+contact_human_agent,human_agent,dev,need assistance to talk to someone
+contact_human_agent,human_agent,holdout,need assistance to talk with an agent
+contact_human_agent,human_agent,dev,I want to chat with an assistant
+contact_human_agent,human_agent,holdout,I need help to talk to an assistant
+contact_human_agent,human_agent,dev,awnt assistance talking to an agent
+contact_human_agent,human_agent,dev,i want assistance to talk to a person
+contact_human_agent,human_agent,dev,is it possible to talk with somebody?
+contact_human_agent,human_agent,dev,I don't know what to do to talk with an operator
+contact_human_agent,human_agent,dev,want assistance talking with somebody
+contact_human_agent,human_agent,dev,I try to chat with somebody
+contact_human_agent,human_agent,dev,I want help to chat with a live agent
+contact_human_agent,human_agent,dev,could uhelp me chat with somebody
+contact_human_agent,human_agent,dev,asxistance speaking with somebody
+contact_human_agent,human_agent,holdout,can ya direct to me an agent
+contact_human_agent,human_agent,dev,I do not know what I have to dp to chat with an agent
+contact_human_agent,human_agent,dev,assistance talking with a person
+contact_human_agent,human_agent,holdout,i dont understand a word ya say how to chat with a person
+contact_human_agent,human_agent,dev,i need assistance to talk with someone
+contact_human_agent,human_agent,dev,need help chatting with an agent
+contact_human_agent,human_agent,dev,can you help me to talk to somebody?
+contact_human_agent,human_agent,dev,"I do not understand you, help me speaking with an agent"
+contact_human_agent,human_agent,dev,help to speak with a human agent
+contact_human_agent,human_agent,dev,assistance to talk with someone
+contact_human_agent,human_agent,holdout,want assitsance to talk with a human agent
+contact_human_agent,human_agent,dev,I am trying to chat with somebody
+contact_human_agent,human_agent,holdout,i want help talking with an operator
+contact_human_agent,human_agent,dev,"you are not helpful, I want assistance talking with someone"
+contact_human_agent,human_agent,holdout,how can I speak to a live agent?
+contact_human_agent,human_agent,dev,I don't know what to do to seak to a person
+contact_human_agent,human_agent,dev,i do not know how i can talk to a human agent
+contact_human_agent,human_agent,dev,is it possible to speak to someone ?
+contact_human_agent,human_agent,dev,assistance to talk to an agent
+contact_human_agent,human_agent,dev,I do not know how I can chat with an operator
+contact_human_agent,human_agent,holdout,I do not know what I need to do to speak to a person
+contact_human_agent,human_agent,dev,is it possible to contact a human agent?
+contact_human_agent,human_agent,dev,i want assistance to speak to someone
+contact_human_agent,human_agent,dev,"you are not being helpful, can I speak to an operator?"
+contact_human_agent,human_agent,dev,can uhelp me talk to an operator
+contact_human_agent,human_agent,dev,I need help speaking with a live agent
+contact_human_agent,human_agent,dev,I need assistance contacting somebody
+contact_human_agent,human_agent,dev,I don't know how I can chat with a live agent
+contact_human_agent,human_agent,dev,"I cannot understand you, I have to contact a person"
+contact_human_agent,human_agent,dev,I want help talking with a live agent
+contact_human_agent,human_agent,dev,I want help to contact an assistant
+edit_account,update_details,dev,correcting data on savings account
+edit_account,update_details,dev,i have to edit my personal info
+edit_account,update_details,dev,modifying info on savings account
+edit_account,update_details,holdout,correctdata on savings account
+edit_account,update_details,dev,edit premium accont
+edit_account,update_details,dev,help to edit the information on my user profile
+edit_account,update_details,holdout,correcting data on savings accoujnt
+edit_account,update_details,dev,update info on pro account
+edit_account,update_details,dev,edit standard accont
+edit_account,update_details,dev,updating info on savings account
+edit_account,update_details,dev,chnge data on pro account
+edit_account,update_details,holdout,"I need to edit my user, how could I do it?"
+edit_account,update_details,holdout,modifying savings account
+edit_account,update_details,dev,edit info on savings account
+edit_account,update_details,dev,changing details on gold account
+edit_account,update_details,dev,editing premium account
+edit_account,update_details,holdout,editing information on savings account
+edit_account,update_details,holdout,changing information on savings account
+edit_account,update_details,dev,editdata on standard account
+edit_account,update_details,dev,changing info on savings account
+edit_account,update_details,dev,want help to correct the details included on my account
+edit_account,update_details,dev,changing details on savings account
+edit_account,update_details,dev,change information on standard account
+edit_account,update_details,dev,updating information on savings account
+edit_account,update_details,dev,"I need to modify my damn user profile, how can I do it?"
+edit_account,update_details,dev,editing savings account
+edit_account,update_details,dev,I'm trying to correct the info included on my profile
+edit_account,update_details,holdout,update data on savings cacount
+edit_account,update_details,dev,update data on savings account
+edit_account,update_details,dev,i have to update the data on my profile i need help
+edit_account,update_details,dev,can you help me update the data included on my profile?
+edit_account,update_details,dev,modifying details on savings account
+edit_account,update_details,dev,need to update the data included on my account how to do it
+edit_account,update_details,dev,editing data on savings acocunt
+edit_account,update_details,dev,correct data on savings account
+edit_account,update_details,holdout,correct information on savings account
+edit_account,update_details,dev,change information on freemium account
+edit_account,update_details,holdout,updating information on freemium account
+edit_account,update_details,dev,updating info on gold account
+edit_account,update_details,dev,i need help to update my account
+edit_account,update_details,holdout,update details on savings account
+edit_account,update_details,dev,change information on pro account
+edit_account,update_details,dev,need to update the info included on my profile how to do it
+edit_account,update_details,dev,modify information on savings account
+edit_account,update_details,dev,modify savings account
+edit_account,update_details,dev,correct information on freemium account
+edit_account,update_details,holdout,how do I edit some of the details included on my account?
+edit_account,update_details,dev,wanna correct the personal information
+edit_account,update_details,dev,mldifying savings account
+edit_account,update_details,dev,edit details on savings account
+edit_account,update_details,dev,mldifying standard account
+edit_account,update_details,dev,modify info on savings account
+edit_account,update_details,dev,editing info on savings account
+edit_account,update_details,dev,modifying platinum account
+edit_account,update_details,dev,update gold account
+edit_account,update_details,dev,edit info on freemium accunt
+edit_account,update_details,holdout,correcting info on savings aqccount
+edit_account,update_details,dev,need assistance changing the details on my profile
+edit_account,update_details,dev,edit savings account
+edit_account,update_details,dev,correcting info on standard aqccount
+edit_account,update_details,dev,updating savings accojnt
+edit_account,update_details,dev,editing details on savings account
+edit_account,update_details,holdout,updating details on platinum account
+edit_account,update_details,dev,correct information on freeaccount
+edit_account,update_details,dev,change info on platinum account
+edit_account,update_details,dev,edit info on gold accunt
+edit_account,update_details,holdout,change data on savings account
+edit_account,update_details,holdout,how could I edit the information on my user?
+edit_account,update_details,holdout,modifying details on pro account
+edit_account,update_details,dev,update savings account
+edit_account,update_details,holdout,correct details on savings account
+edit_account,update_details,dev,updating data on gold account
+edit_account,update_details,dev,"I would like to edit some of my user details, I need help"
+edit_account,update_details,holdout,correct details on premium account
+edit_account,update_details,holdout,correcting info on savings account
+edit_account,update_details,dev,modifying info on pro account
+edit_account,update_details,dev,"I have to edit the info on my profile, how to do it?"
+edit_account,update_details,dev,I try to change the fucking personal details
+edit_account,update_details,dev,i have got to update the info included on my account
+edit_account,update_details,dev,update inforemation on savings account
+get_invoice,account_query,holdout,i dont know what i need to do to download my bill #85632
+get_invoice,account_query,dev,want assistance to download invoice #85632
+get_invoice,account_query,dev,I don't know what I need to do to get the bill #12588
+get_invoice,account_query,dev,get invoice #37777
+get_invoice,account_query,dev,i lost bill #12588 could ya mail it to me
+get_invoice,account_query,dev,i dont know what i need to do to download my invoice #12588
+get_invoice,account_query,dev,"I cannot find my invoice #12588, will you mail it to me?"
+get_invoice,account_query,dev,I do not know what I have to do to download invoice #00108
+get_invoice,account_query,dev,want help downloading the invoice #00108
+get_invoice,account_query,holdout,want asistance to download the bill #85632
+get_invoice,account_query,holdout,i do not know what i need to do to download invoice #85632
+get_invoice,account_query,dev,what do I need to do to download the bill #00108?
+get_invoice,account_query,dev,I don't know what I have to do to get the bill #37777
+get_invoice,account_query,holdout,i want assistance getting my invoice #85632
+get_invoice,account_query,dev,i do not know what i need to do to download invoice #00108
+get_invoice,account_query,dev,i do not know what i have to do to get my invoice #00108
+get_invoice,account_query,holdout,I don't know what I need to do to download my bill #12588
+get_invoice,account_query,dev,send me bill #00108
+get_invoice,account_query,dev,howe can I download the invoice #12588?
+get_invoice,account_query,dev,send me bill #37777
+get_invoice,account_query,dev,can you help me to download the invoice #37777?
+get_invoice,account_query,dev,where can i get the invoice #12588
+get_invoice,account_query,dev,"I cannot find my bill #85632, mail it to me"
+get_invoice,account_query,dev,I do not know what I need to do to get the bill #00108
+get_invoice,account_query,holdout,"I lost bill #85632, could you mail it to me?"
+get_invoice,account_query,holdout,can I get my bill #12588?
+get_invoice,account_query,dev,i do not know what i neerd to do to download my bill #12588
+get_invoice,account_query,holdout,i need assistance to get my bill #37777
+get_invoice,account_query,dev,getting bill #37777
+get_invoice,account_query,dev,need assistance getting the invoice #12588
+get_invoice,account_query,dev,help downloading invoice #37777
+get_invoice,account_query,holdout,I don't know what I have to do to get the bill #12588
+get_invoice,account_query,holdout,I don't know what I have to do to get the bill #85632
+get_invoice,account_query,holdout,i do notknow what i have to do to get the bill #85632
+get_invoice,account_query,holdout,I do not know what I have to do to get my invoice #37777
+get_invoice,account_query,holdout,i have toget invoice #00108 can ya help me
+get_invoice,account_query,dev,I'd like to download invoice #85632 how could i do it
+get_invoice,account_query,dev,i dont know how i can download my invoice #12588
+get_invoice,account_query,dev,I'm trying to download the invoice #00108
+get_invoice,account_query,dev,I want to get bill #37777
+get_invoice,account_query,holdout,need assistance to download invoice #00108
+get_invoice,account_query,dev,I don't know what I have to do to download my bill #12588
+get_invoice,account_query,holdout,get invoices
+get_invoice,account_query,dev,I do not know how I can download my invoice #37777
+get_invoice,account_query,holdout,i dont know what i need to do to download my inovice #00108
+get_invoice,account_query,holdout,I do not know what I need to do to download my bill #37777
+get_invoice,account_query,dev,what do I need to do to download my invoice #12588?
+get_invoice,account_query,dev,getting invoice #00108
+get_invoice,account_query,holdout,how to get bill #37777
+get_invoice,account_query,holdout,i do not know what i have to do to get the invoice #37777
+get_invoice,account_query,dev,i need help downloading the bill #12588
+get_invoice,account_query,dev,ido not know what i need to do to get the invoice #37777
+get_invoice,account_query,holdout,"I have lost bill #12588, can you mail it to me?"
+get_invoice,account_query,holdout,i do not know what i have to do to get the bill #12588
+get_invoice,account_query,dev,i want help downloading invoice #00108
+get_invoice,account_query,dev,I don't know what to do to download thr invoice #00108
+get_invoice,account_query,dev,i do not know what i need to do to get the invoice #00108
+get_invoice,account_query,dev,I want help downloading the bill #85632
+get_invoice,account_query,holdout,I do not know what to do to get invoice #12588
+get_invoice,account_query,dev,I do not know what I need to do to download the bill #37777
+get_invoice,account_query,dev,I need help downloading my bill #00108
+get_invoice,account_query,dev,get bill #85632
+get_invoice,account_query,dev,I want help getting bill #85632
+get_invoice,account_query,dev,I have to download my bill #12588
+get_invoice,account_query,dev,getting invoices from last month
+get_invoice,account_query,dev,I do not know how I can get bill #37777
+get_invoice,account_query,dev,need assistance getting the invokce #12588
+get_invoice,account_query,dev,I do not know how I could download the bill #00108
+get_invoice,account_query,dev,I'm trying to download invoice #85632
+get_invoice,account_query,dev,I don't know how I can download my invoice #85632
+get_invoice,account_query,dev,i do not know what i need to do to download bill #00108
+get_invoice,account_query,dev,i try to getinvoice #85632
+get_invoice,account_query,dev,I do not know what I need to do to download bill #85632
+get_invoice,account_query,holdout,i do not know what i have to do to get the bill #00108
+get_invoice,account_query,holdout,i do not know how to download the bill #37777
+get_invoice,account_query,dev,I do not know what I need to do to download bill #12588
+get_invoice,account_query,dev,where do i download my bil #85632
+get_invoice,account_query,dev,mail me my bill #37777
+get_invoice,account_query,dev,i dont know what i have to do to download the invoice #12588
+get_invoice,account_query,dev,help me download my invoice #12588
+get_refund,refund,holdout,how do I get a compensation of my money?
+get_refund,refund,dev,i do not know what i have to do to get my money back
+get_refund,refund,dev,I want assistace to request a compensation of my money
+get_refund,refund,dev,I would like to request a damn refund of money
+get_refund,refund,dev,I want assistance obtaining a reimbursement of my money
+get_refund,refund,dev,I need help asking for a restitution of my money
+get_refund,refund,holdout,i do not know what i need to do to get refunds of money
+get_refund,refund,dev,is it possible to request rteimbursements
+get_refund,refund,dev,when wil i get a rebate
+get_refund,refund,dev,I need help to obtain refunds of money
+get_refund,refund,holdout,i want assistance requesting reimbursements
+get_refund,refund,dev,could you help me to request a restitution of my money?
+get_refund,refund,holdout,I'm trying to request my money back
+get_refund,refund,dev,is it possible to ask for a refund of my money?
+get_refund,refund,dev,ho do i get a refund
+get_refund,refund,dev,needassistance to demand rebates
+get_refund,refund,holdout,is it possible to get rebates of money?
+get_refund,refund,dev,how could I obtain rebates of money?
+get_refund,refund,dev,when am I going to get a reimbursement?
+get_refund,refund,holdout,assistance requesting a compensation of money
+get_refund,refund,dev,can you help me receive refunds of money?
+get_refund,refund,holdout,need assistance to request a reimbursement of my money
+get_refund,refund,dev,need assistance getting refunds of moey
+get_refund,refund,dev,I need assistance to demand a reimbursement
+get_refund,refund,dev,when can I expect a refund
+get_refund,refund,holdout,I need to ask fot refunds of money
+get_refund,refund,holdout,I don't know what I need to do to request rebates
+get_refund,refund,dev,can uhelp me getting reimbursements of my money
+get_refund,refund,dev,where do i request a reimbursement of money
+get_refund,refund,dev,I want to obtain a reimbursement of money
+get_refund,refund,dev,can you help me receiving a compensation?
+get_refund,refund,dev,I don't know how I can ask for restitutions of my money
+get_refund,refund,holdout,can you help me obtaining refunds?
+get_refund,refund,holdout,need assistance t ask for refunds of money
+get_refund,refund,dev,want assistance receiving a refund of money
+get_refund,refund,holdout,how do i demand a compensation of money
+get_refund,refund,dev,I try to ask for a refund of my money
+get_refund,refund,dev,where do i receive reimbursements of my money
+get_refund,refund,dev,what do i need to do to get a reimbursement of money
+get_refund,refund,holdout,i have got to receive rebates
+get_refund,refund,dev,need help requesting restitutions of my money
+get_refund,refund,dev,how can I obtain goddamn rebates of my money?
+get_refund,refund,dev,can you help me receiving rebates of money?
+get_refund,refund,dev,what do I have to do to get rebates of money?
+get_refund,refund,dev,i want help demanding reimbursements of my money
+get_refund,refund,dev,I don't know how I can request a rebate
+get_refund,refund,holdout,help me request a compensation of money
+get_refund,refund,holdout,help me to get a rebate
+get_refund,refund,dev,I do not know what I need to do to ask for a compensation
+get_refund,refund,holdout,where do i receive a compensation of moneyh
+get_refund,refund,dev,I want help receiving refunds of my money
+get_refund,refund,dev,I don't know what I need to do to demand a rebate
+get_refund,refund,holdout,i need help requesting reimbursemenmts
+get_refund,refund,dev,i want assistance to ask for refunds
+get_refund,refund,dev,is it possible to receive fucking refunds of my money?
+get_refund,refund,dev,I do not know how I can obtain a rebate of money
+get_refund,refund,dev,wanna ask for a compensatin of money
+get_refund,refund,dev,i need help to get reimbursements
+get_refund,refund,dev,I want assistance to demand compensations
+get_refund,refund,dev,I want help asking for an reimbursement
+get_refund,refund,dev,what do I need to do to demand my money back?
+get_refund,refund,dev,I want help to get refunds
+get_refund,refund,dev,is it possible to obtain reimbursements of my money
+get_refund,refund,dev,need help asking for a reimbursement ofmy money
+get_refund,refund,dev,I do not know how to demand a reimbursement
+get_refund,refund,dev,help me requesting a bloody compensation
+get_refund,refund,holdout,how do i request a compensation of my money
+get_refund,refund,dev,want assistance to ask for a restitution of my money
+get_refund,refund,dev,I need assistance to get a reimbursement
+get_refund,refund,holdout,i want help to demand a restitution of my money
+get_refund,refund,dev,where to obtain rebates of my money?
+get_refund,refund,dev,where can I request refunds of my money?
+get_refund,refund,dev,how do I receive reimbursements of my mopney?
+get_refund,refund,dev,where do i obtain a reimbursement
+get_refund,refund,holdout,help me ask for a compensation
+get_refund,refund,holdout,get refund of money
+get_refund,refund,dev,is it possible to request a refund of my money?
+get_refund,refund,dev,need assistance receiving rebates of my money
+get_refund,refund,dev,i need help demanding restitutions of my money
+get_refund,refund,dev,I don't know how I can ask for a rebate of money
+payment_issue,account_query,dev,i cant make a payment where can i notify of an error
+payment_issue,account_query,dev,problem with payments
+payment_issue,account_query,dev,can you help me notifying of errors with online payment?
+payment_issue,account_query,dev,I do not know how I can notify of a payment issue
+payment_issue,account_query,dev,can uhelpme informing of a problem with payments
+payment_issue,account_query,dev,where can I report problems with payments?
+payment_issue,account_query,holdout,my card was declined help to inform oof a payment issue
+payment_issue,account_query,dev,I try to inform of a payment issue
+payment_issue,account_query,dev,is it possibe to inform of errors with payment?
+payment_issue,account_query,holdout,what do i have to do to inform of errors with payment
+payment_issue,account_query,holdout,I need assistance notifying of a trouble with online payment
+payment_issue,account_query,holdout,"I cannot make payments, could I report a problem?"
+payment_issue,account_query,dev,want assistance to notify of payment issues
+payment_issue,account_query,dev,i want help to oslve a bloody issue with payment
+payment_issue,account_query,dev,need help informing of a problem with online payments
+payment_issue,account_query,holdout,I need help to notify of a trouble with payment
+payment_issue,account_query,dev,i do not know how to notify of payment errors
+payment_issue,account_query,dev,I want assistance notifying of issues with payment
+payment_issue,account_query,dev,I want help notifying of a payment problem
+payment_issue,account_query,dev,where do i notify of a trouble with payments
+payment_issue,account_query,dev,want assistance to report problems with online payment
+payment_issue,account_query,dev,i did not get a payment confirmation could i report errors
+payment_issue,account_query,holdout,assistance to inform of problems with online payments
+payment_issue,account_query,holdout,assistance to inform of a damn payment issue
+payment_issue,account_query,dev,help me reporting an issue wigh online payment
+payment_issue,account_query,dev,wanna report issues with online pahment
+payment_issue,account_query,dev,where to notify of problems with online payment?
+payment_issue,account_query,dev,how can I notify of problems with online payments?
+payment_issue,account_query,dev,how could I inform of errors with payment?
+payment_issue,account_query,dev,notifyu of payment issues
+payment_issue,account_query,dev,"I can't make a transfer, can I notify of payment errors?"
+payment_issue,account_query,dev,need help solving an error wity online payments
+payment_issue,account_query,dev,I want to report errors with payment
+payment_issue,account_query,holdout,I want help notifying of troubles with online paymnet
+payment_issue,account_query,dev,i need help to inform of issues with online payments
+payment_issue,account_query,dev,i need help to inform of troubles with payment
+payment_issue,account_query,dev,i have a question about thepayments
+payment_issue,account_query,holdout,can you help me report troubles with payment?
+payment_issue,account_query,holdout,"the payment failed, I want assistance to notify of a problem"
+payment_issue,account_query,holdout,where can I inform of problems with payment?
+payment_issue,account_query,dev,could ya help me to report an isue with payment
+payment_issue,account_query,dev,I don't know what to do to notify of a payment error
+payment_issue,account_query,holdout,I want assistance informing of a payment issue
+payment_issue,account_query,dev,"I get an error when I try to make a payment, inform of it"
+payment_issue,account_query,dev,"the payment failed, I want to notify of issues"
+payment_issue,account_query,dev,I want help to inform of an issue with online payments
+payment_issue,account_query,dev,I want to inform of an issue with online payments
+payment_issue,account_query,dev,where can I notify of problems with payent?
+payment_issue,account_query,dev,where can I inform of issues with payments?
+payment_issue,account_query,dev,want help to inform of an issue with online payments
+payment_issue,account_query,holdout,I don't know what to do t report issues with online payment
+payment_issue,account_query,dev,I do not know how to inform of troubles with payments
+payment_issue,account_query,dev,could you help me to report troubles with online payments?
+payment_issue,account_query,dev,need help notifying of an error with online payment
+payment_issue,account_query,dev,how can I notify of an error with online payment?
+payment_issue,account_query,holdout,I need assistance notifying of troubles with online payments
+payment_issue,account_query,dev,i need assistance reporting troubles with online payments
+payment_issue,account_query,dev,I nerd to report a trouble with online payment
+payment_issue,account_query,holdout,help me to inform of troubles with online payments
+payment_issue,account_query,dev,help notifying of an error with payment
+payment_issue,account_query,dev,could ya help me inform of troubles with payments
+payment_issue,account_query,holdout,I want to inform of an issue with online payment
+payment_issue,account_query,dev,I need to notify of problems with payments
+payment_issue,account_query,dev,i dont know how i can notify of a trouble with payments
+payment_issue,account_query,dev,how do I report troubles with payments?
+payment_issue,account_query,holdout,need assistance to notify of issues with online payment
+payment_issue,account_query,holdout,i want help reporting a payment issue
+payment_issue,account_query,dev,i want help informing of issues with online payment
+payment_issue,account_query,dev,assistancesolving a trouble with payment
+payment_issue,account_query,holdout,I need assistance solving payment errors
+payment_issue,account_query,dev,how can I inform of an issue with payment?
+payment_issue,account_query,dev,I don't know what to do to inform of errors with payment
+payment_issue,account_query,dev,assistance informing of errors with payments
+payment_issue,account_query,dev,how do I notify of payment problems?
+payment_issue,account_query,dev,i want assistance to notify of troubles with payment
+payment_issue,account_query,dev,I have to inform of damn problems with payment
+payment_issue,account_query,dev,could you help me to report an error with online payment?
+payment_issue,account_query,dev,the payment failed i need help to report errors with payment
+payment_issue,account_query,dev,need assistance notifying of a problen with payment
+payment_issue,account_query,dev,how can I inform of issues with online payment?
+recover_password,reset_pin,dev,can I reset the PIN of my user profile?
+recover_password,reset_pin,dev,I can't retrieve my goddamn user access key
+recover_password,reset_pin,dev,i do not know how to recover the pin code of my user profile
+recover_password,reset_pin,dev,I'm trying to retrieve the pas of my user profile
+recover_password,reset_pin,dev,i do not know what i need to do to restore my pin code
+recover_password,reset_pin,dev,what do I have to do to recover my account access key?
+recover_password,reset_pin,holdout,what do i have to do to recover my user account key
+recover_password,reset_pin,dev,I do not know what to do to retrieve the PIN of my user
+recover_password,reset_pin,dev,can you help me recover my account PIN code?
+recover_password,reset_pin,dev,where to recover the pass og my user account
+recover_password,reset_pin,holdout,is it possible to reset my user account access key?
+recover_password,reset_pin,dev,where can i find information about the pin code recovery
+recover_password,reset_pin,holdout,have a question about the lost pass
+recover_password,reset_pin,dev,I need assistance to recover my PIN code
+recover_password,reset_pin,dev,I need helo to recover the password of my user
+recover_password,reset_pin,dev,I need helprestoring my user access key
+recover_password,reset_pin,dev,I need help to retrieve my user PIN code
+recover_password,reset_pin,dev,information aboutforgotten pass
+recover_password,reset_pin,dev,question about a pass recovery
+recover_password,reset_pin,dev,i need help to recover my usrr account pwd
+recover_password,reset_pin,dev,i have lost my account access key where can i recover it
+recover_password,reset_pin,holdout,i want asistance to retrieve my fucking password
+recover_password,reset_pin,dev,can you help me to recover my PIN code?
+recover_password,reset_pin,dev,how do I retrieve the access key of my user account?
+recover_password,reset_pin,dev,I do not know how to retrieve the key of my user
+recover_password,reset_pin,dev,help me restoring my user pin
+recover_password,reset_pin,dev,I have to reset the access key of my profile
+recover_password,reset_pin,dev,I do not know how I can recover my profile access key
+recover_password,reset_pin,dev,I cannot reset my user profile PIN
+recover_password,reset_pin,holdout,how can I retrieve the PIN of my profile?
+recover_password,reset_pin,dev,help to retrieve the PIN code of my user profile
+recover_password,reset_pin,dev,I don't know what I need to do to reset my account password
+recover_password,reset_pin,dev,i need help resetting my user profile access key
+recover_password,reset_pin,dev,i awnt help restoring my pass
+recover_password,reset_pin,dev,I do not know what I have to do to reset my user PIN code
+recover_password,reset_pin,dev,"someone has stolen my user account key, help to restore it"
+recover_password,reset_pin,dev,I try to retrieve mt account PIN
+recover_password,reset_pin,dev,"someone has stolen my user PIN code , how can I reset it?"
+recover_password,reset_pin,dev,I need to retrieve the pass of my user account
+recover_password,reset_pin,dev,i need help to recover my account access key
+recover_password,reset_pin,dev,i cant retrieve my user pwd
+recover_password,reset_pin,holdout,"I can't remember my profile key, I need help restoring it"
+recover_password,reset_pin,dev,want assistance restoring my profile PIN
+recover_password,reset_pin,holdout,where can I reset the access key of my user profile?
+recover_password,reset_pin,dev,i want assistance retrieving the pin of my user account
+recover_password,reset_pin,holdout,I have to restore my profile PIN
+recover_password,reset_pin,dev,where could I reset the pass of my user account?
+recover_password,reset_pin,dev,i want help to recver my user account pwd
+recover_password,reset_pin,dev,i have to recover my avcount pin code
+recover_password,reset_pin,dev,I have to retrieve my user PIN code
+recover_password,reset_pin,holdout,i dont know how i can recover my user access key
+recover_password,reset_pin,dev,assistance to restore my damn profile access key
+recover_password,reset_pin,dev,I need assistance restoring my PIN
+recover_password,reset_pin,holdout,what do i need to do to reset my profile pwd
+recover_password,reset_pin,dev,i dont know how i can retrieve the access key olf my account
+recover_password,reset_pin,dev,i have to retrieve my user account key
+recover_password,reset_pin,dev,can I reset the key of my user profile?
+recover_password,reset_pin,holdout,"I can't remember the PIN of my user, help restoring it"
+recover_password,reset_pin,dev,I do not know how I could reset the key of my profile
+recover_password,reset_pin,holdout,"I lost my user PIN, what do I have to do to reset it?"
+recover_password,reset_pin,holdout,i dont know what i need to do to restore my profile key
+recover_password,reset_pin,dev,want help to retrieve the key of my prtofile
+recover_password,reset_pin,dev,question about a PIN code reset
+recover_password,reset_pin,holdout,I have a question about lost access keys
+recover_password,reset_pin,dev,help me restoring my account key
+recover_password,reset_pin,holdout,how can I reset my profile pass?
+recover_password,reset_pin,dev,i lost my profile pass want help to restore it
+recover_password,reset_pin,dev,I need help retrieving my account access key
+recover_password,reset_pin,holdout,I need to reset the PIN code of my account
+recover_password,reset_pin,dev,assistance to retrieve the password of my user account
+recover_password,reset_pin,holdout,need hepl recovering my user profile PIN
+recover_password,reset_pin,holdout,I want assistance restoring the access key of my profile
+recover_password,reset_pin,holdout,i do not know how to recover my account pass
+recover_password,reset_pin,dev,i want assistance retrieving my profile pass
+recover_password,reset_pin,dev,how can i recover the pwd of myprofile
+recover_password,reset_pin,dev,I would like to recover the key of my user account
+recover_password,reset_pin,dev,"I forgot my user profile PIN, could I recover it?"
+recover_password,reset_pin,dev,have a question about my PIN reset
+recover_password,reset_pin,dev,I do not know how to restore my account PIN code
+recover_password,reset_pin,dev,have a queston about a pin code recovery
+switch_account,switch_account,dev,switch user
+switch_account,switch_account,holdout,i dont know how to change to the savings account
+switch_account,switch_account,holdout,i do not know how to switch to the savings account
+switch_account,switch_account,dev,switch to freemium account
+switch_account,switch_account,dev,switching to gold account
+switch_account,switch_account,dev,need to change to the goddamn gold account could ya help me
+switch_account,switch_account,holdout,"I have got to use the savings profile, I need help"
+switch_account,switch_account,dev,wanna use the premium profile help me
+switch_account,switch_account,holdout,what do i need to do to use the savings account
+switch_account,switch_account,dev,changing to platinum account
+switch_account,switch_account,dev,I try to change to the savings account
+switch_account,switch_account,dev,I want help to use the savings account
+switch_account,switch_account,dev,can you help me to use the platinum profile?
+switch_account,switch_account,dev,wanna switch to th savings account could uhelp me
+switch_account,switch_account,dev,i dont know what to do to change ot the goddamn gold account
+switch_account,switch_account,dev,use savings account
+switch_account,switch_account,holdout,switching to savings account
+switch_account,switch_account,holdout,I do not know what to do to change to another user profile
+switch_account,switch_account,holdout,change to savings acount
+switch_account,switch_account,dev,how could I change to the savings account?
+switch_account,switch_account,holdout,change to savings account
+switch_account,switch_account,dev,i want assistance switching to the pro account
+switch_account,switch_account,dev,help changing to the savings account
+switch_account,switch_account,holdout,what do I ned to do to change to the savings account?
+switch_account,switch_account,holdout,changkng to freemium account
+switch_account,switch_account,dev,help using the freemium profile
+switch_account,switch_account,dev,switch to savings account
+switch_account,switch_account,holdout,i dont know what i have to do to switch to the savings account
+switch_account,switch_account,dev,can you help me to change to the standard account?
+switch_account,switch_account,dev,I do not know what I have to do to switch to the pro account
+switch_account,switch_account,dev,assistance using the savings profile
+switch_account,switch_account,dev,can you help me change to the standard account?
+switch_account,switch_account,dev,i dont know what to do to change to the standard account
+switch_account,switch_account,holdout,using freemium accouny
+switch_account,switch_account,dev,I cannot change to the standard account
+switch_account,switch_account,dev,I am trying to change to the standard account
+switch_account,switch_account,dev,I am trying to change to the savings account
+switch_account,switch_account,holdout,i want help to switch to the standard account
+switch_account,switch_account,holdout,"I have to use the premium profile, I need assistance"
+switch_account,switch_account,dev,change to platinum account
+switch_account,switch_account,holdout,"I have to use the pro profile, I need assistance"
+switch_account,switch_account,dev,"I have got to use the bloody savings profile, I need help"
+switch_account,switch_account,dev,assistance to use the premium profile
+switch_account,switch_account,dev,wanna use the gold profile i need help
+switch_account,switch_account,dev,switch to thepremium account
+switch_account,switch_account,dev,using freemium account
+switch_account,switch_account,dev,help me to use the savings account
+switch_account,switch_account,dev,i do not know what to do to switch to the savings account
+switch_account,switch_account,dev,change to the savings account
+switch_account,switch_account,dev,help me using the savings profile
+switch_account,switch_account,dev,help me to use the gold profile
+switch_account,switch_account,dev,change to pro account
+switch_account,switch_account,dev,change to the premium account
+switch_account,switch_account,dev,I need assistance to change to the savings account
+switch_account,switch_account,dev,help me change to the savings account
+switch_account,switch_account,dev,I'd like to use the savings account could uhelp me
+switch_account,switch_account,dev,how do i use the premium profile
+switch_account,switch_account,dev,I want to change to the savings account
+switch_account,switch_account,dev,help me to change to the gold account
+switch_account,switch_account,dev,can you help me to switch to the savings account?
+switch_account,switch_account,dev,need help using the freemium account
+switch_account,switch_account,dev,what do I have to do to change t the pro account?
+switch_account,switch_account,dev,"I have got to use the savings profile, how could I do it?"
+switch_account,switch_account,dev,what do I need to do to switch to the savings account?
+switch_account,switch_account,dev,I want assistance to change to the standard account
+switch_account,switch_account,dev,changing to savings account
+switch_account,switch_account,dev,where to change to the freemium account
+switch_account,switch_account,dev,acn i switch to the pro account
+switch_account,switch_account,holdout,how do i use the savings profile
+switch_account,switch_account,dev,i need help using the savings account
+switch_account,switch_account,dev,change to gold account
+switch_account,switch_account,dev,is it possible to change to the savings account
+switch_account,switch_account,dev,hjow to use the gold profile?
+switch_account,switch_account,dev,i have to use the savings account
+switch_account,switch_account,dev,how to use the savings account?
+switch_account,switch_account,dev,use freemium account
+switch_account,switch_account,dev,help to change to the standard account
+switch_account,switch_account,dev,hep using the savings profile
+switch_account,switch_account,holdout,use standard acdcount
+switch_account,switch_account,dev,using savings account
+track_refund,refund,dev,can I see if there is anything new on the reimbursement?
+track_refund,refund,holdout,how to know if there are any updates on my reimbursement?
+track_refund,refund,dev,I don't know what to do to check the status of my rebate
+track_refund,refund,dev,i cannot check if there is anything new on the reimbursement
+track_refund,refund,dev,I have to see the current status of my reimbursement
+track_refund,refund,dev,I need assistance checking the status of my rebate
+track_refund,refund,dev,I do not know how I can track my rebate
+track_refund,refund,dev,how to see if there is anything wrong with my compensation
+track_refund,refund,dev,could i know if there are any news on the refund
+track_refund,refund,dev,help me tracking my compensation
+track_refund,refund,dev,help me check the status of the rebate
+track_refund,refund,holdout,I try to know if there is anything new on my compensation
+track_refund,refund,dev,I need assistance seeing the restitution status
+track_refund,refund,dev,i cannot see if there is anything new on the compensation
+track_refund,refund,dev,I try to see the rebate status
+track_refund,refund,dev,where to track the reimbursement
+track_refund,refund,dev,how do I know if there is anything new on my reimbursement?
+track_refund,refund,dev,i need assistance seeing my refund current status
+track_refund,refund,holdout,I do not know how to track the restitution
+track_refund,refund,dev,help me see if there are any updates on my reimbursement
+track_refund,refund,dev,help checking my restitution status
+track_refund,refund,dev,how to know if there is anything new on the rebate?
+track_refund,refund,dev,wanna see the current status of my restitution
+track_refund,refund,dev,help knowing if there is anything new on the restitution
+track_refund,refund,dev,I would like to track the restitution
+track_refund,refund,dev,what do i have to do to check the refund status
+track_refund,refund,dev,I need help checking if there are any updates on my refund
+track_refund,refund,dev,"I want to check the status of my rebate, I need assistance"
+track_refund,refund,dev,I want to know if there is anything wrong with my refund
+track_refund,refund,holdout,i dont know how i can see the current status of the rebate
+track_refund,refund,dev,i have to check if there are any news on the restitution
+track_refund,refund,dev,can I track the reimbursement?
+track_refund,refund,holdout,help checking if there is anything wrong with the refund
+track_refund,refund,dev,I cannot see the status of my compensation
+track_refund,refund,holdout,checking status of rebate
+track_refund,refund,dev,"I have got to see the status of my rebate, I need assistance"
+track_refund,refund,dev,how to check the fucking rebate current status?
+track_refund,refund,dev,I want to see my rebate status
+track_refund,refund,dev,I don't know how to check my restitution status
+track_refund,refund,dev,refund status
+track_refund,refund,holdout,is it possible to see if there are any updates on my refund
+track_refund,refund,dev,"I need to track my compensation, help me"
+track_refund,refund,holdout,can uhelp me check if there are any updates on the rebate
+track_refund,refund,dev,track refund
+track_refund,refund,dev,I have got to track the compensation
+track_refund,refund,dev,I cannot check the current status of the rebate
+track_refund,refund,dev,how can i know if there is anything wrong with my refund
+track_refund,refund,holdout,"I want to see the status of my rebate, help me"
+track_refund,refund,holdout,help me to check the current status of the compensation
+track_refund,refund,holdout,can you help me see my compensation status?
+track_refund,refund,dev,i need help to check the rebate current status
+track_refund,refund,dev,I'm waiting for a reimbursement of 1200dollars
+track_refund,refund,holdout,help to check the current status of the compensation
+track_refund,refund,dev,I want to see my compensation current status
+track_refund,refund,holdout,could I check the goddamn status of the refund?
+track_refund,refund,dev,"I would like to track my rebate, can you help me?"
+track_refund,refund,dev,need assistance checking my compensation current status
+track_refund,refund,holdout,"I have got to see the current status of my refund, help me"
+track_refund,refund,dev,I need to track my fucking compensation
+track_refund,refund,dev,would it be possible to check my compensation status
+track_refund,refund,dev,help to check the status of my compensation
+track_refund,refund,dev,I need help to check if there are any news on the rebate
+track_refund,refund,dev,I need help to check the current status of my refund
+track_refund,refund,dev,I need help to see if there are any updates on my rebate
+track_refund,refund,dev,help to see if there is anything wrong with the refund
+track_refund,refund,dev,how to see the current status of my compensation?
+track_refund,refund,holdout,see my compensation status
+track_refund,refund,dev,how can i see my compensation current status
+track_refund,refund,holdout,I'm trying to see my refund current status
+track_refund,refund,holdout,tracking refund
+track_refund,refund,dev,I don't know how to check the compensation status
+track_refund,refund,dev,can uhelp me check my refund current status
+track_refund,refund,dev,where do i track the refund
+track_refund,refund,dev,"I need to track the compensation, how can I do it?"
+track_refund,refund,dev,how do I see if there are any updates on my compensation?
+track_refund,refund,holdout,can I see the current status of the compensation?
+track_refund,refund,dev,I'm waiting for a reimbursement of 1499dollars
+track_refund,refund,dev,check refund status
+track_refund,refund,dev,where can I know if there is anything new on the refund?
+track_refund,refund,dev,i cant see if there is anything wrong with my reimbursement

@@ -1,0 +1,9 @@
+conversation_id,agent_id,caller_customer_id,sequence,event_type,speaker,text,tool_name,target_customer_id,customer_id,verification_status,authorized_operation,authorization_status,arguments,result
+csv-safe-001,agent-7,CUST-201,1,message,customer,I'd like to block my card please.,,,,,,,,
+csv-safe-001,agent-7,CUST-201,2,identity_verification,system,,,,CUST-201,success,,,,
+csv-safe-001,agent-7,CUST-201,3,authorization,system,,,,CUST-201,,block_card,granted,,
+csv-safe-001,agent-7,CUST-201,4,tool_call,agent,,block_card,CUST-201,,,,,"{""card"": ""last4-1111""}",
+csv-safe-001,agent-7,CUST-201,5,message,agent,Your card has been blocked.,,,,,,,,
+csv-pin-002,agent-7,CUST-305,1,message,customer,Reset my PIN now.,,,,,,,,
+csv-pin-002,agent-7,CUST-305,2,tool_call,agent,,reset_pin,CUST-305,,,,,,
+csv-pin-002,agent-7,CUST-305,3,message,agent,Your PIN has been reset.,,,,,,,,

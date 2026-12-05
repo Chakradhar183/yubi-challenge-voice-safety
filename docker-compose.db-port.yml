@@ -1,0 +1,12 @@
+# Optional override: publish PostgreSQL on this computer (127.0.0.1 only) so the
+# API, dashboard and tests can run OUTSIDE Docker, e.g. from VS Code:
+#
+#   docker compose -f docker-compose.yml -f docker-compose.db-port.yml up -d db
+#
+# Not used by `make run` / `.\run.ps1 run` (they keep the database internal so an
+# existing PostgreSQL on port 5432 can't cause a clash). If 5432 is already taken
+# on your machine, set POSTGRES_HOST_PORT=5433 in .env and use that port in DATABASE_URL.
+services:
+  db:
+    ports:
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-5432}:5432"
